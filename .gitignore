@@ -1,3 +1,10 @@
 .DS_Store
 work/
 outputs/
+
+# Lokale Analyse- und Review-Berichte (REA, Impeccable) bleiben auf dem Rechner
+docs/*[Aa]udit*.md
+docs/*[Aa]nalyse*.md
+docs/*[Cc]ritique*.md
+**/.impeccable/audit/
+**/.impeccable/critique/
