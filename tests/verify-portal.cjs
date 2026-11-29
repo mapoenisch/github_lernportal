@@ -9,7 +9,7 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const data = JSON.parse(read('content/continuation.json'));
 function component(doc, quiz, storage = {dba_completed_v1:JSON.stringify({'1.1.2':true,'2.7.4':true})}) {
   const code = doc.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/)[1];
-  const context = vm.createContext({window:{matchMedia:()=>({addEventListener(){}, removeEventListener(){}})},document:{addEventListener(){}, querySelector:()=>null},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v}, React:{createRef:()=>({current:null}),createElement:()=>({})},DCLogic:class { constructor(props){this.props=props} setState(update,cb){Object.assign(this.state,typeof update==='function'?update(this.state):update);if(cb)cb()}},console,setTimeout});
+  const context = vm.createContext({window:{matchMedia:()=>({addEventListener(){}, removeEventListener(){}}),addEventListener(){}, removeEventListener(){}},document:{addEventListener(){}, querySelector:()=>null},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v}, React:{createRef:()=>({current:null}),createElement:()=>({})},DCLogic:class { constructor(props){this.props=props} setState(update,cb){Object.assign(this.state,typeof update==='function'?update(this.state):update);if(cb)cb()}},console,setTimeout});
   vm.runInContext(quiz,context);
   vm.runInContext(code+'\nthis.portal = new Component({accentColor:"#E4694B",showProgress:true,showLessonNumbers:true});',context);
   context.portal.componentDidMount();
@@ -176,3 +176,41 @@ const reloaded = component(read('Lernportal.dc.html'), read('quizData.js'), stor
 assert.equal(reloaded.state.quizSubmitted, true);
 assert.equal(reloaded.renderVals().quiz.resultScoreText, sample.questions.length + ' von ' + sample.questions.length + ' Antworten richtig');
 console.log('Weiterleitungen, gespeicherte Quiz-Auswertung und Wiederholen geprüft.');
+
+// Zwei Tabs teilen denselben Speicher: Markierungen und Quizdaten dürfen sich nicht überschreiben.
+const shared = {};
+const tabA = component(read('Lernportal.dc.html'), read('quizData.js'), shared);
+const tabB = component(read('Lernportal.dc.html'), read('quizData.js'), shared);
+tabA.toggleComplete('1.1.2');
+tabB.toggleComplete('4.1.1');
+assert.equal(JSON.parse(shared.dba_completed_v1)['1.1.2'], true);
+assert.equal(JSON.parse(shared.dba_completed_v1)['4.1.1'], true);
+tabA.select('1.1.2');
+tabA.state.quizData['1.1.2'].questions.forEach((q, i) => tabA.selectQuizAnswer(i, q.correctAnswer));
+tabA.submitQuiz();
+tabB.select('4.1.1');
+tabB.state.quizData['4.1.1'].questions.forEach((q, i) => tabB.selectQuizAnswer(i, q.correctAnswer));
+tabB.submitQuiz();
+const storedQuiz = JSON.parse(shared.dba_quiz_results_v1);
+assert.equal(storedQuiz['1.1.2'].length, tabA.state.quizData['1.1.2'].questions.length);
+assert.equal(storedQuiz['4.1.1'].length, tabB.state.quizData['4.1.1'].questions.length);
+assert.equal(storedQuiz['1.1.2'][0], tabA.state.quizData['1.1.2'].questions[0].correctAnswer);
+const sharedReload = component(read('Lernportal.dc.html'), read('quizData.js'), shared);
+assert.equal(sharedReload.state.quizSubmitted, true);
+sharedReload.select('4.1.1');
+assert.equal(sharedReload.state.quizSubmitted, true);
+assert.equal(sharedReload.state.quizData['4.1.1'].questions.length, storedQuiz['4.1.1'].length);
+
+// Ein blockierter Schreibzugriff darf weder UI- noch Speicherseite als erfolgreich anzeigen.
+const blocked = new Proxy({}, { get: (t, k) => t[k], set: () => { throw new Error('Storage voll'); } });
+const denied = component(read('Lernportal.dc.html'), read('quizData.js'), blocked);
+denied.toggleComplete('1.1.2');
+assert.equal(denied.state.completed['1.1.2'], undefined);
+assert.match(denied.state.storageError, /konnte nicht gespeichert/);
+assert.equal(denied.renderVals().hasStorageNotice, true);
+denied.select('1.1.2');
+denied.state.quizData['1.1.2'].questions.forEach((q, i) => denied.selectQuizAnswer(i, q.correctAnswer));
+denied.submitQuiz();
+assert.equal(denied.state.quizSubmitted, false);
+assert.match(denied.state.storageError, /Quiz-Auswertung konnte nicht gespeichert/);
+console.log('Mehrere Tabs und fehlgeschlagene Speicherzugriffe geprüft.');

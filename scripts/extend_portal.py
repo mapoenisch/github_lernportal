@@ -424,11 +424,15 @@ def build():
 '''
     def transform(doc):
         def update(m):
-            code = re.sub(r'    // BEGIN KURS-FORTSETZUNG\n.*?    // END KURS-FORTSETZUNG\n', '', m[2], flags=re.S)
+            # Den markierten Block an Ort und Stelle ersetzen: Er muss im Konstruktor
+            # bleiben, unabhängig davon, welche Methoden danach ergänzt werden.
+            section = re.compile(r'    // BEGIN KURS-FORTSETZUNG\n.*?    // END KURS-FORTSETZUNG\n', re.S)
+            if len(section.findall(m[2])) != 1:
+                raise ValueError('KURS-FORTSETZUNG-Abschnitt fehlt oder ist mehrdeutig')
+            code = section.sub(lambda _: js, m[2], count=1)
+            if code.index('// BEGIN KURS-FORTSETZUNG') > code.index('  quizState('):
+                raise ValueError('KURS-FORTSETZUNG liegt außerhalb des Konstruktors')
             code = re.sub(r'  // BEGIN SUCHE\n.*?  // END SUCHE\n', '', code, flags=re.S)
-            anchor = '  }\n\n  quizState('
-            if code.count(anchor)!=1:raise ValueError('Konstruktor-Anker fehlt oder ist mehrdeutig')
-            code = code.replace(anchor,js+anchor)
             code = code.replace('onOpen: isPdf ? undefined', 'onOpen: (isPdf || b.download) ? undefined')
             code = code.replace('isButton:true, label:b.label', "isButton:true, resourceLabel:b.resourceLabel || 'Zusatzmaterial · Infografik', label:b.label")
             code = code.replace(

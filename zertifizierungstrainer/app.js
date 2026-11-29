@@ -192,16 +192,16 @@
       if (!a.indep.length) return;
       a.first = a.indep[0];
       a.second = a.indep.find(e => e.d > a.first.d) || null;
-      let streakStart = null, confirmed = null, shortened = false, reset = false;
+      let streakStart = null, confirmed = null, shortened = false, reset = false, lastControl = null;
       a.indep.forEach(e => {
         if (e.res === 'voll') {
-          if (confirmed) return;
+          if (confirmed) { lastControl = e; return; }
           if (!streakStart) { streakStart = e; return; }
           const g = diffDays(streakStart.d, e.d);
           if (g >= gap) { confirmed = e; shortened = false; }
           else if (r.mode === 'sprint' && g >= 1 && dayOf(r, e.d) >= 7) { confirmed = e; shortened = true; }
         } else {
-          if (confirmed) reset = true;
+          if (confirmed) { reset = true; lastControl = null; }
           confirmed = null; streakStart = null;
         }
       });
@@ -210,7 +210,7 @@
       if (confirmed) a.status = 'bestaetigt';
       else if (last.res === 'voll') a.status = 'einmal';
       else a.status = 'unsicher';
-      if (confirmed) a.due = addDays(confirmed.d, 6);
+      if (confirmed) a.due = addDays((lastControl || confirmed).d, 6);
       else if (last.res === 'voll') a.due = addDays(streakStart ? streakStart.d : last.d, gap);
       else a.due = addDays(last.d, 1);
       a.dueDays = diffDays(a.due, today);
@@ -288,6 +288,24 @@
     if (g >= 2) return { ok: true };
     if (g >= 1 && dayOf(r) >= 7) return { ok: true, short: true };
     return { ok: false, from: addDays(a.first.d, 2) };
+  }
+  function sprintPendingChecks(r, A) {
+    const ready = [], waiting = [];
+    A.forEach(a => {
+      if (!secondPending(a)) return;
+      const el = eligible(r, a);
+      if (el.ok && !a.todayIndep) ready.push({ a, short: !!el.short });
+      else waiting.push({ a, from: el.from || addDays(a.first.d, 2) });
+    });
+    ready.sort((x, y) => x.a.nr - y.a.nr);
+    waiting.sort((x, y) => x.from.localeCompare(y.from) || x.a.nr - y.a.nr);
+    return { ready, waiting };
+  }
+  function buildSprintCatchup(r, A) {
+    const pending = sprintPendingChecks(r, A);
+    const tasks = pending.ready.map(({ a, short }) => task(r, a.nr, 'wdh', { carried: true, short })).filter(Boolean);
+    return { id: 'a' + dayOf(r) + 'x' + Date.now(), mode: 'sprint', title: 'Sprint-Nachholblock · offene Zweitchecks', gleis: [], tasks,
+      held: pending.waiting.map(({ a, from }) => ({ nr: a.nr, from })), extra: null, i: 0, phase: 'pflicht', results: [], startedDay: dayOf(r) };
   }
 
   function buildSprintLesson(r, p) {
@@ -691,7 +709,7 @@
     const M = MODES[r.mode];
     const over = day > M.days;
     const next = r.session?.paused ? pausedLessonView(r.session)
-      : r.mode === 'sprint' ? sprintNext(r) : adaptiveNext(r, A);
+      : r.mode === 'sprint' ? sprintNext(r, A) : adaptiveNext(r, A);
     const gapsCount = priorityList(r, A).length;
     const tabs = [['fahrplan', 'Fahrplan'], ['begriffe', 'Begriffe'], ['luecken', gapsCount ? `Lücken (${gapsCount})` : 'Lücken'], ['bilanz', 'Bilanz']];
     return `
@@ -729,9 +747,20 @@
 ${confirmBar('discard-lesson', 'Lektion abbrechen? Deine bisherigen Bewertungen bleiben gespeichert. Der Entwurf der aktuellen Frage wird verworfen.', 'Lektion abbrechen', true)}`;
   }
 
-  function sprintNext(r) {
+  function sprintNext(r, A) {
     const n = nextSprint(r);
-    if (!n) return `<h1 class="mono-xl">Sprint abgeschlossen</h1><p class="via">Alle 14 Lektionen sind gefahren. Die Bilanz zeigt, was bestätigt ist und was offen bleibt.</p><button class="btn btn--ink" data-action="tab" data-tab="bilanz">Bilanz ansehen ${ICON.go}</button>`;
+    if (!n) {
+      const pending = sprintPendingChecks(r, A);
+      const catchup = buildSprintCatchup(r, A);
+      if (catchup.tasks.length) {
+        return `<h1 class="mono-xl">Offene Zweitchecks</h1><p class="via">Alle 14 Lektionen sind gefahren. ${plural(catchup.tasks.length, 'Begriff wartet', 'Begriffe warten')} noch auf den zweiten unabhängigen Abruf.</p><button class="btn btn--ink" data-action="lesson" data-id="catchup">Zweitchecks starten ${ICON.go}</button>`;
+      }
+      if (pending.waiting.length) {
+        const next = pending.waiting[0].from;
+        return `<h1 class="mono-xl">Zweitchecks warten</h1><p class="via">${plural(pending.waiting.length, 'Begriff ist', 'Begriffe sind')} noch nicht reif für den zweiten Abruf. Nächster Check: ${wd(next)} ${fmtDate(next)}.</p>`;
+      }
+      return `<h1 class="mono-xl">Sprint abgeschlossen</h1><p class="via">Alle 14 Lektionen sind gefahren. Die Bilanz zeigt, was bestätigt ist und was offen bleibt.</p><button class="btn btn--ink" data-action="tab" data-tab="bilanz">Bilanz ansehen ${ICON.go}</button>`;
+    }
     const { p, ready, late } = n;
     const L = buildSprintLesson(r, p);
     const names = L.tasks.slice(0, 5).map(t => TERM.get(t.nr).name);
@@ -1522,7 +1551,7 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
       if (r.session && !r.session.over) return;
       const id = b.dataset.id;
       let L;
-      if (r.mode === 'sprint') L = buildSprintLesson(r, PLAN.find(p => p.id === id));
+      if (r.mode === 'sprint') L = id === 'catchup' ? buildSprintCatchup(r, analyze(r)) : buildSprintLesson(r, PLAN.find(p => p.id === id));
       else if (id === 'extra') L = Object.assign(buildAdaptiveLesson(r, 1, true), { id: 'a' + dayOf(r) + 'x' + Date.now() });
       else if (id === 'gaps') {
         const A = analyze(r);

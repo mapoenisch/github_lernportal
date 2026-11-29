@@ -349,6 +349,31 @@ assert.match(nextTrainer.box.innerHTML, /Optionalen Zusatzblock starten/);
 const legacyGuess = { ...run, log: [e(day(-2), 'voll', { indep: false, guess: true })] };
 assert.equal(ZT.analyze(legacyGuess).get(39).status, 'ungeprueft');
 
+// Audit-Befund: Ein erfolgreicher Kontrollabruf nach der Bestätigung verschiebt den nächsten Termin.
+const controlRun = { ...run, mode: 'adaptiv', log: [e(day(-12), 'voll'), e(day(-9), 'voll'), e(day(-2), 'voll')] };
+const controlA = ZT.analyze(controlRun).get(39);
+assert.equal(controlA.status, 'bestaetigt');
+assert.equal(controlA.due, day(4));
+assert.ok(controlA.dueDays < 0, 'Begriff bleibt nach erfolgreicher Kontrolle nicht fällig');
+const controlNoCheck = { ...run, mode: 'adaptiv', log: [e(day(-12), 'voll'), e(day(-9), 'voll')] };
+assert.equal(ZT.analyze(controlNoCheck).get(39).due, day(-3));
+
+// Audit-Befund: Ein verspäteter Sprint mit offenen Zweitchecks ist nicht abgeschlossen.
+const lateRunData = { id: 'spät-lauf', mode: 'sprint', start: day(-10), log: [], done: {}, lastQ: {}, seen: {}, session: null };
+ZT.PLAN.forEach(p => { lateRunData.done[p.id] = { date: day(0), n: 1, gaps: [], summary: '' }; });
+D.groups.A1.slice(0, 13).forEach(nr => {
+  const q = D.questions.find(x => x.fn === 'def' && x.terms.length === 1 && x.terms[0] === nr);
+  lateRunData.log.push({ d: day(-5), day: 1, qid: q.id, nr, fn: 'def', kind: 'wdh', res: 'voll', miss: [], indep: true });
+});
+const lateStore = { [key]: state([lateRunData], lateRunData.id) };
+const lateTrainer = trainer(lateStore);
+assert.match(lateTrainer.box.innerHTML, /Offene Zweitchecks/);
+assert.doesNotMatch(lateTrainer.box.innerHTML, /Sprint abgeschlossen/);
+lateTrainer.click('lesson', { id: 'catchup' });
+const lateSession = lateTrainer.state().runs[0].session;
+assert.equal(lateSession.tasks.length, 13);
+assert.ok(lateSession.tasks.every(t => t.kind === 'wdh'));
+
 // Audit-Befunde: Bestätigungsfokus auf Abbrechen, Zifferntasten nur bei Komponenten-Fokus, Suche ohne Fokusverlust, Tabellenklassen.
 (async () => {
   const auditTrainer = trainer();

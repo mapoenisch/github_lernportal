@@ -304,6 +304,9 @@
             </sc-for>
           </div>
           <button onClick="{{ onToggleComplete }}" style="{{ completeBtnStyle }}">{{ completeBtnLabel }}</button>
+          <sc-if value="{{ hasStorageNotice }}" hint-placeholder-val="{{ false }}">
+            <p role="alert" style="margin:14px 0 0;padding:12px 14px;border:1px solid #E4B7A8;border-radius:10px;background:#FBEBE8;color:#7A2E22;font:600 13px/1.5 'Public Sans',sans-serif">{{ storageNotice }}</p>
+          </sc-if>
 
           <sc-if value="{{ hasPills }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 4px">
@@ -671,16 +674,14 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    let completed = {};
-    try { completed = JSON.parse(localStorage.getItem('dba_completed_v1') || '{}') || {}; } catch (e) {}
-    let quizResults = {};
-    try {
-      const saved = JSON.parse(localStorage.getItem('dba_quiz_results_v1') || '{}');
-      if (saved && typeof saved === 'object' && !Array.isArray(saved)) quizResults = saved;
-    } catch (e) {}
-    this.state = { menuOpen: false, quizResults, activeLessonId: '1.1.2', query: '', openGroups: {}, completed, overlaySrc: null, overlayTitle: '', compactOpen: {}, quizAnswers: {}, quizHints: {}, quizSubmitted: false, quizData: {} };
+    const completed = this.readStoredObject('dba_completed_v1');
+    const quizResults = this.readStoredObject('dba_quiz_results_v1');
+    this.state = { menuOpen: false, quizResults, activeLessonId: '1.1.2', query: '', openGroups: {}, completed, overlaySrc: null, overlayTitle: '', compactOpen: {}, quizAnswers: {}, quizHints: {}, quizSubmitted: false, quizData: {}, storageError: null };
+    this.persistedCompleted = { ...completed };
+    this.persistedQuizResults = { ...quizResults };
     this.scrollRef = React.createRef();
     this.onEscape = this.onEscape.bind(this);
+    this.onStorage = this.onStorage.bind(this);
 
     this.CURR = [
       { id:'m1', label:'Modul 1', title:'Einführung Digital Sales', weeks:'6 Wochen', groups:[
@@ -7628,6 +7629,56 @@ class Component extends DCLogic {
     // END KURS-FORTSETZUNG
   }
 
+  readStoredObject(key) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '{}');
+      return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    } catch (e) { return {}; }
+  }
+  writeStoredMap(key, next, persisted) {
+    const stored = this.readStoredObject(key);
+    const merged = { ...stored };
+    const ids = new Set([...Object.keys(persisted), ...Object.keys(next)]);
+    ids.forEach(id => {
+      if (next[id] === persisted[id]) return;
+      if (next[id] == null || next[id] === false) delete merged[id];
+      else merged[id] = next[id];
+    });
+    try {
+      localStorage.setItem(key, JSON.stringify(merged));
+      return { ok: true, map: merged };
+    } catch (e) {
+      return { ok: false, map: stored };
+    }
+  }
+  persistCompleted(next) {
+    const result = this.writeStoredMap('dba_completed_v1', next, this.persistedCompleted);
+    this.persistedCompleted = { ...result.map };
+    return result;
+  }
+  persistQuizResults(next) {
+    const result = this.writeStoredMap('dba_quiz_results_v1', next, this.persistedQuizResults);
+    this.persistedQuizResults = { ...result.map };
+    return result;
+  }
+  syncStoredProgress() {
+    const completed = this.readStoredObject('dba_completed_v1');
+    const quizResults = this.readStoredObject('dba_quiz_results_v1');
+    this.persistedCompleted = { ...completed };
+    this.persistedQuizResults = { ...quizResults };
+    if (JSON.stringify(completed) === JSON.stringify(this.state.completed) &&
+        JSON.stringify(quizResults) === JSON.stringify(this.state.quizResults)) return;
+    this.setState({ completed, quizResults, storageError: null });
+  }
+  onStorage(event) {
+    if (!event || !event.key || event.key === 'dba_completed_v1' || event.key === 'dba_quiz_results_v1') this.syncStoredProgress();
+  }
+  storageErrorText(kind) {
+    return kind === 'quiz'
+      ? 'Die Quiz-Auswertung konnte nicht gespeichert werden. Prüfe, ob im Browserprofil noch Speicher verfügbar ist.'
+      : 'Der Fortschritt konnte nicht gespeichert werden. Prüfe, ob im Browserprofil noch Speicher verfügbar ist.';
+  }
+
   quizState(id, quizData = this.state.quizData) {
     const saved = this.state.quizResults[id];
     const quiz = quizData[id];
@@ -7728,6 +7779,7 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     document.addEventListener('keydown', this.onEscape);
+    window.addEventListener?.('storage', this.onStorage);
     this.drawerViewport = window.matchMedia('(max-width:900px)');
     this.onDrawerViewport = event => { if (!event.matches && this.state.menuOpen) this.closeMenu(false); };
     this.drawerViewport.addEventListener('change', this.onDrawerViewport);
@@ -7743,6 +7795,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     document.removeEventListener('keydown', this.onEscape);
+    window.removeEventListener?.('storage', this.onStorage);
     this.drawerViewport?.removeEventListener('change', this.onDrawerViewport);
     clearTimeout(this.quizDataTimer);
   }
@@ -7824,12 +7877,10 @@ class Component extends DCLogic {
     });
   }
   toggleComplete(id) {
-    this.setState(s => {
-      const c = { ...s.completed };
-      if (c[id]) delete c[id]; else c[id] = true;
-      try { localStorage.setItem('dba_completed_v1', JSON.stringify(c)); } catch (e) {}
-      return { completed: c };
-    });
+    const next = { ...this.state.completed };
+    if (next[id]) delete next[id]; else next[id] = true;
+    const saved = this.persistCompleted(next);
+    this.setState({ completed: saved.map, storageError: saved.ok ? null : this.storageErrorText('progress') });
   }
   selectQuizAnswer(qi, letter) {
     if (this.state.quizSubmitted) return;
@@ -7845,8 +7896,12 @@ class Component extends DCLogic {
     if (!allAnswered || this.state.quizSubmitted) return;
     const answers = lessonQuiz.questions.map((q, i) => this.state.quizAnswers[i]);
     const results = { ...this.state.quizResults, [this.state.activeLessonId]: answers };
-    try { localStorage.setItem('dba_quiz_results_v1', JSON.stringify(results)); } catch (e) {}
-    this.setState({ quizResults: results, quizSubmitted: true }, () => {
+    const saved = this.persistQuizResults(results);
+    if (!saved.ok) {
+      this.setState({ storageError: this.storageErrorText('quiz') });
+      return;
+    }
+    this.setState({ quizResults: saved.map, quizSubmitted: true, storageError: null }, () => {
       document.querySelector('.portal-quiz-result')?.focus();
     });
   }
@@ -8487,6 +8542,8 @@ class Component extends DCLogic {
     return {
       modules, hubLessons, showProgress,
       menuOpen: this.state.menuOpen,
+      hasStorageNotice: !!this.state.storageError,
+      storageNotice: this.state.storageError || '',
       onOpenMenu: () => this.openMenu(),
       onCloseMenu: () => this.closeMenu(),
       query: this.state.query,
