@@ -23,9 +23,14 @@ jobs:
       - run: npm ci
       - run: python -m pip install -r zertifizierungstrainer/tools/requirements.txt
       - run: python zertifizierungstrainer/tools/verify_build.py
-      - run: python scripts/extend_portal.py
-      - run: git diff --exit-code -- Lernportal.dc.html content/portal-content.js index.html quizData.js Lernportal-offline.html
+      - name: Portal neu bauen
+        run: |
+          cp Lernportal-offline.html "$RUNNER_TEMP/Lernportal-offline.html"
+          python scripts/extend_portal.py
+          git diff --exit-code -- Lernportal.dc.html content/portal-content.js index.html quizData.js
       - run: npm test
+        env:
+          PORTAL_OFFLINE_BASELINE: ${{ runner.temp }}/Lernportal-offline.html
       - run: npm run build:design
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

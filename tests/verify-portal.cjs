@@ -163,9 +163,23 @@ check(read('Lernportal.dc.html'),read('quizData.js'),'DC-Quelle');
 assert.match(read('Lernportal-standalone.dc.html'), /url=\.\/Lernportal\.dc\.html/);
 assert.equal(read('index.html'), read('Lernportal.dc.html'));
 const bundle=read('Lernportal-offline.html');
-const get=kind=>JSON.parse(bundle.match(new RegExp('<script type="__bundler/'+kind+'">([\\s\\S]*?)</script>'))[1]);
-const manifest=get('manifest');
-const contents = Object.values(manifest).map(item => zlib.gunzipSync(Buffer.from(item.data,'base64')));
+const section = kind => new RegExp('<script type="__bundler/' + kind + '">([\\s\\S]*?)</script>');
+const get = (kind, html = bundle) => JSON.parse(html.match(section(kind))[1]);
+const extract = item => zlib.gunzipSync(Buffer.from(item.data, 'base64'));
+const manifest = get('manifest');
+if (process.env.PORTAL_OFFLINE_BASELINE) {
+  const baseline = fs.readFileSync(process.env.PORTAL_OFFLINE_BASELINE, 'utf8');
+  const oldManifest = get('manifest', baseline);
+  assert.ok(bundle.replace(section('manifest'), '') === baseline.replace(section('manifest'), ''),
+    'Offline-Bundle: HTML und Ressourcenreferenzen müssen übereinstimmen');
+  assert.deepEqual(Object.keys(manifest), Object.keys(oldManifest));
+  for (const [id, item] of Object.entries(manifest)) {
+    assert.equal(item.mime, oldManifest[id].mime, id);
+    assert.ok(extract(item).equals(extract(oldManifest[id])), 'Offline-Ressource verändert: ' + id);
+  }
+  console.log('Offline-Bundle: HTML, MIME-Typen und entpackte Ressourcen entsprechen dem eingecheckten Stand.');
+}
+const contents = Object.values(manifest).map(extract);
 for (const path of ['quizData.js', 'content/portal-content.js', 'support.js', 'assets/vendor/react-18.3.1.min.js', 'assets/vendor/react-dom-18.3.1.min.js', 'smarketing-infografik-bundled.html']) {
   assert.ok(contents.some(bytes => bytes.equals(fs.readFileSync(require('node:path').join(root, path)))), path);
 }
