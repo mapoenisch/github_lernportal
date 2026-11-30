@@ -44,6 +44,33 @@ async function checkPortal(browser, base) {
   const a = await context.newPage();
   const b = await context.newPage();
   await Promise.all([a.goto(base), b.goto(base)]);
+  const start = b.getByRole('heading', { name: 'Startübersicht' });
+  const brand = b.getByRole('link', { name: /Digital Sales Academy Batch 8/ });
+  await start.waitFor();
+  const overview = b.locator('.portal-start');
+  assert.deepEqual(await overview.locator('section').first().locator('strong').allTextContents(), ['Modul 1', 'Modul 2', 'Modul 3', 'Modul 4']);
+  await overview.getByText('Inhalte folgen', { exact: true }).waitFor();
+  await overview.getByText('Eine weitere App ist in Vorbereitung.', { exact: true }).waitFor();
+  for (const name of [/^Modul 1 /, /^Modul 2 /, /^Modul 4 /, /^HubSpot /, /^Unternehmensprojekt /, /^Kompakt /, /^Glossar /]) {
+    const link = overview.getByRole('link', { name });
+    const href = await link.getAttribute('href');
+    await link.press('Enter');
+    assert.equal(new URL(b.url()).hash, href);
+    await start.waitFor({ state: 'hidden' });
+    assert.equal(await b.locator('.portal-scroll h1').count(), 1);
+    assert.equal(await b.locator('#portal-main').evaluate(el => el === document.activeElement), true);
+    if (href === '#lektion=glossar') {
+      await b.reload();
+      await b.locator('.portal-section-toggle[aria-expanded=true]').filter({ hasText: 'Glossar' }).waitFor();
+    }
+    await brand.click();
+    await start.waitFor();
+  }
+  await overview.getByRole('link', { name: 'Salesforce Zertifizierungstrainer' }).click();
+  assert.match(b.url(), /\/zertifizierungstrainer\/index\.html$/);
+  await b.goBack();
+  await start.waitFor();
+  await a.goto(base + '/#lektion=1.1.2');
   const search = b.getByRole('textbox', { name: 'Alle Inhalte durchsuchen' });
   await search.fill('4.1.1');
   await b.locator('.portal-search-result').first().waitFor();
@@ -61,8 +88,7 @@ async function checkPortal(browser, base) {
   await quizResult(b).waitFor();
   await b.getByRole('button', { name: /Als erledigt markiert$/ }).waitFor();
   await b.goBack();
-  assert.doesNotMatch(b.url(), /#lektion=/);
-  await quizResult(b).waitFor();
+  await start.waitFor();
 
   await a.getByText('Lernstand sichern', { exact: true }).click();
   const [download] = await Promise.all([
@@ -82,6 +108,13 @@ async function checkPortal(browser, base) {
   await quizResult(a).waitFor();
 
   await b.setViewportSize({ width: 320, height: 700 });
+  assert.equal(await start.isVisible(), true);
+  assert.equal(await b.locator('.portal-scroll').evaluate(el => el.scrollWidth <= el.clientWidth), true);
+  await b.locator('.portal-start').getByRole('link', { name: /^Modul 1 / }).click();
+  await b.getByRole('button', { name: 'Lektionen' }).click();
+  await brand.click();
+  await start.waitFor();
+  assert.equal(await b.locator('#portal-main').evaluate(el => el === document.activeElement && !el.inert), true);
   await b.getByRole('button', { name: 'Lektionen' }).click();
   await b.getByRole('button', { name: 'Schließen' }).press('Escape');
   assert.equal(await b.getByRole('button', { name: 'Lektionen' }).evaluate(el => el === document.activeElement), true);
@@ -102,7 +135,7 @@ async function checkPortal(browser, base) {
     };
   });
   const page = await denied.newPage();
-  await page.goto(base);
+  await page.goto(base + '/#lektion=1.1.2');
   await mark(page).click();
   assert.match(await page.getByRole('alert').textContent(), /konnte nicht gespeichert/);
   assert.equal(await mark(page).count(), 1);
@@ -195,7 +228,12 @@ async function checkOffline(browser) {
   const page = await offline.newPage();
   const open = file => page.goto(pathToFileURL(resolve(root, file)).href);
   await open('Lernportal-offline.html');
-  await mark(page).waitFor();
+  await page.locator('.portal-start-nav[aria-current=page]').waitFor();
+  await page.getByRole('heading', { name: 'Startübersicht' }).waitFor();
+  await page.locator('.portal-start').getByRole('link', { name: /^Modul 1 / }).click();
+  assert.match(page.url(), /#lektion=1\.1\.1$/);
+  await page.getByRole('link', { name: /Digital Sales Academy Batch 8/ }).click();
+  await page.locator('.portal-start-nav[aria-current=page]').waitFor();
   await page.locator('.portal-search input').fill('2.1.4');
   await page.locator('.portal-search input').press('Enter');
   await page.getByRole('link', { name: /SMARKETING Die perfekte Pipeline/ }).click();

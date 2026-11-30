@@ -190,10 +190,13 @@ assert.match(read('DBA Lernportal (offline).html'), /url=\.\/Lernportal-offline\
 assert.ok(!fs.existsSync(path.join(root, 'assets/kurs')));
 const storage = {};
 const original = component(read('Lernportal.dc.html'), read('quizData.js'), storage);
+assert.equal(original.renderVals().isStart, true);
+original.select('1.1.2');
 const sample = original.state.quizData['1.1.2'];
 sample.questions.forEach((q, i) => original.selectQuizAnswer(i, q.correctAnswer));
 original.submitQuiz();
 const reloaded = component(read('Lernportal.dc.html'), read('quizData.js'), storage);
+reloaded.select('1.1.2');
 assert.equal(reloaded.state.quizSubmitted, true);
 assert.equal(reloaded.renderVals().quiz.resultScoreText, sample.questions.length + ' von ' + sample.questions.length + ' Antworten richtig');
 console.log('Weiterleitungen, gespeicherte Quiz-Auswertung und Wiederholen geprüft.');
@@ -217,6 +220,7 @@ assert.equal(storedQuiz['1.1.2'].length, tabA.state.quizData['1.1.2'].questions.
 assert.equal(storedQuiz['4.1.1'].length, tabB.state.quizData['4.1.1'].questions.length);
 assert.equal(storedQuiz['1.1.2'][0], tabA.state.quizData['1.1.2'].questions[0].correctAnswer);
 const sharedReload = component(read('Lernportal.dc.html'), read('quizData.js'), shared);
+sharedReload.select('1.1.2');
 assert.equal(sharedReload.state.quizSubmitted, true);
 sharedReload.select('4.1.1');
 assert.equal(sharedReload.state.quizSubmitted, true);
