@@ -589,8 +589,10 @@
   <div class="actions">
     ${S.runs.length ? '<button class="btn btn--line" data-action="export">Lernstand exportieren</button>' : ''}
     ${full ? importControl() : ''}
+    ${full && S.runs.length ? '<button class="btn btn--danger" data-action="wipe">Lernstand zurücksetzen</button>' : ''}
   </div>
   ${full ? confirmBar('import', importMessage(), 'Importieren', false) : ''}
+  ${full ? confirmBar('wipe', 'Gesamten Lernstand in diesem Browser löschen? Alle Durchläufe und Bewertungen gehen verloren. Exportiere vorher eine Sicherung, wenn du sie behalten willst.', 'Lernstand löschen', true) : ''}
 </section>`;
   }
 
@@ -1485,6 +1487,10 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
         return;
       }
       if (c.type === 'restart') { replaceState(empty()); return; }
+      if (c.type === 'wipe') {
+        if (replaceState(empty(), true)) toast('Lernstand zurückgesetzt.');
+        return;
+      }
       if (c.type === 'import') {
         const parsed = pendingImport; pendingImport = null;
         if (parsed && replaceState(parsed, true)) toast('Lernstand importiert.');
@@ -1518,6 +1524,10 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
       return;
     }
     if (storageCorrupt) return;
+    if (a === 'wipe') {
+      openConfirm('wipe', '[data-action="wipe"]');
+      return;
+    }
     if (a === 'start') {
       const id = 'r' + (window.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2));
       S.runs.push({ id, mode: b.dataset.mode, start: todayStr(), log: [], done: {}, lastQ: {}, seen: {}, session: null });

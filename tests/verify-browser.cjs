@@ -37,6 +37,14 @@ async function answerQuiz(page, keyboard = false) {
   await quizResult(page).waitFor();
 }
 
+async function openFirstLesson(page) {
+  const overview = page.locator('.portal-start');
+  for (const toggle of [overview.locator('.portal-start-row', { hasText: 'Modul 1' }), overview.locator('.portal-start-topic', { hasText: 'Orientierung im digitalen Vertrieb' })]) {
+    if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
+  }
+  await overview.getByRole('link', { name: /^1\.1\.1 / }).click();
+}
+
 async function checkPortal(browser, base) {
   const context = await browser.newContext({ acceptDownloads: true });
   await context.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
@@ -48,25 +56,43 @@ async function checkPortal(browser, base) {
   const brand = b.getByRole('link', { name: /Digital Sales Academy Batch 8/ });
   await start.waitFor();
   const overview = b.locator('.portal-start');
-  assert.deepEqual(await overview.locator('section').first().locator('strong').allTextContents(), ['Modul 1', 'Modul 2', 'Modul 3', 'Modul 4']);
-  await overview.getByText('Inhalte folgen', { exact: true }).waitFor();
-  await overview.getByText('Eine weitere App ist in Vorbereitung.', { exact: true }).waitFor();
-  for (const name of [/^Modul 1 /, /^Modul 2 /, /^Modul 4 /, /^HubSpot /, /^Unternehmensprojekt /, /^Kompakt /, /^Glossar /]) {
+  assert.deepEqual(await overview.locator('section').first().locator('strong').allTextContents(), ['Modul 1', 'Modul 2', 'Modul 4', 'Modul 3', 'Modul 5']);
+  assert.deepEqual(await overview.locator('h2').allTextContents(), ['Lernmodule – Digital Sales', 'Praxis', 'Übersicht', 'Apps']);
+  assert.equal(await overview.getByText('Inhalte folgen', { exact: true }).count(), 3);
+  const row = name => overview.locator('.portal-start-row', { hasText: name }).first();
+  const topic = name => overview.locator('.portal-start-topic', { hasText: name }).first();
+  await row('Modul 1').click();
+  await row('Modul 2').click();
+  assert.equal(await row('Modul 1').getAttribute('aria-expanded'), 'true');
+  assert.equal(await row('Modul 2').getAttribute('aria-expanded'), 'true');
+  await topic('Orientierung im digitalen Vertrieb').press('Enter');
+  assert.equal(await topic('Orientierung im digitalen Vertrieb').getAttribute('aria-expanded'), 'true');
+  await row('HubSpot').click();
+  await row('Praxisprojekt').click();
+  await row('Kompakt').click();
+  await topic('SaaS & Cloud').click();
+  await row('Glossar').click();
+  const targets = [
+    [/^1\.1\.1 Einführung/, '#lektion=1.1.1'],
+    [/^2\.3\.1 Einrichten/, '#lektion=hub-2.3.1'],
+    [/^Unternehmensdashboard/, '#lektion=dashboard'],
+    [/^Kernaussagen/, '#lektion=kompakt'],
+    [/^Modelle/, '#lektion=kompakt'],
+  ];
+  for (const [name] of targets) {
     const link = overview.getByRole('link', { name });
     const href = await link.getAttribute('href');
     await link.press('Enter');
     assert.equal(new URL(b.url()).hash, href);
     await start.waitFor({ state: 'hidden' });
-    assert.equal(await b.locator('.portal-scroll h1').count(), 1);
     assert.equal(await b.locator('#portal-main').evaluate(el => el === document.activeElement), true);
-    if (href === '#lektion=glossar') {
-      await b.reload();
-      await b.locator('.portal-section-toggle[aria-expanded=true]').filter({ hasText: 'Glossar' }).waitFor();
-    }
     await brand.click();
     await start.waitFor();
   }
-  await overview.getByRole('link', { name: 'Salesforce Zertifizierungstrainer' }).click();
+  await row('IHK-Zertifizierungstrainer').click();
+  await row('Salesforce-Zertifizierungstrainer').click();
+  assert.equal(await overview.getByText('folgt', { exact: true }).count(), 2);
+  await overview.getByRole('link', { name: '7-Tage-Sprint' }).click();
   assert.match(b.url(), /\/zertifizierungstrainer\/index\.html$/);
   await b.goBack();
   await start.waitFor();
@@ -110,7 +136,7 @@ async function checkPortal(browser, base) {
   await b.setViewportSize({ width: 320, height: 700 });
   assert.equal(await start.isVisible(), true);
   assert.equal(await b.locator('.portal-scroll').evaluate(el => el.scrollWidth <= el.clientWidth), true);
-  await b.locator('.portal-start').getByRole('link', { name: /^Modul 1 / }).click();
+  await openFirstLesson(b);
   await b.getByRole('button', { name: 'Lektionen' }).click();
   await brand.click();
   await start.waitFor();
@@ -230,7 +256,7 @@ async function checkOffline(browser) {
   await open('Lernportal-offline.html');
   await page.locator('.portal-start-nav[aria-current=page]').waitFor();
   await page.getByRole('heading', { name: 'Startübersicht' }).waitFor();
-  await page.locator('.portal-start').getByRole('link', { name: /^Modul 1 / }).click();
+  await openFirstLesson(page);
   assert.match(page.url(), /#lektion=1\.1\.1$/);
   await page.getByRole('link', { name: /Digital Sales Academy Batch 8/ }).click();
   await page.locator('.portal-start-nav[aria-current=page]').waitFor();

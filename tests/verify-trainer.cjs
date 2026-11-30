@@ -499,5 +499,22 @@ assert.ok(lateSession.tasks.every(t => t.kind === 'wdh'));
   await new Promise(resolve => setTimeout(resolve, 160));
   assert.equal(queryRefocused, true);
 
-  console.log('Zertifizierungstrainer: 139 Begriffe, 598 Fragen, Lernregeln, Import, Wiederherstellung, Rate-Status, Tagesvorschau, Pausieren und Fortsetzen, Wechsel zu Lektion 2, Tab-Konflikte, fehlgeschlagene Schreibzugriffe, Zeitreise und Audit-Befunde geprüft.');
+  const wipeStore = {};
+  const wiper = trainer(wipeStore);
+  assert.ok(!wiper.box.innerHTML.includes('data-action="wipe"'));
+  wiper.click('start', { mode: 'sprint' });
+  wiper.click('tab', { tab: 'fahrplan' });
+  assert.ok(wiper.box.innerHTML.includes('Lernstand zurücksetzen'));
+  const beforeWipe = wipeStore['zt.v1'];
+  wiper.click('wipe');
+  assert.ok(wiper.box.innerHTML.includes('Gesamten Lernstand in diesem Browser löschen?'));
+  wiper.click('confirm-no');
+  assert.equal(JSON.parse(wipeStore['zt.v1']).runs.length, 1);
+  wiper.click('wipe');
+  wiper.click('confirm-yes');
+  assert.equal(JSON.parse(wipeStore['zt.v1']).runs.length, 0);
+  assert.equal(wipeStore['zt.v1.backup'], beforeWipe);
+  assert.ok(!wiper.box.innerHTML.includes('data-action="wipe"'));
+
+  console.log('Zertifizierungstrainer: 139 Begriffe, 598 Fragen, Lernregeln, Import, Wiederherstellung, Rate-Status, Tagesvorschau, Pausieren und Fortsetzen, Wechsel zu Lektion 2, Tab-Konflikte, fehlgeschlagene Schreibzugriffe, Zurücksetzen, Zeitreise und Audit-Befunde geprüft.');
 })();
