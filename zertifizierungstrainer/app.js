@@ -33,13 +33,29 @@
   const { empty, parseState } = window.createZTStateValidator({ TERM, Q, D, MODES, RES, KIND });
 
   const structuredCopy = value => JSON.parse(JSON.stringify(value));
+  function persistedState(next) {
+    const active = next?.runs.find(r => r.id === next.active);
+    if (!active) return { runs: [] };
+    const session = active.session;
+    return { runs: [{
+      id: active.id,
+      log: active.log.slice(),
+      session: session && {
+        id: session.id,
+        i: session.i,
+        tasks: session.tasks.map(t => t && { qid: t.qid }),
+        results: session.results.map(x => x && structuredCopy(x)),
+        ui: session.ui && structuredCopy(session.ui),
+      },
+    }] };
+  }
 
   function read(key) {
     try { return localStorage.getItem(key); } catch { return null; }
   }
   let snapshot = read(KEY);
   let S = parseState(snapshot);
-  let persisted = S && structuredCopy(S);
+  let persisted = persistedState(S);
   let storageCorrupt = !S;
   if (storageCorrupt) rememberCorrupt();
   S ||= empty();
@@ -60,7 +76,7 @@
       const raw = JSON.stringify(next);
       localStorage.setItem(KEY, raw);
       snapshot = raw;
-      persisted = JSON.parse(raw);
+      persisted = persistedState(next);
       try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* Der Hauptstand ist gesichert. */ }
       return true;
     } catch {
@@ -110,9 +126,13 @@
 
   /* ---------- Lernstand je Begriff ---------- */
   // Unabhängiger Nachweis: offen, ohne Hilfe, Definition oder Abgrenzung, erster solcher Versuch des Tages.
+  const analysisCache = new WeakMap();
   function analyze(r) {
-    const gap = MODES[r.mode].gap;
     const today = todayStr();
+    const cached = analysisCache.get(r);
+    if (cached && cached.log === r.log && cached.length === r.log.length && cached.mode === r.mode &&
+      cached.start === r.start && cached.today === today) return cached.value;
+    const gap = MODES[r.mode].gap;
     const out = new Map();
     TERMS.forEach(t => out.set(t.nr, {
       nr: t.nr, status: 'ungeprueft', indep: [], first: null, second: null, confirmed: null, shortened: false,
@@ -155,6 +175,7 @@
       a.dueDays = diffDays(a.due, today);
       a.todayIndep = a.indep.some(e => e.d === today);
     });
+    analysisCache.set(r, { log: r.log, length: r.log.length, mode: r.mode, start: r.start, today, value: out });
     return out;
   }
   const STATUS = {
@@ -326,27 +347,66 @@
   }
 
   /* ---------- Adaptiver Plan ---------- */
-  function interleaved(nrs) {
+  function termLanes(nrs) {
     const byCat = new Map();
     nrs.forEach(nr => { const c = TERM.get(nr).cat; if (!byCat.has(c)) byCat.set(c, []); byCat.get(c).push(nr); });
-    const lanes = [...byCat.values()]; const out = [];
-    while (lanes.some(l => l.length)) lanes.forEach(l => { if (l.length) out.push(l.shift()); });
+    return [...byCat.values()];
+  }
+  function interleaved(lanes, reserved, limit, indexes) {
+    const out = [];
+    let remaining = lanes.reduce((count, lane, i) => count + lane.length - indexes[i], 0);
+    while (remaining && out.length < limit) lanes.forEach((lane, i) => {
+      if (indexes[i] < lane.length && out.length < limit) {
+        const nr = lane[indexes[i]++];
+        remaining--;
+        if (!reserved.has(nr)) out.push(nr);
+      }
+    });
     return out;
   }
-  function adaptivePlanInfo(r, A, today = todayStr(), reserved = new Set(), plannedToday = 0) {
-    const day = dayOf(r, today);
+  function adaptivePlanSource(r, A) {
     const c = stats(r, A);
-    c.ungeprueft -= [...reserved].filter(nr => !A.get(nr).first).length;
-    const newToday = [...A.values()].filter(a => a.first && a.first.d === today).length;
-    const daysLeft = Math.max(1, 14 - day + 1);
-    const perDay = day <= 14 ? Math.ceil((c.ungeprueft + newToday + plannedToday) / daysLeft) : c.ungeprueft;
-    const due = [...A.values()].filter(a => a.first && a.due <= today && !reserved.has(a.nr) && !a.indep.some(e => e.d === today) && a.status !== 'bestaetigt');
-    const control = [...A.values()].filter(a => a.status === 'bestaetigt' && a.due <= today && !reserved.has(a.nr) && !a.indep.some(e => e.d === today) && day <= 21);
-    const phase = day <= 7 ? 1 : day <= 14 ? 2 : 3;
-    return { day, c, newToday, perDay, quotaLeft: Math.max(0, perDay - newToday - plannedToday), due, control, phase, daysLeft };
+    const newByDate = new Map();
+    A.forEach(a => {
+      if (a.first) newByDate.set(a.first.d, (newByDate.get(a.first.d) || 0) + 1);
+    });
+    const due = [...A.values()].filter(a => a.first && a.status !== 'bestaetigt');
+    const control = [...A.values()].filter(a => a.status === 'bestaetigt');
+    const solid = new Set([...A.values()].filter(a => a.status !== 'ungeprueft' && a.lastRes === 'voll').map(a => a.nr));
+    const cases = D.questions.filter(q => q.fn === 'anw' && q.terms.some(nr => solid.has(nr)) && !r.seen[q.id]);
+    const unchecked = termLanes(TERMS.filter(t => !A.get(t.nr).first).map(t => t.nr));
+    return { c, newByDate, due, control, cases, unchecked };
   }
-  function buildAdaptiveLesson(r, slot, extraBlock, { A = analyze(r), date = todayStr(), reserved = new Set(), plannedToday = 0, plannedCases = new Set() } = {}) {
-    const info = adaptivePlanInfo(r, A, date, reserved, plannedToday);
+  function adaptivePlanContext(r, A, today, source = adaptivePlanSource(r, A)) {
+    const day = dayOf(r, today);
+    const phase = day <= 7 ? 1 : day <= 14 ? 2 : 3;
+    const due = source.due.filter(a => a.due <= today && !a.indep.some(e => e.d === today));
+    const control = day <= 21 ? source.control.filter(a => a.due <= today && !a.indep.some(e => e.d === today)) : [];
+    const cases = source.cases.filter(q => phase === 3 || !q.reserved);
+    return {
+      day, c: source.c, newToday: source.newByDate.get(today) || 0,
+      daysLeft: Math.max(1, 14 - day + 1), due, control, phase,
+      unchecked: source.unchecked, cases,
+    };
+  }
+  function adaptivePlanInfo(r, A, date = todayStr(), reserved = new Set(), plannedToday = 0, context = null) {
+    context ||= adaptivePlanContext(r, A, date);
+    const c = { ...context.c };
+    c.ungeprueft -= [...reserved].filter(nr => !A.get(nr).first).length;
+    const perDay = context.day <= 14 ? Math.ceil((c.ungeprueft + context.newToday + plannedToday) / context.daysLeft) : c.ungeprueft;
+    return {
+      ...context,
+      c,
+      perDay,
+      quotaLeft: Math.max(0, perDay - context.newToday - plannedToday),
+      due: context.due.filter(a => !reserved.has(a.nr)),
+      control: context.control.filter(a => !reserved.has(a.nr)),
+    };
+  }
+  function buildAdaptiveLesson(r, slot, extraBlock, { A = analyze(r), date = todayStr(), reserved = new Set(), plannedToday = 0, plannedCases = new Set(), context = null, uncheckedIndexes = null } = {}) {
+    context ||= adaptivePlanContext(r, A, date);
+    uncheckedIndexes ||= context.unchecked.map(() => 0);
+    const info = adaptivePlanInfo(r, A, date, reserved, plannedToday, context);
     const tasks = []; const used = new Set();
     const dueSorted = info.due.slice().sort((x, y) => (y.lastRes === 'falsch') - (x.lastRes === 'falsch') || y.wrong - x.wrong || x.due.localeCompare(y.due));
     if (slot === 2 && !extraBlock) {
@@ -356,15 +416,13 @@
     }
     const pushDue = n => dueSorted.forEach(a => { if (n > 0 && !used.has(a.nr)) { tasks.push(task(r, a.nr, 'wdh')); used.add(a.nr); n--; } });
     pushDue(slot === 1 ? 6 : 4);
-    const unchecked = interleaved(TERMS.filter(t => !A.get(t.nr).first && !reserved.has(t.nr)).map(t => t.nr));
-    let quota = extraBlock ? 6 : info.phase === 3 ? Math.min(unchecked.length, 6) : Math.ceil(info.quotaLeft / (slot === 1 && !r.done['a' + info.day + 'l1'] ? 2 : 1));
+    let quota = extraBlock ? 6 : info.phase === 3 ? 6 : Math.ceil(info.quotaLeft / (slot === 1 && !r.done['a' + info.day + 'l1'] ? 2 : 1));
     if (info.phase === 1 && !extraBlock) quota = Math.max(quota, 6);
-    unchecked.slice(0, quota).forEach(nr => { tasks.push(task(r, nr, 'erst')); used.add(nr); });
+    interleaved(context.unchecked, reserved, quota, uncheckedIndexes).forEach(nr => { tasks.push(task(r, nr, 'erst')); used.add(nr); });
     pushDue(12 - tasks.length);
     if (tasks.length < 12) info.control.slice(0, 12 - tasks.length).forEach(a => { if (!used.has(a.nr)) { tasks.push(task(r, a.nr, 'wdh', { control: true })); used.add(a.nr); } });
     if (info.phase >= 2 || (slot === 2 && tasks.length < 8)) {
-      const solid = [...A.values()].filter(a => a.status !== 'ungeprueft' && a.lastRes === 'voll').map(a => a.nr);
-      const cases = D.questions.filter(q => q.fn === 'anw' && (info.phase === 3 || !q.reserved) && q.terms.some(nr => solid.includes(nr)) && !r.seen[q.id] && !plannedCases.has(q.id));
+      const cases = context.cases.filter(q => !plannedCases.has(q.id));
       cases.slice(0, info.phase === 3 ? 3 : 1).forEach(q => tasks.push(taskQ(r, q, 'pruef')));
     }
     const id = 'a' + info.day + 'l' + slot;
@@ -472,7 +530,7 @@
     const previousRun = run()?.id;
     const keepView = !inLesson(run());
     const next = parseState(latest);
-    persisted = next && structuredCopy(next);
+    persisted = persistedState(next);
     adopt(next);
     if (keepView && run()?.id === previousRun && !inLesson(run())) view = { ...previousView, confirm: null };
     if (storageCorrupt) rememberCorrupt();
@@ -852,22 +910,33 @@ ${legendBox()}
   }
 
   function adaptiveBoard(r, A) {
-    const info = adaptivePlanInfo(r, A);
     const today = todayStr();
+    const planSource = adaptivePlanSource(r, A);
+    const todayContext = adaptivePlanContext(r, A, today, planSource);
+    const info = adaptivePlanInfo(r, A, today, new Set(), 0, todayContext);
     const days = [];
     const reserved = new Set();
     const plannedCases = new Set();
+    const uncheckedIndexes = todayContext.unchecked.map(() => 0);
+    const entriesBySlot = new Map();
+    r.log.forEach(e => {
+      if (!e.slot) return;
+      if (!entriesBySlot.has(e.slot)) entriesBySlot.set(e.slot, []);
+      entriesBySlot.get(e.slot).push(e);
+    });
     for (let n = Math.max(1, info.day); n <= MODES.adaptiv.days; n++) {
       const date = addDays(r.start, n - 1);
+      let context = date === today ? todayContext : null;
       let plannedToday = 0;
       const windows = [1, 2].map(slot => {
         const id = 'a' + n + 'l' + slot;
         const done = r.done[id];
-        const completed = done && r.log.filter(e => e.slot === id).map(e => ({ nr: e.nr, kind: e.kind, fn: e.fn, guess: isGuess(e) }));
+        const completed = done && (entriesBySlot.get(id) || []).map(e => ({ nr: e.nr, kind: e.kind, fn: e.fn, guess: isGuess(e) }));
         if (done) return { slot, done, items: completed };
         const paused = r.session?.paused && r.session.id === id ? r.session : null;
+        if (!paused && !context) context = adaptivePlanContext(r, A, date, planSource);
         const tasks = paused ? paused.tasks.slice(paused.i)
-          : buildAdaptiveLesson(r, slot, false, { A, date, reserved, plannedToday, plannedCases }).tasks.filter(Boolean);
+          : buildAdaptiveLesson(r, slot, false, { A, date, reserved, plannedToday, plannedCases, context, uncheckedIndexes }).tasks.filter(Boolean);
         tasks.forEach(t => {
           if (t.kind === 'erst') plannedToday++;
           if (t.kind === 'erst' || t.kind === 'wdh') reserved.add(t.nr);

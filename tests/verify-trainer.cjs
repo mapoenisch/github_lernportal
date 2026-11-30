@@ -90,6 +90,13 @@ run.log = [e(day(-6), 'voll'), e(day(-2), 'voll')];
 assert.strictEqual(ZT.analyze(run).get(39).status, 'bestaetigt');
 run.log = [e(day(-6), 'voll'), e(day(-5), 'voll')];
 assert.strictEqual(ZT.analyze(run).get(39).status, 'einmal');
+const cachedRun = { ...run, log: [e(day(-6), 'voll')] };
+const cachedAnalysis = ZT.analyze(cachedRun);
+assert.strictEqual(ZT.analyze(cachedRun), cachedAnalysis);
+cachedRun.log.push(e(day(-2), 'voll'));
+assert.strictEqual(ZT.analyze(cachedRun).get(39).status, 'bestaetigt');
+cachedRun.log.length = 1;
+assert.strictEqual(ZT.analyze(cachedRun).get(39).status, 'einmal');
 // Übung nach Hinweis zählt nicht als Nachweis
 run.log = [e(day(-6), 'voll'), e(day(-1), 'voll', { indep: false, assisted: true })];
 assert.strictEqual(ZT.analyze(run).get(39).status, 'einmal');
