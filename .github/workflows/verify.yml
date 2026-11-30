@@ -13,12 +13,12 @@ jobs:
     # Playwright 1.58 supports Ubuntu 24.04.
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: npm ci
@@ -38,7 +38,7 @@ jobs:
       - run: python scripts/package_pages.py dist/pages
       - name: Pages-Paket hochladen
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist/pages
           include-hidden-files: true
