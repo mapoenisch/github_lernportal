@@ -33,34 +33,49 @@
 <helmet>
 <link rel="stylesheet" href="./assets/vendor/portal-fonts/fonts.css">
 <style>
+  :root{
+    --dba-ink:#14171E;--dba-ink-2:#1A1D24;--dba-ink-soft:#565C69;--dba-ink-muted:#656A77;
+    --dba-line:#E4E1D9;--dba-line-soft:#EDEAE3;
+    --dba-paper:#F5F4F0;--dba-paper-2:#FAF9F6;--dba-paper-3:#F3F1EC;
+    --dba-night:#14161C;--dba-side-text:#AEB3BE;--dba-side-strong:#F1F2F4;--dba-side-label:#C7CAD2;--dba-side-subtle:#9AA0AC;--dba-side-muted:#8C92A0;
+    --dba-teal:#22707B;--dba-teal-deep:#123E45;--dba-teal-light:#7FC7B9;--dba-teal-pale:#A8DCD1;--dba-teal-tint:#EAF4F1;
+    --dba-coral:#E4694B;--dba-coral-ink:#B4472D;--dba-green-ink:#17704A;
+  }
   *{box-sizing:border-box}
+  .portal-search input::placeholder{color:var(--dba-ink-muted);opacity:1}
+  .portal-search input:focus-visible{outline:2px solid var(--dba-teal);outline-offset:2px;border-color:var(--dba-teal)}
+  .portal-backup summary{cursor:pointer;min-height:32px;display:flex;align-items:center;font:600 13px/1.3 'Public Sans',sans-serif;color:var(--dba-side-strong)}
+  .portal-backup button{min-height:32px;padding:6px 14px;margin-top:6px;border:1px solid rgba(255,255,255,.22);border-radius:8px;background:transparent;color:var(--dba-side-strong);font:600 13px/1 'Public Sans',sans-serif;cursor:pointer}
+  .portal-backup button:hover{background:rgba(255,255,255,.08)}
+  .portal-backup label{font:500 12.5px/1.4 'Public Sans',sans-serif;color:var(--dba-side-text)}
+  .portal-backup input[type=file]{margin-top:6px;min-height:32px;font:500 12.5px/1.4 'Public Sans',sans-serif;color:var(--dba-side-text)}
   .portal-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .portal-table-wrap{margin-top:18px;border:1px solid #E4E1D9;border-radius:16px;overflow-x:auto;background:#fff}
+  .portal-table-wrap{margin-top:18px;border:1px solid var(--dba-line);border-radius:16px;overflow-x:auto;background:#fff}
   .portal-lesson-table{width:100%;table-layout:fixed;border-collapse:collapse;font:400 14px/1.5 'Public Sans',sans-serif}
-  .portal-lesson-table th,.portal-lesson-table td{overflow-wrap:anywhere;text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #EDEAE3}
-  .portal-lesson-table th{background:#F3F1EC}
+  .portal-lesson-table th,.portal-lesson-table td{overflow-wrap:anywhere;text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--dba-line-soft)}
+  .portal-lesson-table th{background:var(--dba-paper-3)}
   .portal-lesson-table tr:last-child td{border-bottom:0}
-  .portal-quiz label:focus-within{outline:2px solid #22707B;outline-offset:2px}
+  .portal-quiz label:focus-within{outline:2px solid var(--dba-teal);outline-offset:2px}
   html,body{margin:0;padding:0}
-  body{font-family:'Public Sans',sans-serif;background:#14161C}
-  ::selection{background:#E4694B;color:#fff}
+  body{font-family:'Public Sans',sans-serif;background:var(--dba-night)}
+  ::selection{background:var(--dba-coral-ink);color:#fff}
   ::-webkit-scrollbar{width:10px;height:10px}
   ::-webkit-scrollbar-thumb{background:rgba(140,145,160,.35);border-radius:8px}
   ::-webkit-scrollbar-track{background:transparent}
   input::placeholder{color:#A6ABB6}
   .portal-shell,.portal-workspace{height:100vh;height:100dvh}
   .portal-workspace{display:flex;min-width:0}
-  .portal-sidebar{flex:0 0 320px;width:320px;display:flex;flex-direction:column;background:#14161C;border-right:1px solid rgba(255,255,255,.05)}
+  .portal-sidebar{flex:0 0 320px;width:320px;display:flex;flex-direction:column;background:var(--dba-night);border-right:1px solid rgba(255,255,255,.05)}
   .portal-menu,.portal-drawer-close,.portal-drawer-scrim{display:none}
-  .portal-skip{position:fixed;top:8px;left:8px;z-index:150;transform:translateY(-200%);padding:12px;color:#fff;background:#123E45;border-radius:8px}
+  .portal-skip{position:fixed;top:8px;left:8px;z-index:150;transform:translateY(-200%);padding:12px;color:#fff;background:var(--dba-teal-deep);border-radius:8px}
   .portal-skip:focus{transform:none}
-  .portal-shell :focus-visible{outline:2px solid #22707B;outline-offset:3px}
-  .portal-sidebar :focus-visible,.portal-overlay :focus-visible{outline-color:#7FC7B9}
+  .portal-shell :focus-visible{outline:2px solid var(--dba-teal);outline-offset:3px}
+  .portal-sidebar :focus-visible,.portal-overlay :focus-visible{outline-color:var(--dba-teal-light)}
   .portal-brand{display:flex;align-items:center;gap:12px;text-decoration:none;border-radius:8px}
-  .portal-start-nav{display:block;padding:10px;border-radius:8px;color:#F1F2F4;font-size:13px;font-weight:700;text-decoration:none}
+  .portal-start-nav{display:block;padding:10px;border-radius:8px;color:var(--dba-side-strong);font-size:13px;font-weight:700;text-decoration:none}
   .portal-start-nav:hover,.portal-start-nav[aria-current="page"]{background:rgba(255,255,255,.08)}
   .portal-start{max-width:960px;margin:0 auto;padding:clamp(28px,5vw,54px) clamp(20px,4vw,40px) 72px}
-  .portal-start h1{margin:0 0 28px;font:900 clamp(32px,5vw,46px)/1.08 'Archivo',sans-serif;letter-spacing:-.025em;color:#14171E}
+  .portal-start h1{margin:0 0 28px;font:900 clamp(32px,5vw,46px)/1.08 'Archivo',sans-serif;letter-spacing:-.025em;color:var(--dba-ink)}
   .portal-start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;align-items:start}
   .portal-start-col{display:grid;gap:32px;align-content:start;min-width:0}
   .portal-start-apps{grid-column:1/-1}
@@ -69,15 +84,15 @@
   .portal-start-group[data-tone="overview"]{--tone:#5E4B85;--tone-bg:#ECE8F3;--tone-line:#D8D0E6;--tone-sub:#F7F5FA;--tone-hover:#E0D9EC}
   .portal-start-group[data-tone="apps"]{--tone:#7A5B0C;--tone-bg:#F4ECD7;--tone-line:#E4D6B1;--tone-sub:#FBF8EF;--tone-hover:#ECDFBF}
   .portal-start-group h2{margin:0 0 10px;font:800 16px/1.35 'Archivo',sans-serif;color:var(--tone)}
-  .portal-start-sub{margin:18px 0 8px;font:700 13px/1.3 'Public Sans',sans-serif;color:#565C69}
+  .portal-start-sub{margin:18px 0 8px;font:700 13px/1.3 'Public Sans',sans-serif;color:var(--dba-ink-soft)}
   .portal-start-block:first-of-type .portal-start-sub{margin-top:0}
   .portal-start-list{list-style:none;margin:0;padding:0;border:1px solid var(--tone-line);border-radius:12px;background:#fff;overflow:hidden}
   .portal-start-list>li+li{border-top:1px solid var(--tone-line)}
-  .portal-start-row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;border:0;background:var(--tone-bg);color:#1A1D24;font:inherit;text-align:left;cursor:pointer;transition:background-color .15s ease}
+  .portal-start-row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;border:0;background:var(--tone-bg);color:var(--dba-ink-2);font:inherit;text-align:left;cursor:pointer;transition:background-color .15s ease}
   button.portal-start-row:hover{background:var(--tone-hover)}
   .portal-start-row--pending{cursor:default;background:#F7F6F2}
   .portal-start-icon{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#fff;color:var(--tone)}
-  .portal-start-row--pending .portal-start-icon{color:#8A8F9C}
+  .portal-start-row--pending .portal-start-icon{color:var(--dba-ink-muted)}
   .portal-start-icon::before{content:'';width:20px;height:20px;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
   .portal-start-text{flex:1;min-width:0;display:grid;gap:3px}
   .portal-start-text strong{font:800 14px/1.3 'Archivo',sans-serif}
@@ -85,20 +100,20 @@
   .portal-start-text span:empty{display:none}
   .portal-start-chevron{flex:0 0 auto;width:20px;height:20px;background:var(--tone);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
   [aria-expanded="true"]>.portal-start-chevron{transform:rotate(180deg)}
-  .portal-start-badge{flex:0 0 auto;padding:5px 9px;border:1px solid #E4E1D9;border-radius:99px;background:#fff;font:700 11.5px/1 'Public Sans',sans-serif;color:#565C69;white-space:nowrap}
+  .portal-start-badge{flex:0 0 auto;padding:5px 9px;border:1px solid var(--dba-line);border-radius:99px;background:#fff;font:700 11.5px/1 'Public Sans',sans-serif;color:var(--dba-ink-soft);white-space:nowrap}
   .portal-start-body:not(:empty){padding:6px 8px 10px;border-top:1px solid var(--tone-line);background:var(--tone-sub)}
   .portal-start-body ul{list-style:none;margin:0;padding:0}
-  .portal-start-topic{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:#1A1D24;font:600 13.5px/1.35 'Public Sans',sans-serif;text-align:left;cursor:pointer}
+  .portal-start-topic{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--dba-ink-2);font:600 13.5px/1.35 'Public Sans',sans-serif;text-align:left;cursor:pointer}
   .portal-start-topic:hover{background:var(--tone-bg)}
   .portal-start-topic .portal-start-chevron{width:18px;height:18px}
   .portal-start-code{flex:0 0 auto;min-width:34px;font:800 11.5px/1.35 'Archivo',sans-serif;color:var(--tone)}
   .portal-start-code:empty{display:none}
   .portal-start-label{flex:1;min-width:0}
   .portal-start-leaves:not(:empty){margin:2px 0 6px 21px;padding-left:8px;border-left:1px solid var(--tone-line)}
-  .portal-start-leaf{display:flex;align-items:center;gap:10px;min-height:40px;padding:7px 10px;border-radius:8px;color:#1A1D24;text-decoration:none;font:500 13px/1.4 'Public Sans',sans-serif}
+  .portal-start-leaf{display:flex;align-items:center;gap:10px;min-height:40px;padding:7px 10px;border-radius:8px;color:var(--dba-ink-2);text-decoration:none;font:500 13px/1.4 'Public Sans',sans-serif}
   a.portal-start-leaf:hover{background:var(--tone-bg)}
-  .portal-start-leaf .portal-start-code{min-width:42px;font-size:10.5px}
-  .portal-start-leaf--pending{color:#6B7080}
+  .portal-start-leaf .portal-start-code{min-width:44px;font-size:11px}
+  .portal-start-leaf--pending{color:var(--dba-ink-muted)}
   .portal-start-done{flex:0 0 auto;width:16px;height:16px;background:var(--tone);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
   .portal-start-icon[data-icon="cart"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.59,21.41Q5,20.83 5,20t0.59-1.41T7,18q0.83,0 1.41,0.59Q9,19.18 9,20T8.41,21.41Q7.83,22 7,22T5.59,21.41Zm10,0Q15,20.83 15,20t0.59-1.41T17,18t1.41,0.59Q19,19.18 19,20t-0.59,1.41T17,22t-1.41-0.59ZM6.15,6l2.4,5h7L18.3,6H6.15ZM5.2,4H19.95q0.57,0 0.88,0.51t0.02,1.04l-3.55,6.4q-0.27,0.5-0.74,0.78T15.55,13H8.1L7,15H19v2H7q-1.13,0-1.7-0.99q-0.58-0.99-0.05-1.96L6.6,11.6L3,4H1V2H4.25L5.2,4Zm3.35,7h7h-7Z'/%3E%3C/svg%3E")}
   .portal-start-icon[data-icon="tools"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.48,21.91q-0.18-0.06-0.32-0.21l-5.1-5.1q-0.15-0.15-0.21-0.33T12.78,15.9t0.06-0.38t0.21-0.33l2.13-2.13q0.15-0.15 0.32-0.21t0.38-0.06t0.38,0.06t0.32,0.21l5.1,5.1q0.15,0.15 0.21,0.32t0.06,0.38t-0.06,0.38t-0.21,0.32L19.55,21.7q-0.15,0.15-0.32,0.21t-0.38,0.06t-0.38-0.06Zm0.38-2.31l0.73-0.73L15.9,15.2l-0.72,0.72l3.68,3.68ZM4.74,21.93Q4.55,21.85 4.4,21.7L2.3,19.6q-0.15-0.15-0.23-0.34T2,18.88T2.08,18.5T2.3,18.18l5.3-5.3H9.73l0.85-0.85L6.45,7.9H5.03L2,4.88L4.83,2.05L7.85,5.07V6.5l4.13,4.13l2.9-2.9L13.8,6.65l1.4-1.4H12.38l-0.7-0.7L15.23,1l0.7,0.7V4.52l1.4-1.4l3.55,3.55Q21.3,7.1 21.53,7.64q0.22,0.54 0.22,1.14q0,0.6-0.22,1.15q-0.23,0.55-0.65,0.97L18.75,8.77l-1.4,1.4L16.3,9.13L11.13,14.3v2.1l-5.3,5.3Q5.68,21.85 5.5,21.93Q5.33,22 5.13,22T4.74,21.93ZM5.13,19.6l4.25-4.25V14.63H8.65L4.4,18.88L5.13,19.6Zm0,0L4.4,18.88l0.38,0.35L5.13,19.6Zm13.73,0l0.73-0.73L18.85,19.6Z'/%3E%3C/svg%3E")}
@@ -123,7 +138,7 @@
     .portal-sidebar[data-open="true"]{display:flex}
     .portal-drawer-scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(15,17,22,.66)}
     .portal-menu,.portal-drawer-close{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid;border-radius:10px;font:700 13px 'Archivo',sans-serif;cursor:pointer;white-space:nowrap}
-    .portal-menu{color:#123E45;background:#fff;border-color:#E4E1D9}
+    .portal-menu{color:var(--dba-teal-deep);background:#fff;border-color:var(--dba-line)}
     .portal-drawer-close{margin:8px 12px;color:#E7ECEA;background:transparent;border-color:#525660}
     .portal-sidebar nav button,.portal-sidebar nav a{min-height:44px}
     .portal-header{padding:0 16px!important;gap:10px!important;height:60px!important}
@@ -159,7 +174,7 @@
 <script src="./quizData.js"></script>
 </helmet>
 
-<div class="portal-shell" style="overflow:hidden;background:#14161C;font-family:'Public Sans',sans-serif;color:#1A1D24">
+<div class="portal-shell" style="overflow:hidden;background:var(--dba-night);font-family:'Public Sans',sans-serif;color:var(--dba-ink-2)">
 
   <div class="portal-workspace">
   <a class="portal-skip" href="#portal-main" onClick="{{ onSkip }}">Zum Inhalt springen</a>
@@ -167,10 +182,10 @@
     <button type="button" class="portal-drawer-close" onClick="{{ onCloseMenu }}">Menü schließen</button>
     <div style="padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.06)">
       <a class="portal-brand" href="#lektion=start" onClick="{{ onStart }}" aria-label="Digital Sales Academy Batch 8 · Lernportal – zur Startseite">
-        <div style="width:40px;height:40px;border-radius:11px;background:linear-gradient(140deg,#22707B,#123E45);display:flex;align-items:center;justify-content:center;font:900 15px 'Archivo',sans-serif;color:#fff;letter-spacing:.02em;flex:0 0 auto">DBA</div>
+        <div style="width:40px;height:40px;border-radius:11px;background:linear-gradient(140deg,var(--dba-teal),var(--dba-teal-deep));display:flex;align-items:center;justify-content:center;font:900 15px 'Archivo',sans-serif;color:#fff;letter-spacing:.02em;flex:0 0 auto">DBA</div>
         <div style="min-width:0">
           <div style="font:800 15px/1.15 'Archivo',sans-serif;color:#fff;letter-spacing:-.01em">Digital Sales Academy</div>
-          <div style="font:600 11.5px/1.2 'Public Sans',sans-serif;color:#8A8F9C;letter-spacing:.03em;margin-top:2px">Batch 8 · Lernportal</div>
+          <div style="font:600 11.5px/1.2 'Public Sans',sans-serif;color:var(--dba-side-subtle);letter-spacing:.03em;margin-top:2px">Batch 8 · Lernportal</div>
         </div>
       </a>
     </div>
@@ -179,15 +194,15 @@
       <a class="portal-start-nav" href="#lektion=start" aria-current="{{ startCurrent }}" onClick="{{ onStart }}">Startseite</a>
       <sc-for list="{{ modules }}" as="mod" hint-placeholder-count="2">
         <div style="padding:16px 10px 2px;display:flex;align-items:baseline;gap:8px">
-          <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E4694B">{{ mod.label }}</span>
-          <span style="font:600 11px/1 'Public Sans',sans-serif;color:#666B79">{{ mod.weeksLabel }}</span>
+          <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-coral)">{{ mod.label }}</span>
+          <span style="font:600 11px/1 'Public Sans',sans-serif;color:var(--dba-side-muted)">{{ mod.weeksLabel }}</span>
         </div>
-        <div style="font:700 13px/1.35 'Public Sans',sans-serif;color:#C7CAD2;padding:0 10px 6px">{{ mod.title }}</div>
+        <div style="font:700 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label);padding:0 10px 6px">{{ mod.title }}</div>
         <sc-for list="{{ mod.groups }}" as="grp" hint-placeholder-count="2">
           <button aria-expanded="{{ grp.open }}" onClick="{{ grp.onToggle }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:8px 10px;border-radius:8px;margin-top:5px" style-hover="background:rgba(255,255,255,0.04)">
-            <span style="font:800 11px/1 'Archivo',sans-serif;color:#7FC7B9;min-width:24px;flex:0 0 auto">{{ grp.code }}</span>
-            <span style="flex:1;font:600 12.5px/1.35 'Public Sans',sans-serif;color:#9AA0AC;min-width:0">{{ grp.title }}</span>
-            <span style="color:#5A5F6B;font-size:10px;flex:0 0 auto">{{ grp.caret }}</span>
+            <span style="font:800 11px/1 'Archivo',sans-serif;color:var(--dba-teal-light);min-width:24px;flex:0 0 auto">{{ grp.code }}</span>
+            <span style="flex:1;font:600 12.5px/1.35 'Public Sans',sans-serif;color:var(--dba-side-subtle);min-width:0">{{ grp.title }}</span>
+            <span style="color:var(--dba-side-muted);font-size:12px;flex:0 0 auto">{{ grp.caret }}</span>
           </button>
           <sc-if value="{{ grp.open }}" hint-placeholder-val="{{ true }}">
             <div style="padding:2px 0 4px 0;margin:2px 0 4px 22px;border-left:1px solid rgba(255,255,255,.08)">
@@ -205,12 +220,12 @@
 
       <div style="margin:20px 10px 12px;height:1px;background:rgba(255,255,255,.09)"></div>
       <div style="padding:2px 10px 4px;display:flex;align-items:baseline;gap:8px">
-        <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E4694B">HubSpot</span>
-        <span style="font:600 11px/1 'Public Sans',sans-serif;color:#666B79">· TaskSheets &amp; Musterlösungen</span>
+        <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-coral)">HubSpot</span>
+        <span style="font:600 11px/1 'Public Sans',sans-serif;color:var(--dba-side-muted)">· TaskSheets &amp; Musterlösungen</span>
       </div>
       <div style="padding:0 10px 6px;display:flex;align-items:center;gap:7px">
         <span style="flex:0 0 auto;width:16px;height:16px;border-radius:4px;background:#FF5C35;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px"><img src="assets/crm-icon.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block"></span>
-        <span style="font:700 13px/1.35 'Public Sans',sans-serif;color:#C7CAD2">Arbeiten im CRM</span>
+        <span style="font:700 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label)">Arbeiten im CRM</span>
       </div>
       <sc-for list="{{ hubLessons }}" as="les" hint-placeholder-count="7">
         <button onClick="{{ les.onClick }}" style="{{ les.rowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
@@ -222,16 +237,16 @@
 
       <div style="margin:20px 10px 12px;height:1px;background:rgba(255,255,255,.09)"></div>
       <div style="padding:2px 10px 8px;display:flex;align-items:baseline;gap:8px">
-        <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E4694B">Unternehmensprojekt</span>
-        <span style="font:600 11px/1 'Public Sans',sans-serif;color:#666B79">· Praxisprojekt</span>
+        <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-coral)">Unternehmensprojekt</span>
+        <span style="font:600 11px/1 'Public Sans',sans-serif;color:var(--dba-side-muted)">· Praxisprojekt</span>
       </div>
       <button aria-expanded="{{ leadpilotNav.open }}" onClick="{{ leadpilotNav.onToggle }}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px 10px;border-radius:10px" style-hover="background:rgba(255,255,255,0.06)">
         <span style="flex:0 0 auto;width:30px;height:26px;display:flex;align-items:center;justify-content:center"><img src="assets/leadpilot-logo-final.png" alt="LeadPilot" style="width:100%;height:100%;object-fit:contain;display:block"></span>
         <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
-          <span style="font:700 13px/1.25 'Public Sans',sans-serif;color:#C7CAD2">LeadPilot - Ein fiktives Unternehmen</span>
+          <span style="font:700 13px/1.25 'Public Sans',sans-serif;color:var(--dba-side-label)">LeadPilot - Ein fiktives Unternehmen</span>
           <span style="font:500 11px/1.2 'Public Sans',sans-serif;color:#7A8089">Unternehmensprojekt</span>
         </span>
-        <span style="color:#5A5F6B;font-size:10px;flex:0 0 auto">{{ leadpilotNav.caret }}</span>
+        <span style="color:var(--dba-side-muted);font-size:12px;flex:0 0 auto">{{ leadpilotNav.caret }}</span>
       </button>
       <sc-if value="{{ leadpilotNav.open }}" hint-placeholder-val="{{ true }}">
         <div style="padding:2px 0 4px 0;margin:2px 0 4px 22px;border-left:1px solid rgba(255,255,255,.08)">
@@ -249,26 +264,26 @@
 
       <div style="margin:20px 10px 12px;height:1px;background:rgba(255,255,255,.09)"></div>
       <div style="padding:2px 10px 8px;display:flex;align-items:baseline;gap:8px">
-        <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E4694B">Kompakt</span>
-        <span style="font:600 11px/1 'Public Sans',sans-serif;color:#666B79">· Inhalte in der Übersicht</span>
+        <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-coral)">Kompakt</span>
+        <span style="font:600 11px/1 'Public Sans',sans-serif;color:var(--dba-side-muted)">· Inhalte in der Übersicht</span>
       </div>
       <button aria-expanded="{{ compactNav.open }}" onClick="{{ compactNav.onToggle }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:8px 10px;border-radius:8px" style-hover="background:rgba(255,255,255,0.04)">
-        <span style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(228,105,75,.16);display:flex;align-items:center;justify-content:center;font:800 13px 'Archivo',sans-serif;color:#E4694B">▤</span>
-        <span style="flex:1;font:700 13px/1.35 'Public Sans',sans-serif;color:#C7CAD2">Alle Inhalte kompakt</span>
-        <span style="color:#5A5F6B;font-size:10px;flex:0 0 auto">{{ compactNav.caret }}</span>
+        <span style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(228,105,75,.16);display:flex;align-items:center;justify-content:center;font:800 13px 'Archivo',sans-serif;color:var(--dba-coral)">▤</span>
+        <span style="flex:1;font:700 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label)">Alle Inhalte kompakt</span>
+        <span style="color:var(--dba-side-muted);font-size:12px;flex:0 0 auto">{{ compactNav.caret }}</span>
       </button>
       <sc-if value="{{ compactNav.open }}" hint-placeholder-val="{{ false }}">
         <div style="padding:2px 0 4px 0;margin:2px 0 4px 22px;border-left:1px solid rgba(255,255,255,.08)">
           <sc-for list="{{ compactNav.groups }}" as="cg" hint-placeholder-count="4">
             <button aria-expanded="{{ cg.open }}" onClick="{{ cg.onToggle }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:8px 10px;border-radius:8px;margin-top:3px" style-hover="background:rgba(255,255,255,0.04)">
-              <span style="font:800 11px/1 'Archivo',sans-serif;color:#7FC7B9;min-width:20px;flex:0 0 auto">{{ cg.code }}</span>
-              <span style="flex:1;font:600 12.5px/1.35 'Public Sans',sans-serif;color:#9AA0AC;min-width:0">{{ cg.title }}</span>
-              <span style="color:#5A5F6B;font-size:10px;flex:0 0 auto">{{ cg.caret }}</span>
+              <span style="font:800 11px/1 'Archivo',sans-serif;color:var(--dba-teal-light);min-width:20px;flex:0 0 auto">{{ cg.code }}</span>
+              <span style="flex:1;font:600 12.5px/1.35 'Public Sans',sans-serif;color:var(--dba-side-subtle);min-width:0">{{ cg.title }}</span>
+              <span style="color:var(--dba-side-muted);font-size:12px;flex:0 0 auto">{{ cg.caret }}</span>
             </button>
             <sc-if value="{{ cg.open }}" hint-placeholder-val="{{ false }}">
               <div style="padding:2px 0 4px 0;margin:2px 0 4px 20px;border-left:1px solid rgba(255,255,255,.08)">
                 <sc-for list="{{ cg.subs }}" as="sub" hint-placeholder-count="3">
-                  <button onClick="{{ sub.onClick }}" style="display:flex;align-items:center;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:7px 10px;border-radius:8px;margin-top:1px;font:500 12.5px/1.35 'Public Sans',sans-serif;color:#AEB3BE" style-hover="background:rgba(255,255,255,0.05)">
+                  <button onClick="{{ sub.onClick }}" style="display:flex;align-items:center;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:7px 10px;border-radius:8px;margin-top:1px;font:500 12.5px/1.35 'Public Sans',sans-serif;color:var(--dba-side-text)" style-hover="background:rgba(255,255,255,0.05)">
                     <span style="flex:1;min-width:0">{{ sub.title }}</span>
                   </button>
                 </sc-for>
@@ -281,18 +296,18 @@
       <!-- BEGIN GLOSSAR-NAV -->
       <div style="margin:20px 10px 12px;height:1px;background:rgba(255,255,255,.09)"></div>
       <div style="padding:2px 10px 8px;display:flex;align-items:baseline;gap:8px">
-        <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E4694B">Glossar</span>
-        <span style="font:600 11px/1 'Public Sans',sans-serif;color:#666B79">· Begriffe nachschlagen</span>
+        <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-coral)">Glossar</span>
+        <span style="font:600 11px/1 'Public Sans',sans-serif;color:var(--dba-side-muted)">· Begriffe nachschlagen</span>
       </div>
       <button onClick="{{ glossaryNav.onClick }}" style="{{ glossaryNav.rowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
-        <span style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(127,199,185,.16);display:flex;align-items:center;justify-content:center;font:800 10px 'Archivo',sans-serif;color:#7FC7B9;letter-spacing:-.02em">A–Z</span>
-        <span style="flex:1;font:700 13px/1.35 'Public Sans',sans-serif;color:#C7CAD2">Alle Begriffe von A bis Z</span>
-        <span style="color:#5A5F6B;font-size:10px;flex:0 0 auto">{{ glossaryNav.caret }}</span>
+        <span style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(127,199,185,.16);display:flex;align-items:center;justify-content:center;font:800 11px 'Archivo',sans-serif;color:var(--dba-teal-light);letter-spacing:-.02em">A–Z</span>
+        <span style="flex:1;font:700 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label)">Alle Begriffe von A bis Z</span>
+        <span style="color:var(--dba-side-muted);font-size:12px;flex:0 0 auto">{{ glossaryNav.caret }}</span>
       </button>
       <sc-if value="{{ glossaryNav.open }}" hint-placeholder-val="{{ false }}">
         <div style="padding:2px 0 4px 0;margin:2px 0 4px 22px;border-left:1px solid rgba(255,255,255,.08)">
           <sc-for list="{{ glossaryNav.subs }}" as="gs" hint-placeholder-count="3">
-            <button onClick="{{ gs.onClick }}" style="display:flex;align-items:center;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:7px 10px;border-radius:8px;margin-top:1px;font:500 12.5px/1.35 'Public Sans',sans-serif;color:#AEB3BE" style-hover="background:rgba(255,255,255,0.05);color:#fff">
+            <button onClick="{{ gs.onClick }}" style="display:flex;align-items:center;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:7px 10px;border-radius:8px;margin-top:1px;font:500 12.5px/1.35 'Public Sans',sans-serif;color:var(--dba-side-text)" style-hover="background:rgba(255,255,255,0.05);color:#fff">
               <span style="flex:1;min-width:0">{{ gs.title }}</span>
             </button>
           </sc-for>
@@ -303,11 +318,11 @@
       <div style="margin:20px 10px 12px;height:1px;background:rgba(255,255,255,.09)"></div>
       <a href="zertifizierungstrainer/index.html" style="display:flex;align-items:center;gap:9px;width:100%;text-decoration:none;padding:9px 10px;border-radius:8px;background:rgba(255,212,0,.08)" style-hover="background:rgba(255,212,0,.16)">
         <span style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#FFD400;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:0 6px"><span style="display:block;height:2px;background:#111"></span><span style="display:block;height:2px;background:#111"></span><span style="display:block;height:2px;width:60%;background:#111"></span></span>
-        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font:700 13px/1.3 'Public Sans',sans-serif;color:#F1F2F4">Zertifizierungstrainer</span><span style="font:500 11.5px/1.3 'Public Sans',sans-serif;color:#8A8F9C">139 Begriffe · Sprint oder 3 Wochen</span></span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font:700 13px/1.3 'Public Sans',sans-serif;color:var(--dba-side-strong)">Zertifizierungstrainer</span><span style="font:500 11.5px/1.3 'Public Sans',sans-serif;color:var(--dba-side-subtle)">139 Begriffe · Sprint oder 3 Wochen</span></span>
         <span style="color:#FFD400;font:700 13px 'Archivo',sans-serif;flex:0 0 auto">›</span>
       </a>
       <!-- END TRAINER-NAV -->
-      <details style="margin:12px;color:#F1F2F4">
+      <details class="portal-backup" style="margin:12px;color:var(--dba-side-strong)">
         <summary>Lernstand sichern</summary>
         <button type="button" onClick="{{ onExportProgress }}">Exportieren</button>
         <label style="display:block;margin-top:8px">Sicherung importieren
@@ -320,49 +335,49 @@
     <sc-if value="{{ showProgress }}" hint-placeholder-val="{{ true }}">
       <div style="flex:0 0 auto;padding:15px 18px 18px;border-top:1px solid rgba(255,255,255,.06)">
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px">
-          <span style="font:700 11.5px/1 'Public Sans',sans-serif;color:#9AA0AC;letter-spacing:.02em">Dein Fortschritt</span>
+          <span style="font:700 11.5px/1 'Public Sans',sans-serif;color:var(--dba-side-subtle);letter-spacing:.02em">Dein Fortschritt</span>
           <span style="font:800 12px/1 'Archivo',sans-serif;color:#fff">{{ pct }}%</span>
         </div>
         <div style="height:7px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden">
           <div style="{{ progressFillStyle }}"></div>
         </div>
-        <div style="margin-top:9px;font:500 11.5px/1.4 'Public Sans',sans-serif;color:#666B79">{{ progressText }}</div>
+        <div style="margin-top:9px;font:500 11.5px/1.4 'Public Sans',sans-serif;color:var(--dba-side-muted)">{{ progressText }}</div>
       </div>
     </sc-if>
   </aside>
 
   <sc-if value="{{ menuOpen }}"><div class="portal-drawer-scrim" aria-hidden="true" onClick="{{ onCloseMenu }}"></div></sc-if>
-  <main id="portal-main" tabindex="-1" style="flex:1;display:flex;flex-direction:column;min-width:0;background:#F5F4F0">
+  <main id="portal-main" tabindex="-1" style="flex:1;display:flex;flex-direction:column;min-width:0;background:var(--dba-paper)">
           <sc-if value="{{ hasStorageNotice }}" hint-placeholder-val="{{ false }}">
             <p role="alert" style="margin:14px 0 0;padding:12px 14px;border:1px solid #E4B7A8;border-radius:10px;background:#FBEBE8;color:#7A2E22;font:600 13px/1.5 'Public Sans',sans-serif">{{ storageNotice }}</p>
           </sc-if>
-    <header class="portal-header" style="flex:0 0 auto;display:flex;align-items:center;gap:18px;padding:0 34px;height:68px;background:rgba(245,244,240,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #E4E1D9;z-index:5">
+    <header class="portal-header" style="flex:0 0 auto;display:flex;align-items:center;gap:18px;padding:0 34px;height:68px;background:rgba(245,244,240,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--dba-line);z-index:5">
       <button type="button" class="portal-menu" aria-expanded="{{ menuOpen }}" aria-controls="portal-nav" onClick="{{ onOpenMenu }}">Lektionen</button>
-      <nav class="portal-crumb" aria-label="Aktueller Abschnitt" style="display:flex;align-items:center;gap:8px;font:600 13px/1 'Public Sans',sans-serif;color:#8A8F9C;min-width:0;flex:1">
-        <sc-if value="{{ isStart }}"><span aria-current="page" style="color:#1A1D24">Startseite</span></sc-if>
+      <nav class="portal-crumb" aria-label="Aktueller Abschnitt" style="display:flex;align-items:center;gap:8px;font:600 13px/1 'Public Sans',sans-serif;color:var(--dba-ink-muted);min-width:0;flex:1">
+        <sc-if value="{{ isStart }}"><span aria-current="page" style="color:var(--dba-ink-2)">Startseite</span></sc-if>
         <sc-if value="{{ isNotStart }}" hint-placeholder-val="{{ true }}">
         <span style="flex:0 0 auto">{{ crumbModule }}</span>
         <span style="color:#C9C6BE;flex:0 0 auto">/</span>
         <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">{{ crumbGroup }}</span>
         <span style="color:#C9C6BE;flex:0 0 auto">/</span>
-        <span style="color:#1A1D24;flex:0 0 auto">{{ crumbCode }}</span>
+        <span style="color:var(--dba-ink-2);flex:0 0 auto">{{ crumbCode }}</span>
         </sc-if>
       </nav>
       <div class="portal-search" onKeyDown="{{ onSearchKey }}" style="position:relative;width:300px;max-width:40vw;flex:0 0 auto">
-        <input aria-label="Alle Inhalte durchsuchen" value="{{ query }}" onChange="{{ onSearch }}" placeholder="Alle Inhalte durchsuchen …" style="width:100%;height:40px;padding:0 36px 0 38px;border:1px solid #E4E1D9;border-radius:11px;background:#fff;font:400 14px 'Public Sans',sans-serif;color:#1A1D24;outline:none" style-focus="border-color:#22707B"/>
-        <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#9AA0AC;font-size:16px;pointer-events:none">⌕</span>
+        <input aria-label="Alle Inhalte durchsuchen" value="{{ query }}" onChange="{{ onSearch }}" placeholder="Alle Inhalte durchsuchen …" style="width:100%;height:40px;padding:0 36px 0 38px;border:1px solid var(--dba-line);border-radius:11px;background:#fff;font:400 14px 'Public Sans',sans-serif;color:var(--dba-ink-2)" style-focus="border-color:var(--dba-teal)"/>
+        <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dba-ink-muted);font-size:16px;pointer-events:none">⌕</span>
         <span class="portal-sr-only" role="status">{{ searchAnnouncement }}</span>
         <!-- BEGIN SUCHE -->
         <sc-if value="{{ searchHasQuery }}" hint-placeholder-val="{{ false }}">
           <div>
-            <button onClick="{{ onSearchClear }}" title="Suche leeren" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:#9AA0AC;cursor:pointer;font:600 18px/1 'Public Sans',sans-serif" style-hover="background:#F0EEE8;color:#1A1D24">×</button>
-            <div style="position:absolute;top:48px;right:0;width:460px;max-width:calc(100vw - 32px);max-height:70vh;overflow-y:auto;background:#fff;border:1px solid #E4E1D9;border-radius:14px;box-shadow:0 18px 40px rgba(20,23,30,.14);padding:8px;z-index:40">
-              <div style="padding:8px 10px 6px;font:800 11px/1.3 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9AA0AC">{{ searchSummary }}</div>
+            <button onClick="{{ onSearchClear }}" title="Suche leeren" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:var(--dba-ink-muted);cursor:pointer;font:600 18px/1 'Public Sans',sans-serif" style-hover="background:#F0EEE8;color:var(--dba-ink-2)">×</button>
+            <div style="position:absolute;top:48px;right:0;width:460px;max-width:calc(100vw - 32px);max-height:70vh;overflow-y:auto;background:#fff;border:1px solid var(--dba-line);border-radius:14px;box-shadow:0 18px 40px rgba(20,23,30,.14);padding:8px;z-index:40">
+              <div style="padding:8px 10px 6px;font:800 11px/1.3 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-ink-muted)">{{ searchSummary }}</div>
               <sc-for list="{{ searchResults }}" as="r" hint-placeholder-count="3">
-                <button class="portal-search-result" onClick="{{ r.onClick }}" style="display:block;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px;border-radius:10px" style-hover="background:#F5F4F0">
-                  <span style="display:block;font:800 10.5px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#E4694B;margin-bottom:6px">{{ r.label }}</span>
-                  <span style="display:block;font:700 14px/1.35 'Archivo',sans-serif;color:#14171E">{{ r.title }}</span>
-                  <span style="display:block;margin-top:4px;font:400 12.5px/1.5 'Public Sans',sans-serif;color:#565C69">{{ r.pre }}<span style="background:#FBE3DA;color:#14171E;border-radius:3px;padding:0 2px">{{ r.hit }}</span>{{ r.post }}</span>
+                <button class="portal-search-result" onClick="{{ r.onClick }}" style="display:block;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px;border-radius:10px" style-hover="background:var(--dba-paper)">
+                  <span style="display:block;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-coral-ink);margin-bottom:6px">{{ r.label }}</span>
+                  <span style="display:block;font:700 14px/1.35 'Archivo',sans-serif;color:var(--dba-ink)">{{ r.title }}</span>
+                  <span style="display:block;margin-top:4px;font:400 12.5px/1.5 'Public Sans',sans-serif;color:var(--dba-ink-soft)">{{ r.pre }}<span style="background:#FBE3DA;color:var(--dba-ink);border-radius:3px;padding:0 2px">{{ r.hit }}</span>{{ r.post }}</span>
                 </button>
               </sc-for>
             </div>
@@ -440,12 +455,12 @@
       <sc-if value="{{ isContent }}" hint-placeholder-val="{{ true }}">
         <div class="portal-lesson" style="max-width:900px;margin:0 auto;padding:46px 40px 100px">
 
-          <div style="font:800 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E4694B;margin-bottom:16px">{{ hero.eyebrow }}</div>
-          <h1 style="font:900 42px/1.08 'Archivo',sans-serif;color:#14171E;letter-spacing:-.025em;margin:0 0 16px;max-width:18ch">{{ hero.title }}</h1>
-          <p style="font:400 18px/1.6 'Public Sans',sans-serif;color:#565C69;max-width:60ch;margin:0 0 24px">{{ hero.desc }}</p>
+          <div style="font:800 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dba-coral-ink);margin-bottom:16px">{{ hero.eyebrow }}</div>
+          <h1 style="font:900 42px/1.08 'Archivo',sans-serif;color:var(--dba-ink);letter-spacing:-.025em;margin:0 0 16px;max-width:18ch">{{ hero.title }}</h1>
+          <p style="font:400 18px/1.6 'Public Sans',sans-serif;color:var(--dba-ink-soft);max-width:60ch;margin:0 0 24px">{{ hero.desc }}</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px">
             <sc-for list="{{ hero.chips }}" as="chip" hint-placeholder-count="3">
-              <span style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid #E4E1D9;border-radius:99px;background:#fff;font:600 12.5px/1 'Public Sans',sans-serif;color:#565C69">{{ chip }}</span>
+              <span style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid var(--dba-line);border-radius:99px;background:#fff;font:600 12.5px/1 'Public Sans',sans-serif;color:var(--dba-ink-soft)">{{ chip }}</span>
             </sc-for>
           </div>
           <button onClick="{{ onToggleComplete }}" style="{{ completeBtnStyle }}">{{ completeBtnLabel }}</button>
@@ -453,27 +468,27 @@
           <sc-if value="{{ hasPills }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 4px">
               <sc-for list="{{ pills }}" as="p" hint-placeholder-count="3">
-                <a href="{{ p.href }}" onClick="{{ p.onClick }}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid #E4E1D9;border-radius:11px;background:#fff;font:700 13.5px/1 'Archivo',sans-serif;color:#123E45;text-decoration:none">{{ p.label }}</a>
+                <a href="{{ p.href }}" onClick="{{ p.onClick }}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid var(--dba-line);border-radius:11px;background:#fff;font:700 13.5px/1 'Archivo',sans-serif;color:var(--dba-teal-deep);text-decoration:none">{{ p.label }}</a>
               </sc-for>
             </div>
           </sc-if>
 
           <sc-for list="{{ sections }}" as="s" hint-placeholder-count="3">
             <section id="{{ s.id }}" style="{{ s.anchorStyle }}">
-              <sc-if value="{{ s.hasEyebrow }}"><div style="font:800 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E4694B;margin-bottom:12px">{{ s.eyebrow }}</div></sc-if>
+              <sc-if value="{{ s.hasEyebrow }}"><div style="font:800 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dba-coral-ink);margin-bottom:12px">{{ s.eyebrow }}</div></sc-if>
               <sc-if value="{{ s.hasCaret }}">
                 <h2 style="margin:0"><button type="button" class="portal-section-toggle" aria-expanded="{{ s.open }}" aria-controls="{{ s.bodyId }}" style="{{ s.headerRowStyle }}" onClick="{{ s.onToggle }}">
                   <span style="{{ s.titleStyle }}">{{ s.title }}</span><span aria-hidden="true" style="{{ s.caretStyle }}">{{ s.caret }}</span>
                 </button></h2>
               </sc-if>
               <sc-if value="{{ s.isStatic }}"><h2 style="{{ s.titleStyle }}">{{ s.title }}</h2></sc-if>
-              <sc-if value="{{ s.hasLead }}"><p style="font:400 16px/1.6 'Public Sans',sans-serif;color:#565C69;max-width:64ch;margin:0">{{ s.lead }}</p></sc-if>
+              <sc-if value="{{ s.hasLead }}"><p style="font:400 16px/1.6 'Public Sans',sans-serif;color:var(--dba-ink-soft);max-width:64ch;margin:0">{{ s.lead }}</p></sc-if>
 
               <div id="{{ s.bodyId }}" style="{{ s.bodyStyle }}">
               <sc-if value="{{ s.open }}" hint-placeholder-val="{{ true }}">
               <sc-for list="{{ s.blocks }}" as="b" hint-placeholder-count="3">
-                <sc-if value="{{ b.isHeading }}"><h3 id="{{ b.anchorId }}" style="font:700 20px/1.3 'Archivo',sans-serif;color:#14171E;margin:44px 0 14px;letter-spacing:-.01em">{{ b.text }}</h3></sc-if>
-                <sc-if value="{{ b.isLead }}"><p style="font:400 16px/1.6 'Public Sans',sans-serif;color:#565C69;max-width:64ch;margin:16px 0 0">{{ b.text }}</p></sc-if>
+                <sc-if value="{{ b.isHeading }}"><h3 id="{{ b.anchorId }}" style="font:700 20px/1.3 'Archivo',sans-serif;color:var(--dba-ink);margin:44px 0 14px;letter-spacing:-.01em">{{ b.text }}</h3></sc-if>
+                <sc-if value="{{ b.isLead }}"><p style="font:400 16px/1.6 'Public Sans',sans-serif;color:var(--dba-ink-soft);max-width:64ch;margin:16px 0 0">{{ b.text }}</p></sc-if>
                 <sc-if value="{{ b.isNote }}"><p style="{{ b.noteStyle }}">{{ b.text }}</p></sc-if>
                 <sc-if value="{{ b.isButton }}">
                   <a class="portal-resource" href="{{ b.href }}" target="_blank" rel="noopener" onClick="{{ b.onOpen }}" style="display:flex;align-items:center;gap:15px;width:50%;margin-top:24px;margin-left:auto;text-decoration:none;background:#33415C;border-radius:20px;padding:20px 22px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease" style-hover="background:#2A374E;box-shadow:0 14px 32px rgba(51,65,92,.28);transform:translateY(-2px)">
@@ -492,22 +507,22 @@
                   </figure>
                 </sc-if>
                 <sc-if value="{{ b.isGoLink }}">
-                  <a href="#" onClick="{{ b.onGo }}" style="display:flex;align-items:center;gap:16px;width:100%;margin-top:24px;text-decoration:none;background:#123E45;border-radius:20px;padding:22px 24px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease" style-hover="background:#0E3138;box-shadow:0 14px 32px rgba(18,62,69,.3);transform:translateY(-2px)">
-                    <div style="flex:none;width:48px;height:48px;border-radius:14px;background:#7FC7B9;display:flex;align-items:center;justify-content:center;font:800 22px 'Archivo',sans-serif;color:#0E3138">→</div>
+                  <a href="#" onClick="{{ b.onGo }}" style="display:flex;align-items:center;gap:16px;width:100%;margin-top:24px;text-decoration:none;background:var(--dba-teal-deep);border-radius:20px;padding:22px 24px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease" style-hover="background:#0E3138;box-shadow:0 14px 32px rgba(18,62,69,.3);transform:translateY(-2px)">
+                    <div style="flex:none;width:48px;height:48px;border-radius:14px;background:var(--dba-teal-light);display:flex;align-items:center;justify-content:center;font:800 22px 'Archivo',sans-serif;color:#0E3138">→</div>
                     <div style="flex:1;min-width:0">
-                      <div style="font:700 11px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7FC7B9;margin-bottom:7px">{{ b.eyebrow }}</div>
+                      <div style="font:700 11px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dba-teal-light);margin-bottom:7px">{{ b.eyebrow }}</div>
                       <div style="font:800 17px/1.25 'Archivo',sans-serif;color:#fff;letter-spacing:-.01em">{{ b.label }}</div>
                       <sc-if value="{{ b.hasSub }}"><div style="font:400 13px/1.5 'Public Sans',sans-serif;color:#B8D8D0;margin-top:5px">{{ b.sub }}</div></sc-if>
                     </div>
                   </a>
                 </sc-if>
                 <sc-if value="{{ b.isQuote }}">
-                  <div style="background:#123E45;color:#fff;border-radius:20px;padding:38px 40px;margin-top:18px">
-                    <sc-if value="{{ b.hasLabel }}"><div style="font:700 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7FC7B9;margin-bottom:16px">{{ b.label }}</div></sc-if>
+                  <div style="background:var(--dba-teal-deep);color:#fff;border-radius:20px;padding:38px 40px;margin-top:18px">
+                    <sc-if value="{{ b.hasLabel }}"><div style="font:700 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dba-teal-light);margin-bottom:16px">{{ b.label }}</div></sc-if>
                     <p style="font:600 25px/1.42 'Archivo',sans-serif;letter-spacing:-.01em;margin:0">{{ b.text }}</p>
                     <sc-if value="{{ b.hasAuthor }}">
                       <div style="margin-top:20px;font:700 14px/1.3 'Archivo',sans-serif;color:#fff">{{ b.author }}</div>
-                      <div style="font:500 13px/1.3 'Public Sans',sans-serif;color:#7FC7B9;margin-top:2px">{{ b.role }}</div>
+                      <div style="font:500 13px/1.3 'Public Sans',sans-serif;color:var(--dba-teal-light);margin-top:2px">{{ b.role }}</div>
                     </sc-if>
                   </div>
                 </sc-if>
@@ -523,7 +538,7 @@
                           </div>
                         </sc-if>
                         <sc-if value="{{ it.hasIcon }}"><div style="{{ it.iconBoxStyle }}">{{ it.iconEl }}</div></sc-if>
-                        <sc-if value="{{ it.hasFokus }}"><span style="position:absolute;top:16px;right:16px;font:700 10px/1 'Archivo',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#22707B;background:#EAF4F1;padding:5px 9px;border-radius:99px">Fokus</span></sc-if>
+                        <sc-if value="{{ it.hasFokus }}"><span style="position:absolute;top:16px;right:16px;font:700 11px/1 'Archivo',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dba-teal);background:var(--dba-teal-tint);padding:5px 9px;border-radius:99px">Fokus</span></sc-if>
                         <sc-if value="{{ it.hasBadge }}"><span style="{{ it.badgeStyle }}">{{ it.badge }}</span></sc-if>
                         <sc-if value="{{ it.hasBig }}"><div style="{{ it.bigStyle }}">{{ it.big }}<sc-if value="{{ it.hasUnit }}"><span style="{{ it.unitStyle }}">{{ it.unit }}</span></sc-if></div></sc-if>
                         <sc-if value="{{ it.hasBignum }}"><div style="{{ it.bignumStyle }}">{{ it.bignum }}</div></sc-if>
@@ -654,25 +669,25 @@
                 <sc-if value="{{ b.isChecklist }}">
                   <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
                     <sc-for list="{{ b.items }}" as="ci" hint-placeholder-count="3">
-                      <div style="display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid #E4E1D9;border-radius:12px;padding:16px 18px">
-                        <span style="flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:#EAF4F1;color:#22707B;display:flex;align-items:center;justify-content:center;font:800 12px 'Archivo',sans-serif;margin-top:1px">✓</span>
+                      <div style="display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--dba-line);border-radius:12px;padding:16px 18px">
+                        <span style="flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:var(--dba-teal-tint);color:var(--dba-teal);display:flex;align-items:center;justify-content:center;font:800 12px 'Archivo',sans-serif;margin-top:1px">✓</span>
                         <div style="min-width:0">
-                          <sc-if value="{{ ci.hasTitle }}"><div style="font:700 15px/1.35 'Archivo',sans-serif;color:#14171E">{{ ci.title }}</div></sc-if>
-                          <sc-if value="{{ ci.hasText }}"><p style="font:400 14px/1.55 'Public Sans',sans-serif;color:#565C69;margin:4px 0 0">{{ ci.text }}</p></sc-if>
+                          <sc-if value="{{ ci.hasTitle }}"><div style="font:700 15px/1.35 'Archivo',sans-serif;color:var(--dba-ink)">{{ ci.title }}</div></sc-if>
+                          <sc-if value="{{ ci.hasText }}"><p style="font:400 14px/1.55 'Public Sans',sans-serif;color:var(--dba-ink-soft);margin:4px 0 0">{{ ci.text }}</p></sc-if>
                         </div>
                       </div>
                     </sc-for>
                   </div>
                 </sc-if>
                 <sc-if value="{{ b.isTask }}">
-                  <div style="background:linear-gradient(135deg,#1B5560,#123E45);border-radius:20px;padding:34px 36px;margin-top:40px">
-                    <div style="font:700 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7FC7B9;margin-bottom:14px">{{ b.label }}</div>
+                  <div style="background:linear-gradient(135deg,#1B5560,var(--dba-teal-deep));border-radius:20px;padding:34px 36px;margin-top:40px">
+                    <div style="font:700 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dba-teal-pale);margin-bottom:14px">{{ b.label }}</div>
                     <h2 style="font:800 24px/1.2 'Archivo',sans-serif;color:#fff;margin:0 0 20px;letter-spacing:-.01em">{{ b.title }}</h2>
                     <div class="portal-grid" style="{{ b.gridStyle }}">
                       <sc-for list="{{ b.goals }}" as="g" hint-placeholder-count="4">
                         <div style="display:flex;gap:12px;align-items:flex-start">
-                          <span style="font:800 14px/1.4 'Archivo',sans-serif;color:#7FC7B9;flex:0 0 auto">{{ g.n }}</span>
-                          <span style="font:500 15px/1.5 'Public Sans',sans-serif;color:#EAF4F1">{{ g.text }}</span>
+                          <span style="font:800 14px/1.4 'Archivo',sans-serif;color:var(--dba-teal-pale);flex:0 0 auto">{{ g.n }}</span>
+                          <span style="font:500 15px/1.5 'Public Sans',sans-serif;color:var(--dba-teal-tint)">{{ g.text }}</span>
                         </div>
                       </sc-for>
                     </div>
@@ -685,17 +700,17 @@
           </sc-for>
 
           <sc-if value="{{ hasQuiz }}">
-          <div class="portal-quiz" style="background:#fff;border:1px solid #E4E1D9;border-radius:20px;padding:34px 36px;margin-top:28px;box-shadow:0 1px 3px rgba(20,23,30,.05)">
-            <h2 style="font:800 22px/1.2 'Archivo',sans-serif;color:#14171E;margin:0 0 8px;letter-spacing:-.01em">{{ quiz.title }}</h2>
-            <sc-if value="{{ quiz.hasIntro }}"><p style="font:400 15px/1.6 'Public Sans',sans-serif;color:#565C69;margin:0">{{ quiz.intro }}</p></sc-if>
-            <div style="font:700 12px/1 'Archivo',sans-serif;letter-spacing:.06em;color:#8A8F9C;margin-top:18px">{{ quiz.progressLabel }}</div>
+          <div class="portal-quiz" style="background:#fff;border:1px solid var(--dba-line);border-radius:20px;padding:34px 36px;margin-top:28px;box-shadow:0 1px 3px rgba(20,23,30,.05)">
+            <h2 style="font:800 22px/1.2 'Archivo',sans-serif;color:var(--dba-ink);margin:0 0 8px;letter-spacing:-.01em">{{ quiz.title }}</h2>
+            <sc-if value="{{ quiz.hasIntro }}"><p style="font:400 15px/1.6 'Public Sans',sans-serif;color:var(--dba-ink-soft);margin:0">{{ quiz.intro }}</p></sc-if>
+            <div style="font:700 12px/1 'Archivo',sans-serif;letter-spacing:.02em;color:var(--dba-ink-muted);margin-top:18px">{{ quiz.progressLabel }}</div>
             <div style="{{ quiz.progressOuterStyle }}"><div style="{{ quiz.progressFillStyle }}"></div></div>
 
             <div style="display:flex;flex-direction:column;gap:22px;margin-top:26px">
               <sc-for list="{{ quiz.questions }}" as="q" hint-placeholder-count="3">
-                <fieldset style="border:0;margin:0;padding:0;background:#FAF9F6;border:1px solid #EDEAE3;border-radius:16px;padding:22px 24px">
-                  <legend style="padding:0;width:100%;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#E4694B;margin-bottom:10px">Frage {{ q.num }}</legend>
-                  <div style="font:700 16px/1.4 'Archivo',sans-serif;color:#14171E;margin-bottom:16px">{{ q.question }}</div>
+                <fieldset style="border:0;margin:0;padding:0;background:var(--dba-paper-2);border:1px solid var(--dba-line-soft);border-radius:16px;padding:22px 24px">
+                  <legend style="padding:0;width:100%;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-coral-ink);margin-bottom:10px">Frage {{ q.num }}</legend>
+                  <div style="font:700 16px/1.4 'Archivo',sans-serif;color:var(--dba-ink);margin-bottom:16px">{{ q.question }}</div>
                   <div role="radiogroup" aria-label="{{ q.question }}" style="display:flex;flex-direction:column;gap:10px">
                     <sc-for list="{{ q.answers }}" as="a" hint-placeholder-count="4">
                       <label style="{{ a.buttonStyle }}">
@@ -705,12 +720,12 @@
                       </label>
                     </sc-for>
                   </div>
-                  <button type="button" aria-expanded="{{ q.hintOpen }}" onClick="{{ q.onToggleHint }}" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:10px;border:1px solid #E4E1D9;background:#fff;color:#565C69;font:700 12.5px 'Archivo',sans-serif;cursor:pointer">
-                    <span style="flex:0 0 auto;width:18px;height:18px;border-radius:6px;background:#EAF4F1;color:#22707B;display:flex;align-items:center;justify-content:center;font:800 11px 'Archivo',sans-serif">?</span>
+                  <button type="button" aria-expanded="{{ q.hintOpen }}" onClick="{{ q.onToggleHint }}" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:10px;border:1px solid var(--dba-line);background:#fff;color:var(--dba-ink-soft);font:700 12.5px 'Archivo',sans-serif;cursor:pointer">
+                    <span style="flex:0 0 auto;width:18px;height:18px;border-radius:6px;background:var(--dba-teal-tint);color:var(--dba-teal);display:flex;align-items:center;justify-content:center;font:800 11px 'Archivo',sans-serif">?</span>
                     {{ q.hintBtnLabel }}
                   </button>
                   <sc-if value="{{ q.hintOpen }}">
-                    <p style="margin:10px 0 0;padding:12px 14px;background:#F3F1EC;border-radius:10px;font:400 13px/1.55 'Public Sans',sans-serif;color:#565C69">{{ q.hintText }}</p>
+                    <p style="margin:10px 0 0;padding:12px 14px;background:var(--dba-paper-3);border-radius:10px;font:400 13px/1.55 'Public Sans',sans-serif;color:var(--dba-ink-soft)">{{ q.hintText }}</p>
                   </sc-if>
                 </fieldset>
               </sc-for>
@@ -721,14 +736,14 @@
                 <button type="button" disabled="{{ quiz.submitDisabled }}" onClick="{{ quiz.onSubmit }}" style="{{ quiz.submitStyle }}">Antworten senden</button>
               </sc-if>
               <sc-if value="{{ quiz.resultVisible }}">
-                <button type="button" class="portal-quiz-retry" onClick="{{ quiz.onRetry }}" style="min-height:44px;padding:10px 18px;border:1px solid #123E45;border-radius:11px;background:#fff;color:#123E45;font:700 14px 'Archivo',sans-serif;cursor:pointer">Quiz wiederholen</button>
+                <button type="button" class="portal-quiz-retry" onClick="{{ quiz.onRetry }}" style="min-height:44px;padding:10px 18px;border:1px solid var(--dba-teal-deep);border-radius:11px;background:#fff;color:var(--dba-teal-deep);font:700 14px 'Archivo',sans-serif;cursor:pointer">Quiz wiederholen</button>
               </sc-if>
             </div>
 
             <sc-if value="{{ quiz.resultVisible }}">
-              <div style="margin-top:26px;padding-top:24px;border-top:1px solid #E4E1D9" role="status" aria-live="polite">
-                <h3 class="portal-quiz-result" tabindex="-1" style="font:800 18px/1.25 'Archivo',sans-serif;color:#14171E;margin:0 0 6px">Deine Auswertung</h3>
-                <p style="font:700 15px/1.4 'Archivo',sans-serif;color:#14171E;margin:0 0 14px">{{ quiz.resultScoreText }}</p>
+              <div style="margin-top:26px;padding-top:24px;border-top:1px solid var(--dba-line)" role="status" aria-live="polite">
+                <h3 class="portal-quiz-result" tabindex="-1" style="font:800 18px/1.25 'Archivo',sans-serif;color:var(--dba-ink);margin:0 0 6px">Deine Auswertung</h3>
+                <p style="font:700 15px/1.4 'Archivo',sans-serif;color:var(--dba-ink);margin:0 0 14px">{{ quiz.resultScoreText }}</p>
                 <div style="display:flex;flex-direction:column;gap:8px">
                   <sc-for list="{{ quiz.questions }}" as="rq" hint-placeholder-count="3">
                     <div style="display:flex;align-items:flex-start;gap:10px">
@@ -738,24 +753,24 @@
                   </sc-for>
                 </div>
                 <sc-if value="{{ quiz.resultPerfect }}">
-                  <p style="margin:16px 0 0;padding:14px 16px;background:#EAF6EF;border-radius:12px;font:600 14px/1.5 'Public Sans',sans-serif;color:#1E8E5A">{{ quiz.resultPerfectMsg }}</p>
+                  <p style="margin:16px 0 0;padding:14px 16px;background:#EAF6EF;border-radius:12px;font:600 14px/1.5 'Public Sans',sans-serif;color:var(--dba-green-ink)">{{ quiz.resultPerfectMsg }}</p>
                 </sc-if>
               </div>
             </sc-if>
           </div>
           </sc-if>
 
-          <div class="portal-previous-next" style="display:flex;gap:16px;margin-top:56px;border-top:1px solid #E4E1D9;padding-top:26px">
+          <div class="portal-previous-next" style="display:flex;gap:16px;margin-top:56px;border-top:1px solid var(--dba-line);padding-top:26px">
             <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ true }}">
-              <button onClick="{{ onPrev }}" style="flex:1;text-align:left;background:#fff;border:1px solid #E4E1D9;border-radius:14px;padding:18px 22px;cursor:pointer" style-hover="border-color:#123E45">
-                <div style="font:600 12px/1 'Public Sans',sans-serif;color:#9AA0AC;margin-bottom:8px">← Vorherige Lektion</div>
-                <div style="font:700 15px/1.3 'Archivo',sans-serif;color:#14171E">{{ prevCode }} · {{ prevTitle }}</div>
+              <button onClick="{{ onPrev }}" style="flex:1;text-align:left;background:#fff;border:1px solid var(--dba-line);border-radius:14px;padding:18px 22px;cursor:pointer" style-hover="border-color:var(--dba-teal-deep)">
+                <div style="font:600 12px/1 'Public Sans',sans-serif;color:var(--dba-ink-muted);margin-bottom:8px">← Vorherige Lektion</div>
+                <div style="font:700 15px/1.3 'Archivo',sans-serif;color:var(--dba-ink)">{{ prevCode }} · {{ prevTitle }}</div>
               </button>
             </sc-if>
             <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
-              <button onClick="{{ onNext }}" style="flex:1;text-align:right;background:#fff;border:1px solid #E4E1D9;border-radius:14px;padding:18px 22px;cursor:pointer" style-hover="border-color:#123E45">
-                <div style="font:600 12px/1 'Public Sans',sans-serif;color:#9AA0AC;margin-bottom:8px">Nächste Lektion →</div>
-                <div style="font:700 15px/1.3 'Archivo',sans-serif;color:#14171E">{{ nextCode }} · {{ nextTitle }}</div>
+              <button onClick="{{ onNext }}" style="flex:1;text-align:right;background:#fff;border:1px solid var(--dba-line);border-radius:14px;padding:18px 22px;cursor:pointer" style-hover="border-color:var(--dba-teal-deep)">
+                <div style="font:600 12px/1 'Public Sans',sans-serif;color:var(--dba-ink-muted);margin-bottom:8px">Nächste Lektion →</div>
+                <div style="font:700 15px/1.3 'Archivo',sans-serif;color:var(--dba-ink)">{{ nextCode }} · {{ nextTitle }}</div>
               </button>
             </sc-if>
           </div>
@@ -764,17 +779,17 @@
       </sc-if>
 
       <sc-if value="{{ hasProjectFrame }}">
-        <a href="{{ projectFrameUrl }}" target="_blank" rel="noopener" style="display:block;padding:8px 16px;color:#123E45">Projektseite in neuem Tab öffnen ↗</a>
+        <a href="{{ projectFrameUrl }}" target="_blank" rel="noopener" style="display:block;padding:8px 16px;color:var(--dba-teal-deep)">Projektseite in neuem Tab öffnen ↗</a>
         {{ projectFrame }}
       </sc-if>
 
       <sc-if value="{{ isPlaceholder }}">
         <div style="max-width:620px;margin:0 auto;padding:120px 40px;text-align:center">
-          <div style="font:800 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E4694B;margin-bottom:14px">Lektion {{ activeCode }}</div>
-          <h1 style="font:800 30px/1.2 'Archivo',sans-serif;color:#14171E;margin:0 0 8px;letter-spacing:-.02em">{{ activeTitle }}</h1>
-          <div style="font:600 14px/1.4 'Public Sans',sans-serif;color:#8A8F9C;margin-bottom:22px">{{ activeGroupTitle }}</div>
-          <p style="font:400 16px/1.6 'Public Sans',sans-serif;color:#565C69;margin:0 auto 30px;max-width:46ch">Diese Lektion wird gerade für das Lernportal aufbereitet. Die vollständigen Folieninhalte findest du in Kürze an dieser Stelle.</p>
-          <button onClick="{{ goSample }}" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;border:0;background:#E4694B;color:#fff;font:700 14px 'Archivo',sans-serif;cursor:pointer">Zur Lektion 1.1.2 →</button>
+          <div style="font:800 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dba-coral-ink);margin-bottom:14px">Lektion {{ activeCode }}</div>
+          <h1 style="font:800 30px/1.2 'Archivo',sans-serif;color:var(--dba-ink);margin:0 0 8px;letter-spacing:-.02em">{{ activeTitle }}</h1>
+          <div style="font:600 14px/1.4 'Public Sans',sans-serif;color:var(--dba-ink-muted);margin-bottom:22px">{{ activeGroupTitle }}</div>
+          <p style="font:400 16px/1.6 'Public Sans',sans-serif;color:var(--dba-ink-soft);margin:0 auto 30px;max-width:46ch">Diese Lektion wird gerade für das Lernportal aufbereitet. Die vollständigen Folieninhalte findest du in Kürze an dieser Stelle.</p>
+          <button onClick="{{ goSample }}" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;border:0;background:var(--dba-coral-ink);color:#fff;font:700 14px 'Archivo',sans-serif;cursor:pointer">Zur Lektion 1.1.2 →</button>
         </div>
       </sc-if>
 
@@ -1184,7 +1199,7 @@ class Component extends DCLogic {
   }
   roleColor(tone) {
     const map = {
-      teal:  { solid:'#22707B', bg:'#EAF4F1', line:'#CFE6E0' },
+      teal:  { solid:'var(--dba-teal)', bg:'var(--dba-teal-tint)', line:'#CFE6E0' },
       slate: { solid:'#3B4A63', bg:'#EEF1F6', line:'#D7DEE9' },
       plum:  { solid:'#7C5680', bg:'#F4EEF4', line:'#E4D6E4' },
       sky:   { solid:'#2B6CA3', bg:'#EAF1F8', line:'#CFDEED' },
@@ -1197,8 +1212,8 @@ class Component extends DCLogic {
     const green = tone === 'a' || tone === 'teal';
     const orange = tone === 'bad' || tone === 'accent';
     const bg = green ? '#F0F6F4' : orange ? '#FBF2EE' : '#fff';
-    const border = green ? '1px solid #BFE0D8' : orange ? '1px solid #F1CDBF' : '1px solid #E4E1D9';
-    const spColor = green ? '#22707B' : orange ? (accent || '#C2410C') : '#9AA0AC';
+    const border = green ? '1px solid #BFE0D8' : orange ? '1px solid #F1CDBF' : '1px solid var(--dba-line)';
+    const spColor = green ? 'var(--dba-teal)' : orange ? (accent || '#C2410C') : 'var(--dba-ink-muted)';
     return {
       turnStyle: { background:bg, border:border, borderRadius:'14px', padding:'18px 20px' },
       speaker: t.speaker,
@@ -1360,14 +1375,14 @@ class Component extends DCLogic {
     const dark = tone === 'dark';
     const toneBg = { teal:'#F0F6F4', teal2:'#E8F3EF', teal3:'#F1F8F5', accent:'#FBF2EE', red:'#FBEBE8', green:'#EEF5EC', amber:'#FBF3E4', plum:'#F4EEF4', sky:'#EAF1F8', rose:'#F7EDEF' };
     const toneBorder = { teal:'1px solid #BFE0D8', teal2:'1px solid #CFE6DE', teal3:'1px solid #DCEDE7', accent:'1px solid #F1CDBF', red:'1px solid #EFC4BC', green:'1px solid #C9E0C2', amber:'1px solid #EAD9AE', plum:'1px solid #E4D6E4', sky:'1px solid #CFDEED', rose:'1px solid #EAD3D8' };
-    const toneSolid = { teal:'#22707B', accent:accent, red:'#C43D2E', green:'#4E8A46', amber:'#B77F1E', plum:'#7C5680', sky:'#2B6CA3', rose:'#A64D5F' };
+    const toneSolid = { teal:'var(--dba-teal)', accent:accent, red:'#C43D2E', green:'#4E8A46', amber:'#B77F1E', plum:'#7C5680', sky:'#2B6CA3', rose:'#A64D5F' };
     const chipTint = { teal:'#E4F1EC', accent:'#FAE7DF', red:'#F8E1DC', green:'#E6F1E2', amber:'#F7ECD2', plum:'#EEE2EE', sky:'#DEEAF6', rose:'#F1DEE2' };
     const chipBorder = { teal:'#BFE0D8', accent:'#F1CDBF', red:'#EFC4BC', green:'#C9E0C2', amber:'#EAD9AE', plum:'#E4D6E4', sky:'#CFDEED', rose:'#EAD3D8' };
     const accentTone = toneSolid[tone] || null;
-    const bg = it.cardBg || (dark ? '#123E45' : toneBg[tone] || '#fff');
-    const border = it.cardBorder || (toneBorder[tone] || (dark ? '0' : '1px solid #E4E1D9'));
-    const titleColor = dark ? '#fff' : '#14171E';
-    const textColor = dark ? '#D6E7E3' : '#565C69';
+    const bg = it.cardBg || (dark ? 'var(--dba-teal-deep)' : toneBg[tone] || '#fff');
+    const border = it.cardBorder || (toneBorder[tone] || (dark ? '0' : '1px solid var(--dba-line)'));
+    const titleColor = dark ? '#fff' : 'var(--dba-ink)';
+    const textColor = dark ? '#D6E7E3' : 'var(--dba-ink-soft)';
     const o = { cardStyle: { position:'relative', background:bg, border:border, borderRadius:'16px', padding:'22px 24px' } };
 
     o.hasFlags = !!it.flags;
@@ -1382,7 +1397,7 @@ class Component extends DCLogic {
           font:"700 11.5px 'Archivo',sans-serif", letterSpacing:'.03em',
           background: active ? (chipTint[tone] || '#EEF3F1') : '#F1EFE9',
           color: active ? activeCol : '#A7A398',
-          border: '1px solid ' + (active ? (chipBorder[tone] || '#CFE0DB') : '#E4E1D9'),
+          border: '1px solid ' + (active ? (chipBorder[tone] || '#CFE0DB') : 'var(--dba-line)'),
           textDecoration: active ? 'none' : 'line-through',
         },
       });
@@ -1395,33 +1410,33 @@ class Component extends DCLogic {
 
     o.hasIcon = it.icon !== false && !it.flags && !!it.title && !it.num && !it.bignum && !it.big && !it.era && !it.badge;
     if (o.hasIcon) {
-      const col = dark ? '#7FC7B9' : (accentTone || '#22707B');
+      const col = dark ? 'var(--dba-teal-light)' : (accentTone || 'var(--dba-teal)');
       const name = (typeof it.icon === 'string') ? it.icon : this.pickIcon((it.eyebrow || '') + ' ' + (it.title || ''), it.text || '').first;
       o.iconEl = this.svgIcon(name, col, 21);
-      o.iconBoxStyle = { width:'44px', height:'44px', borderRadius:'13px', display:'flex', alignItems:'center', justifyContent:'center', background: dark ? 'rgba(255,255,255,.14)' : (chipTint[tone] || '#EAF4F1'), marginBottom:'16px' };
+      o.iconBoxStyle = { width:'44px', height:'44px', borderRadius:'13px', display:'flex', alignItems:'center', justifyContent:'center', background: dark ? 'rgba(255,255,255,.14)' : (chipTint[tone] || 'var(--dba-teal-tint)'), marginBottom:'16px' };
     }
 
     o.hasFokus = !!it.fokus;
     o.hasBadge = !!it.badge; o.badge = it.badge || '';
-    o.badgeStyle = { position:'absolute', top:'16px', right:'16px', font:"700 10px 'Archivo',sans-serif", letterSpacing:'.08em', textTransform:'uppercase', color:'#22707B', background:'#EAF4F1', padding:'5px 9px', borderRadius:'99px' };
+    o.badgeStyle = { position:'absolute', top:'16px', right:'16px', font:"700 10px 'Archivo',sans-serif", letterSpacing:'.08em', textTransform:'uppercase', color:'var(--dba-teal)', background:'var(--dba-teal-tint)', padding:'5px 9px', borderRadius:'99px' };
 
     o.hasBig = !!it.big; o.big = it.big || '';
-    const bigColor = it.bigColor || (it.bigTone === 'accent' ? accent : (accentTone || (dark ? '#7FC7B9' : '#123E45')));
+    const bigColor = it.bigColor || (it.bigTone === 'accent' ? accent : (accentTone || (dark ? 'var(--dba-teal-light)' : 'var(--dba-teal-deep)')));
     o.bigStyle = { font:'900 ' + (it.unit ? '26px' : '34px') + " 'Archivo',sans-serif", color:bigColor, letterSpacing:'-.02em', marginBottom:'10px', display:'flex', alignItems:'baseline', gap:'6px' };
     o.hasUnit = !!it.unit; o.unit = it.unit || '';
-    o.unitStyle = { font:"600 13px 'Public Sans',sans-serif", color:'#9AA0AC' };
+    o.unitStyle = { font:"600 13px 'Public Sans',sans-serif", color:'var(--dba-ink-muted)' };
 
     o.hasBignum = !!it.bignum; o.bignum = it.bignum || '';
-    o.bignumStyle = { font:"900 30px 'Archivo',sans-serif", color: dark ? '#7FC7B9' : (accentTone || '#123E45'), marginBottom:'12px' };
+    o.bignumStyle = { font:"900 30px 'Archivo',sans-serif", color: dark ? 'var(--dba-teal-light)' : (accentTone || 'var(--dba-teal-deep)'), marginBottom:'12px' };
 
     o.hasNum = !!it.num; o.num = it.num || '';
-    o.numStyle = { width:'32px', height:'32px', borderRadius:'9px', background: dark ? 'rgba(255,255,255,.14)' : (accentTone || '#123E45'), color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', font:"800 14px 'Archivo',sans-serif", marginBottom:'14px' };
+    o.numStyle = { width:'32px', height:'32px', borderRadius:'9px', background: dark ? 'rgba(255,255,255,.14)' : (accentTone || 'var(--dba-teal-deep)'), color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', font:"800 14px 'Archivo',sans-serif", marginBottom:'14px' };
 
     o.hasEra = !!it.era; o.era = it.era || '';
-    o.eraStyle = { font:"800 18px 'Archivo',sans-serif", color: dark ? '#7FC7B9' : (accentTone || '#E4694B'), marginBottom:'12px' };
+    o.eraStyle = { font:"800 18px 'Archivo',sans-serif", color: dark ? 'var(--dba-teal-light)' : (accentTone || 'var(--dba-coral-ink)'), marginBottom:'12px' };
 
     o.hasEyebrow = !!it.eyebrow; o.eyebrow = it.eyebrow || '';
-    o.eyebrowStyle = { font:"700 12px 'Archivo',sans-serif", letterSpacing:'.1em', textTransform:'uppercase', color: toneSolid[tone] || (dark ? '#7FC7B9' : '#9AA0AC'), marginBottom:'10px' };
+    o.eyebrowStyle = { font:"700 12px 'Archivo',sans-serif", letterSpacing:'.1em', textTransform:'uppercase', color: toneSolid[tone] || (dark ? 'var(--dba-teal-light)' : 'var(--dba-ink-muted)'), marginBottom:'10px' };
 
     o.hasTitle = !!it.title; o.title = it.title || '';
     o.titleStyle = { font:"700 17px/1.3 'Archivo',sans-serif", color:titleColor, margin: (it.text || it.rows) ? '0 0 8px' : '0' };
@@ -1432,7 +1447,7 @@ class Component extends DCLogic {
     o.hasRows = !!(it.rows && it.rows.length);
     o.rows = (it.rows || []).map((r, i) => ({
       label: r.label,
-      labelStyle: { font:"700 11px 'Archivo',sans-serif", letterSpacing:'.08em', textTransform:'uppercase', color: dark ? '#7FC7B9' : '#22707B', margin: i === 0 ? '0 0 6px' : '14px 0 6px' },
+      labelStyle: { font:"700 11px 'Archivo',sans-serif", letterSpacing:'.08em', textTransform:'uppercase', color: dark ? 'var(--dba-teal-light)' : 'var(--dba-teal)', margin: i === 0 ? '0 0 6px' : '14px 0 6px' },
       text: r.text,
       textStyle: { font:"400 14px/1.55 'Public Sans',sans-serif", color:textColor, margin:'0' },
     }));
@@ -1442,7 +1457,7 @@ class Component extends DCLogic {
     switch (b.t) {
       case 'heading': return { isHeading:true, text:b.text, anchorId:'' };
       case 'lead': return { isLead:true, text:b.text };
-      case 'note': return { isNote:true, text:b.text, noteStyle:{ font:"600 15px/1.55 'Public Sans',sans-serif", color:'#565C69', margin:'16px 0 0', maxWidth:'72ch' } };
+      case 'note': return { isNote:true, text:b.text, noteStyle:{ font:"600 15px/1.55 'Public Sans',sans-serif", color:'var(--dba-ink-soft)', margin:'16px 0 0', maxWidth:'72ch' } };
       case 'button': {
         const previewAllowed = b.href === 'smarketing-infografik-bundled.html';
         const resolvedHref = this.resolveAsset(b.href);
@@ -1456,10 +1471,10 @@ class Component extends DCLogic {
         const imgEl = React.createElement('img', { src:resolvedSrc, alt:b.alt || cap || '', onClick:open, style:{ display:'block', width:'100%', height:'auto', cursor:'zoom-in' } });
         return {
           isImage:true, imgEl:imgEl,
-          figStyle:Object.assign({ marginTop:'22px', border:'1px solid #E4E1D9', borderRadius:'18px', overflow:'hidden', background:'#fff', boxShadow:'0 10px 30px rgba(20,23,30,.05)' }, b.maxW ? { maxWidth:b.maxW, marginLeft:'auto', marginRight:'auto' } : {}),
+          figStyle:Object.assign({ marginTop:'22px', border:'1px solid var(--dba-line)', borderRadius:'18px', overflow:'hidden', background:'#fff', boxShadow:'0 10px 30px rgba(20,23,30,.05)' }, b.maxW ? { maxWidth:b.maxW, marginLeft:'auto', marginRight:'auto' } : {}),
           padStyle:{ display:'flex', alignItems:'center', justifyContent:'center', padding:b.pad || '0', background:b.bg || '#fff' },
           hasCaption:!!cap, caption:cap,
-          captionStyle:{ font:"600 13px/1.55 'Public Sans',sans-serif", color:'#6B7080', padding:'13px 20px', borderTop:'1px solid #EDEAE3', background:'#FAF9F6', margin:0 },
+          captionStyle:{ font:"600 13px/1.55 'Public Sans',sans-serif", color:'var(--dba-ink-muted)', padding:'13px 20px', borderTop:'1px solid var(--dba-line-soft)', background:'var(--dba-paper-2)', margin:0 },
         };
       }
       case 'golink': return {
@@ -1489,7 +1504,7 @@ class Component extends DCLogic {
         }
         // whiteCards: Kartenfläche weiß, Tönung bleibt nur für Nummern-Badge/Akzente erhalten.
         if (b.whiteCards) {
-          items = items.map(it => Object.assign({}, it, { cardBg:'#fff', cardBorder:'1px solid #E4E1D9' }));
+          items = items.map(it => Object.assign({}, it, { cardBg:'#fff', cardBorder:'1px solid var(--dba-line)' }));
         }
         // Icon-Vielfalt: dasselbe Auto-Icon nicht doppelt in einer Kachel-Reihe – bei Kollision nächstbestes passendes Symbol.
         const usedIcons = new Set();
@@ -1515,18 +1530,18 @@ class Component extends DCLogic {
             return {
               abbr:g.abbr, role:g.role, range:g.range,
               notLastLane: gi < groups.length - 1,
-              laneStyle:{ background:'#fff', border:'1px solid #E4E1D9', borderRadius:'16px', overflow:'hidden' },
+              laneStyle:{ background:'#fff', border:'1px solid var(--dba-line)', borderRadius:'16px', overflow:'hidden' },
               headStyle:{ display:'flex', alignItems:'center', gap:'13px', padding:'13px 18px', background:c.bg, borderBottom:'1px solid ' + c.line },
               badgeStyle:{ flex:'0 0 auto', display:'flex', alignItems:'center', justifyContent:'center', minWidth:'50px', height:'32px', padding:'0 11px', borderRadius:'9px', background:c.solid, color:'#fff', fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'13.5px', letterSpacing:'.03em' },
-              roleStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'15px', lineHeight:1.2, color:'#14171E' },
+              roleStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'15px', lineHeight:1.2, color:'var(--dba-ink)' },
               rangeStyle:{ marginLeft:'auto', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'11.5px', letterSpacing:'.07em', textTransform:'uppercase', color:c.solid },
               stepsWrapStyle:{ display:'flex', flexWrap:'wrap', alignItems:'stretch', padding:'6px' },
               steps:steps.map((s, i) => ({
                 num:s.num, title:s.title, text:s.text, notLast: i < steps.length - 1,
                 stepStyle:{ flex:'1 1 0', minWidth:'150px', padding:'11px 13px' },
                 numStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'12px', letterSpacing:'.04em', color:c.solid, marginBottom:'7px' },
-                titleStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'15px', lineHeight:1.3, color:'#14171E', marginBottom:'4px' },
-                textStyle:{ fontFamily:"'Public Sans',sans-serif", fontWeight:400, fontSize:'13.5px', lineHeight:1.5, color:'#565C69', margin:0 },
+                titleStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'15px', lineHeight:1.3, color:'var(--dba-ink)', marginBottom:'4px' },
+                textStyle:{ fontFamily:"'Public Sans',sans-serif", fontWeight:400, fontSize:'13.5px', lineHeight:1.5, color:'var(--dba-ink-soft)', margin:0 },
                 arrowStyle:{ display:'flex', alignItems:'center', flex:'0 0 auto', padding:'0 2px', color:c.solid, fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'18px' },
               })),
               downStyle:{ display:'flex', justifyContent:'center', color:c.solid, fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'20px', margin:'2px 0' },
@@ -1564,10 +1579,10 @@ class Component extends DCLogic {
               showLeft: noMirror ? false : (!rowEven && !rowEnd && !isLast),
               showDown: noMirror ? false : (rowEnd && !isLast),
               cellStyle:{ position:'relative', minWidth:0, gridColumn:String(visCol), gridRow:String(gridRowIdx) },
-              cardStyle:{ height:'100%', boxSizing:'border-box', background:'#fff', border:'1px solid #E4E1D9', borderRadius:'14px', borderTop:'3px solid ' + c.solid, padding:'15px 16px' },
+              cardStyle:{ height:'100%', boxSizing:'border-box', background:'#fff', border:'1px solid var(--dba-line)', borderRadius:'14px', borderTop:'3px solid ' + c.solid, padding:'15px 16px' },
               numStyle:{ display:'inline-flex', alignItems:'center', justifyContent:'center', minWidth:'27px', height:'27px', padding:'0 9px', borderRadius:'8px', background:c.bg, color:c.solid, fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'13px', marginBottom:'10px' },
-              titleStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'15px', lineHeight:1.3, color:'#14171E', marginBottom:'4px', whiteSpace:'pre-line' },
-              textStyle:{ fontFamily:"'Public Sans',sans-serif", fontWeight:400, fontSize:'13px', lineHeight:1.5, color:'#565C69', margin:0 },
+              titleStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'15px', lineHeight:1.3, color:'var(--dba-ink)', marginBottom:'4px', whiteSpace:'pre-line' },
+              textStyle:{ fontFamily:"'Public Sans',sans-serif", fontWeight:400, fontSize:'13px', lineHeight:1.5, color:'var(--dba-ink-soft)', margin:0 },
               rightStyle:{ position:'absolute', right:'-30px', top:'50%', transform:'translate(-50%,-50%)', color:c.solid, fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'22px', lineHeight:1 },
               leftStyle:{ position:'absolute', left:'-30px', top:'50%', transform:'translate(-50%,-50%)', color:c.solid, fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'22px', lineHeight:1 },
               downStyle:{ position:'absolute', left:'50%', bottom:'-30px', transform:'translate(-50%,50%)', color:c.solid, fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'22px', lineHeight:1 },
@@ -1595,15 +1610,15 @@ class Component extends DCLogic {
           centerStyle:{ position:'absolute', left:'50%', top:'50%', transform:'translate(-50%,-50%)', width:'34%', textAlign:'center' },
           centerIconStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'30px', color:c.solid, lineHeight:1 },
           hasCenter:!!b.center, center:b.center || '',
-          centerLabelStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'14px', lineHeight:1.25, color:'#14171E', marginTop:'6px' },
+          centerLabelStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'14px', lineHeight:1.25, color:'var(--dba-ink)', marginTop:'6px' },
           nodes:items.map((s, i) => {
             const a = (-90 + i * 360 / n) * Math.PI / 180;
             return {
               num:s.num || ('0' + (i + 1)).slice(-2), title:s.title, text:s.text, hasText:!!s.text,
-              nodeStyle:{ position:'absolute', left:(50 + R * Math.cos(a)) + '%', top:(50 + R * Math.sin(a)) + '%', transform:'translate(-50%,-50%)', width:'138px', background:'#fff', border:'1px solid #E4E1D9', borderTop:'3px solid ' + c.solid, borderRadius:'13px', padding:'11px 12px', textAlign:'center', boxShadow:'0 6px 18px rgba(20,23,30,.06)' },
+              nodeStyle:{ position:'absolute', left:(50 + R * Math.cos(a)) + '%', top:(50 + R * Math.sin(a)) + '%', transform:'translate(-50%,-50%)', width:'138px', background:'#fff', border:'1px solid var(--dba-line)', borderTop:'3px solid ' + c.solid, borderRadius:'13px', padding:'11px 12px', textAlign:'center', boxShadow:'0 6px 18px rgba(20,23,30,.06)' },
               numStyle:{ display:'inline-flex', alignItems:'center', justifyContent:'center', minWidth:'25px', height:'25px', padding:'0 8px', borderRadius:'7px', background:c.bg, color:c.solid, fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'12px', marginBottom:'7px' },
-              titleStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'13.5px', lineHeight:1.25, color:'#14171E', marginBottom:'3px' },
-              textStyle:{ fontFamily:"'Public Sans',sans-serif", fontWeight:400, fontSize:'12px', lineHeight:1.45, color:'#565C69', margin:0 },
+              titleStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'13.5px', lineHeight:1.25, color:'var(--dba-ink)', marginBottom:'3px' },
+              textStyle:{ fontFamily:"'Public Sans',sans-serif", fontWeight:400, fontSize:'12px', lineHeight:1.45, color:'var(--dba-ink-soft)', margin:0 },
             };
           }),
           chevrons:items.map((s, i) => {
@@ -1627,10 +1642,10 @@ class Component extends DCLogic {
             const isLast = i === stages.length - 1;
             return {
               letter:s.letter || s.num || ('0' + (i + 1)).slice(-2), title:s.title, text:s.text, hasText:!!s.text, notLast:!isLast,
-              rowStyle:{ width: wPct + '%', minWidth:'260px', display:'flex', alignItems:'center', gap:'15px', background:'#fff', border:'1px solid #E4E1D9', borderLeft:'4px solid ' + c.solid, borderRadius:'12px', padding:'14px 20px' },
+              rowStyle:{ width: wPct + '%', minWidth:'260px', display:'flex', alignItems:'center', gap:'15px', background:'#fff', border:'1px solid var(--dba-line)', borderLeft:'4px solid ' + c.solid, borderRadius:'12px', padding:'14px 20px' },
               letterStyle:{ flex:'0 0 auto', display:'flex', alignItems:'center', justifyContent:'center', width:'40px', height:'40px', borderRadius:'10px', background:c.solid, color:'#fff', fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'19px' },
-              titleStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'16px', lineHeight:1.25, color:'#14171E' },
-              textStyle:{ fontFamily:"'Public Sans',sans-serif", fontWeight:400, fontSize:'13px', lineHeight:1.5, color:'#565C69', margin:'2px 0 0' },
+              titleStyle:{ fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'16px', lineHeight:1.25, color:'var(--dba-ink)' },
+              textStyle:{ fontFamily:"'Public Sans',sans-serif", fontWeight:400, fontSize:'13px', lineHeight:1.5, color:'var(--dba-ink-soft)', margin:'2px 0 0' },
               arrowStyle:{ color:c.solid, fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'20px', lineHeight:1, margin:'3px 0' },
             };
           }),
@@ -1641,7 +1656,7 @@ class Component extends DCLogic {
         calloutStyle:{ background:'#FBF2EE', border:'1px solid #F1CDBF', borderRadius:'16px', padding:'24px 26px', marginTop:'16px' },
         title:b.title, titleStyle:{ font:"700 15px/1.3 'Archivo',sans-serif", color:'#B84A2E', margin:'0 0 14px' },
         gridStyle:{ display:'grid', gridTemplateColumns:'repeat(' + (b.cols || 3) + ',1fr)', gap:'18px' },
-        items:(b.items || []).map(ci => ({ title:ci.title, titleStyle:{ font:"700 13px/1.3 'Archivo',sans-serif", color:'#14171E', margin:'0 0 5px' }, text:ci.text, textStyle:{ font:"400 13.5px/1.55 'Public Sans',sans-serif", color:'#6B5C55', margin:'0' } })),
+        items:(b.items || []).map(ci => ({ title:ci.title, titleStyle:{ font:"700 13px/1.3 'Archivo',sans-serif", color:'var(--dba-ink)', margin:'0 0 5px' }, text:ci.text, textStyle:{ font:"400 13.5px/1.55 'Public Sans',sans-serif", color:'#6B5C55', margin:'0' } })),
       };
       case 'table': {
         const head = b.head || [];
@@ -1676,10 +1691,10 @@ class Component extends DCLogic {
         anchorStyle:{ scrollMarginTop:'88px', marginTop: i === 0 ? '56px' : (isGlossary ? '96px' : '64px') },
         hasEyebrow:!!s.eyebrow || isGlossary, eyebrow: isGlossary ? 'Nachschlagewerk · Begriffe von A bis Z' : (s.eyebrow || ''),
         title:s.title || '',
-        titleStyle: isAcc ? { font:"800 22px/1.25 'Archivo',sans-serif", color: isGlossary ? '#ffffff' : '#14171E', margin:0, letterSpacing:'-.01em' } : { font:"800 31px/1.12 'Archivo',sans-serif", color:'#14171E', margin:'0 0 10px', letterSpacing:'-.02em' },
-        headerRowStyle: isAcc ? { display:'flex', alignItems:'center', justifyContent:'space-between', gap:'16px', cursor:'pointer', background: isGlossary ? '#123E45' : '#fff', border: isGlossary ? '1px solid #123E45' : '1px solid #E4E1D9', borderRadius:'16px', padding: isGlossary ? '24px 24px' : '20px 24px' } : {},
+        titleStyle: isAcc ? { font:"800 22px/1.25 'Archivo',sans-serif", color: isGlossary ? '#ffffff' : 'var(--dba-ink)', margin:0, letterSpacing:'-.01em' } : { font:"800 31px/1.12 'Archivo',sans-serif", color:'var(--dba-ink)', margin:'0 0 10px', letterSpacing:'-.02em' },
+        headerRowStyle: isAcc ? { display:'flex', alignItems:'center', justifyContent:'space-between', gap:'16px', cursor:'pointer', background: isGlossary ? 'var(--dba-teal-deep)' : '#fff', border: isGlossary ? '1px solid var(--dba-teal-deep)' : '1px solid var(--dba-line)', borderRadius:'16px', padding: isGlossary ? '24px 24px' : '20px 24px' } : {},
         hasCaret: isAcc, caret: open ? '−' : '+',
-        caretStyle:{ flex:'0 0 auto', width:'30px', height:'30px', borderRadius:'9px', background: isGlossary ? 'rgba(255,255,255,.14)' : '#F5F4F0', color: isGlossary ? '#ffffff' : '#565C69', display:'flex', alignItems:'center', justifyContent:'center', font:"700 16px/1 'Archivo',sans-serif" },
+        caretStyle:{ flex:'0 0 auto', width:'30px', height:'30px', borderRadius:'9px', background: isGlossary ? 'rgba(255,255,255,.14)' : 'var(--dba-paper)', color: isGlossary ? '#ffffff' : 'var(--dba-ink-soft)', display:'flex', alignItems:'center', justifyContent:'center', font:"700 16px/1 'Archivo',sans-serif" },
         onToggle: isAcc ? (() => this.toggleCompact(sid)) : (() => {}),
         hasLead:!!s.lead, lead:s.lead || '',
         pill:s.pill || '',
@@ -1791,11 +1806,11 @@ class Component extends DCLogic {
         const lessons = grp.lessons.filter(l => q.length < 2 || searchIds.has(l.id)).map(l => {
           const isActive = l.id === active;
           const done = !!completed[l.id];
-          const rowStyle = { display:'flex', alignItems:'center', gap:'9px', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'8px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'13px', fontWeight:500, lineHeight:1.35, background: isActive ? 'rgba(255,255,255,0.08)' : 'transparent', color: isActive ? '#ffffff' : '#AEB3BE', boxShadow: isActive ? ('inset 2px 0 0 ' + accent) : 'none' };
+          const rowStyle = { display:'flex', alignItems:'center', gap:'9px', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'8px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'13px', fontWeight:500, lineHeight:1.35, background: isActive ? 'rgba(255,255,255,0.08)' : 'transparent', color: isActive ? '#ffffff' : 'var(--dba-side-text)', boxShadow: isActive ? ('inset 2px 0 0 ' + accent) : 'none' };
           const markStyle = done
             ? { width:'16px', height:'16px', borderRadius:'5px', background:accent, color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'10px', flex:'0 0 auto' }
             : { width:'16px', height:'16px', borderRadius:'5px', border:'1.5px solid ' + (isActive ? accent : 'rgba(255,255,255,0.16)'), flex:'0 0 auto' };
-          const numStyle = showNums ? { fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'10.5px', color:'#6B7080', minWidth:'34px', flex:'0 0 auto' } : { display:'none' };
+          const numStyle = showNums ? { fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'11.5px', color:'var(--dba-side-muted)', minWidth:'34px', flex:'0 0 auto' } : { display:'none' };
           return { id:l.id, code:l.id, title:l.title, active:isActive, done, mark: done ? '✓' : '', rowStyle, markStyle, numStyle, onClick: () => this.select(l.id) };
         });
         const open = q ? true : (openGroups[grp.id] !== false);
@@ -1840,11 +1855,11 @@ class Component extends DCLogic {
     const hubLessons = this.HUB.filter(h => q.length < 2 || searchIds.has(h.id)).map(h => {
       const isActive = h.id === active;
       const done = !!completed[h.id];
-      const rowStyle = { display:'flex', alignItems:'center', gap:'9px', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'8px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'13px', fontWeight:500, lineHeight:1.35, background: isActive ? 'rgba(255,255,255,0.08)' : 'transparent', color: isActive ? '#ffffff' : '#AEB3BE', boxShadow: isActive ? ('inset 2px 0 0 ' + accent) : 'none' };
+      const rowStyle = { display:'flex', alignItems:'center', gap:'9px', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'8px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'13px', fontWeight:500, lineHeight:1.35, background: isActive ? 'rgba(255,255,255,0.08)' : 'transparent', color: isActive ? '#ffffff' : 'var(--dba-side-text)', boxShadow: isActive ? ('inset 2px 0 0 ' + accent) : 'none' };
       const markStyle = done
         ? { width:'16px', height:'16px', borderRadius:'5px', background:accent, color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'10px', flex:'0 0 auto' }
         : { width:'16px', height:'16px', borderRadius:'5px', border:'1.5px solid ' + (isActive ? accent : 'rgba(255,255,255,0.16)'), flex:'0 0 auto' };
-      const numStyle = { fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'10.5px', color:'#6B7080', minWidth:'34px', flex:'0 0 auto' };
+      const numStyle = { fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'11.5px', color:'var(--dba-side-muted)', minWidth:'34px', flex:'0 0 auto' };
       return { id:h.id, code:h.code, title:h.title, rowStyle, markStyle, numStyle, mark: done ? '✓' : '', onClick: () => this.select(h.id) };
     });
 
@@ -1864,12 +1879,12 @@ class Component extends DCLogic {
     const isContent = !!raw;
     const styled = isContent ? this.styleLesson(raw, accent) : { hero:{ eyebrow:'', title:'', desc:'', chips:[] }, sections:[], pills:[], hasPills:false };
     const idx = flat.findIndex(f => f.id === active);
-    const projectRowStyle = { display:'flex', alignItems:'center', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'7px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'12.5px', fontWeight:500, lineHeight:1.35, color: isProject ? '#ffffff' : '#AEB3BE', background: isProject ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: isProject ? ('inset 2px 0 0 ' + accent) : 'none' };
-    const dashboardRowStyle = { display:'flex', alignItems:'center', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'7px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'12.5px', fontWeight:500, lineHeight:1.35, color: isDashboard ? '#ffffff' : '#AEB3BE', background: isDashboard ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: isDashboard ? ('inset 2px 0 0 ' + accent) : 'none' };
-    const landingpageRowStyle = { display:'flex', alignItems:'center', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'7px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'12.5px', fontWeight:500, lineHeight:1.35, color: isLandingpage ? '#ffffff' : '#AEB3BE', background: isLandingpage ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: isLandingpage ? ('inset 2px 0 0 ' + accent) : 'none' };
+    const projectRowStyle = { display:'flex', alignItems:'center', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'7px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'12.5px', fontWeight:500, lineHeight:1.35, color: isProject ? '#ffffff' : 'var(--dba-side-text)', background: isProject ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: isProject ? ('inset 2px 0 0 ' + accent) : 'none' };
+    const dashboardRowStyle = { display:'flex', alignItems:'center', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'7px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'12.5px', fontWeight:500, lineHeight:1.35, color: isDashboard ? '#ffffff' : 'var(--dba-side-text)', background: isDashboard ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: isDashboard ? ('inset 2px 0 0 ' + accent) : 'none' };
+    const landingpageRowStyle = { display:'flex', alignItems:'center', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'7px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'12.5px', fontWeight:500, lineHeight:1.35, color: isLandingpage ? '#ffffff' : 'var(--dba-side-text)', background: isLandingpage ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: isLandingpage ? ('inset 2px 0 0 ' + accent) : 'none' };
     const leadpilotNavOpen = openGroups['nav-leadpilot-root'] !== false;
     const leadpilotNav = { open: leadpilotNavOpen, caret: leadpilotNavOpen ? '▾' : '▸', onToggle: () => this.toggleNav('nav-leadpilot-root') };
-    const compactRowStyle = { display:'flex', alignItems:'center', gap:'10px', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'10px 10px', borderRadius:'10px', color: isCompact ? '#ffffff' : '#C7CAD2', background: isCompact ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: isCompact ? ('inset 2px 0 0 ' + accent) : 'none' };
+    const compactRowStyle = { display:'flex', alignItems:'center', gap:'10px', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'10px 10px', borderRadius:'10px', color: isCompact ? '#ffffff' : 'var(--dba-side-label)', background: isCompact ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: isCompact ? ('inset 2px 0 0 ' + accent) : 'none' };
     const prev = idx > 0 ? flat[idx - 1] : null;
     const next = (idx >= 0 && idx < flat.length - 1) ? flat[idx + 1] : null;
     const activeDone = !!completed[active];
@@ -1947,7 +1962,7 @@ class Component extends DCLogic {
       completeBtnLabel: activeDone ? '✓ Als erledigt markiert' : 'Als erledigt markieren',
       completeBtnStyle: activeDone
         ? { display:'inline-flex', alignItems:'center', gap:'8px', padding:'11px 18px', borderRadius:'11px', border:'1px solid ' + accent, background: accent, color:'#fff', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'13.5px', cursor:'pointer' }
-        : { display:'inline-flex', alignItems:'center', gap:'8px', padding:'11px 18px', borderRadius:'11px', border:'1px solid #123E45', background:'#123E45', color:'#fff', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'13.5px', cursor:'pointer' },
+        : { display:'inline-flex', alignItems:'center', gap:'8px', padding:'11px 18px', borderRadius:'11px', border:'1px solid var(--dba-teal-deep)', background:'var(--dba-teal-deep)', color:'#fff', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'13.5px', cursor:'pointer' },
       onToggleComplete: () => this.toggleComplete(active),
       hasPrev: !!prev, prevTitle: prev ? prev.title : '', prevCode: prev ? prev.id : '', onPrev: () => { if (prev) this.select(prev.id); },
       hasNext: !!next, nextTitle: next ? next.title : '', nextCode: next ? next.id : '', onNext: () => { if (next) this.select(next.id); },
@@ -1968,7 +1983,7 @@ class Component extends DCLogic {
     const answeredCount = QUIZ.filter((q, i) => !!answers[i]).length;
     const allAnswered = answeredCount === QUIZ.length;
     const score = submitted ? QUIZ.filter((q, i) => answers[i] === q.correctAnswer).length : 0;
-    const GREEN = '#1E8E5A', GREEN_BG = '#EAF6EF', GREEN_LINE = '#BFE3CE', GREEN_SOLID = '#2F8F5B';
+    const GREEN = 'var(--dba-green-ink)', GREEN_BG = '#EAF6EF', GREEN_LINE = '#BFE3CE', GREEN_SOLID = '#2F8F5B';
     const RED = '#C0392B', RED_BG = '#FBEDEA', RED_LINE = '#F0C3BA';
 
     const questions = QUIZ.map((q, qi) => {
@@ -1987,18 +2002,18 @@ class Component extends DCLogic {
         answers: q.options.map(a => {
           const isSelected = selected === a.id;
           const isCorrectAnswer = a.id === q.correctAnswer;
-          let borderColor = '#E4E1D9', bg = '#fff';
+          let borderColor = 'var(--dba-line)', bg = '#fff';
           if (submitted) {
             if (isCorrectAnswer) { borderColor = GREEN_LINE; bg = GREEN_BG; }
             else if (isSelected) { borderColor = RED_LINE; bg = RED_BG; }
           } else if (isSelected) { borderColor = accent; bg = 'rgba(228,105,75,.07)'; }
-          const badgeBg = submitted ? (isCorrectAnswer ? GREEN_SOLID : (isSelected ? RED : '#F3F1EC')) : (isSelected ? accent : '#F3F1EC');
-          const badgeColor = submitted ? (isCorrectAnswer || isSelected ? '#fff' : '#8A8F9C') : (isSelected ? '#fff' : '#8A8F9C');
+          const badgeBg = submitted ? (isCorrectAnswer ? GREEN_SOLID : (isSelected ? RED : 'var(--dba-paper-3)')) : (isSelected ? accent : 'var(--dba-paper-3)');
+          const badgeColor = submitted ? (isCorrectAnswer || isSelected ? '#fff' : 'var(--dba-ink-muted)') : (isSelected ? '#fff' : 'var(--dba-ink-muted)');
           const badgeText = submitted ? (isCorrectAnswer ? '✓' : (isSelected ? '✕' : a.id)) : a.id;
           return {
             letter: badgeText, text: a.text, disabled: submitted, checked: isSelected,
             onChange: () => this.selectQuizAnswer(qi, a.id),
-            buttonStyle: { display:'flex', alignItems:'center', gap:'13px', width:'100%', textAlign:'left', borderRadius:'12px', border:'1.5px solid ' + borderColor, background:bg, padding:'13px 16px', cursor: submitted ? 'default' : 'pointer', fontFamily:"'Public Sans',sans-serif", fontWeight:500, fontSize:'14px', lineHeight:1.5, color:'#14171E' },
+            buttonStyle: { display:'flex', alignItems:'center', gap:'13px', width:'100%', textAlign:'left', borderRadius:'12px', border:'1.5px solid ' + borderColor, background:bg, padding:'13px 16px', cursor: submitted ? 'default' : 'pointer', fontFamily:"'Public Sans',sans-serif", fontWeight:500, fontSize:'14px', lineHeight:1.5, color:'var(--dba-ink)' },
             badgeStyle: { flex:'0 0 auto', width:'25px', height:'25px', borderRadius:'8px', display:'flex', alignItems:'center', justifyContent:'center', fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'12px', background:badgeBg, color:badgeColor },
           };
         }),
@@ -2011,14 +2026,14 @@ class Component extends DCLogic {
       hasIntro: !!lessonQuiz.intro,
       questions,
       progressLabel: submitted ? 'Quiz ausgewertet' : (answeredCount + ' von ' + QUIZ.length + ' Fragen beantwortet'),
-      progressOuterStyle: { height:'6px', background:'#F3F1EC', borderRadius:'99px', overflow:'hidden', marginTop:'12px' },
+      progressOuterStyle: { height:'6px', background:'var(--dba-paper-3)', borderRadius:'99px', overflow:'hidden', marginTop:'12px' },
       progressFillStyle: { height:'100%', width: (submitted ? 100 : Math.round(answeredCount / QUIZ.length * 100)) + '%', background: submitted ? GREEN_SOLID : accent, borderRadius:'99px', transition:'width .3s ease' },
       submitDisabled: !allAnswered || submitted,
       showSubmit: !submitted,
       onRetry: () => this.retryQuiz(),
       submitStyle: (allAnswered && !submitted)
         ? { display:'inline-flex', alignItems:'center', padding:'12px 24px', borderRadius:'11px', border:'0', background:accent, color:'#fff', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'14px', cursor:'pointer' }
-        : { display:'inline-flex', alignItems:'center', padding:'12px 24px', borderRadius:'11px', border:'1px solid #E4E1D9', background:'#F0EEE9', color:'#AEB3BE', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'14px', cursor:'not-allowed' },
+        : { display:'inline-flex', alignItems:'center', padding:'12px 24px', borderRadius:'11px', border:'1px solid var(--dba-line)', background:'#F0EEE9', color:'var(--dba-side-text)', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'14px', cursor:'not-allowed' },
       onSubmit: () => this.submitQuiz(),
       resultVisible: submitted,
       resultScoreText: score + ' von ' + QUIZ.length + ' Antworten richtig',
