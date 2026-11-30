@@ -223,6 +223,7 @@ PATRICK:  [langsam, betonen] Messekontakt rein. Nächster Schritt klar. [Pause, 
   });
   html += (slide ? "</section>" : "") + '<div class="pad-bottom"></div>';
   content.innerHTML = html;
+  refreshSlidePositions();
   }
 
   // Zustand
@@ -231,6 +232,7 @@ PATRICK:  [langsam, betonen] Messekontakt rein. Nächster Schritt klar. [Pause, 
   const speed = document.getElementById("speed"), size = document.getElementById("size");
   const playBtn = document.getElementById("play");
   let pos = 0, playing = false, last = 0, elapsed = 0;
+  let slidePositions = [];
 
   const store = (k, v) => { try { localStorage.setItem("tp_" + k, v); } catch (e) {} };
   const load = k => { try { return localStorage.getItem("tp_" + k); } catch (e) { return null; } };
@@ -239,6 +241,25 @@ PATRICK:  [langsam, betonen] Messekontakt rein. Nächster Schritt klar. [Pause, 
   if (load("mirror") === "1") viewport.classList.add("mirror");
 
   const markerY = () => window.innerHeight * 0.38;
+  function refreshSlidePositions() {
+    slidePositions = [...content.querySelectorAll(".slide")].map(s => ({ top: s.offsetTop, number: +s.dataset.slide }));
+  }
+  function firstSlideAfter(top) {
+    let low = 0, high = slidePositions.length;
+    while (low < high) {
+      const mid = (low + high) >> 1;
+      if (slidePositions[mid].top <= top) low = mid + 1; else high = mid;
+    }
+    return low;
+  }
+  function firstSlideAtOrAfter(top) {
+    let low = 0, high = slidePositions.length;
+    while (low < high) {
+      const mid = (low + high) >> 1;
+      if (slidePositions[mid].top < top) low = mid + 1; else high = mid;
+    }
+    return low;
+  }
   const maxPos = () => Math.max(0, scroller.offsetHeight - markerY() - 40);
   const textHeight = () => {
     const top = content.querySelector(".pad-top"), pads = content.querySelector(".pad-bottom");
@@ -251,8 +272,8 @@ PATRICK:  [langsam, betonen] Messekontakt rein. Nächster Schritt klar. [Pause, 
     pos = Math.min(Math.max(0, pos), maxPos());
     scroller.style.transform = `translateY(${-pos}px)`;
     // aktuelle Folie bestimmen
-    let cur = 1;
-    content.querySelectorAll(".slide").forEach(s => { if (s.offsetTop - markerY() <= pos + 2) cur = +s.dataset.slide; });
+    const active = firstSlideAfter(pos + markerY() + 2) - 1;
+    const cur = active >= 0 ? slidePositions[active].number : 1;
     document.getElementById("slideNo").textContent = cur;
     const t = Math.floor(elapsed);
     document.getElementById("clock").textContent = Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
@@ -277,9 +298,13 @@ PATRICK:  [langsam, betonen] Messekontakt rein. Nächster Schritt klar. [Pause, 
   }
 
   function jump(dir) {
-    const slides = [...content.querySelectorAll(".slide")].map(s => s.offsetTop - markerY());
-    if (dir > 0) { const n = slides.find(y => y > pos + 5); if (n !== undefined) pos = n; }
-    else { const p = slides.filter(y => y < pos - 5).pop(); pos = p !== undefined ? p : 0; }
+    if (dir > 0) {
+      const next = firstSlideAfter(pos + markerY() + 5);
+      if (next < slidePositions.length) pos = slidePositions[next].top - markerY();
+    } else {
+      const previous = firstSlideAtOrAfter(pos + markerY() - 5) - 1;
+      pos = previous >= 0 ? slidePositions[previous].top - markerY() : 0;
+    }
     render();
   }
 
@@ -292,6 +317,7 @@ PATRICK:  [langsam, betonen] Messekontakt rein. Nächster Schritt klar. [Pause, 
     size.value = Math.min(110, Math.max(28, v));
     root.style.setProperty("--font", size.value + "px");
     pos = ratio * scroller.offsetHeight; // Leseposition beim Umskalieren halten
+    refreshSlidePositions();
     store("size", size.value); updateLabels(); render();
   }
   function setSpeed(v) { speed.value = Math.min(220, Math.max(60, v)); store("speed", speed.value); updateLabels(); }
@@ -356,10 +382,11 @@ PATRICK:  [langsam, betonen] Messekontakt rein. Nächster Schritt klar. [Pause, 
   let idleTimer;
   const wake = () => { body.classList.remove("idle"); clearTimeout(idleTimer); idleTimer = setTimeout(() => body.classList.add("idle"), 2500); };
   document.addEventListener("mousemove", wake);
-  window.addEventListener("resize", render);
+  window.addEventListener("resize", () => { refreshSlidePositions(); render(); });
 
   build(currentText());
   root.style.setProperty("--font", size.value + "px");
+  refreshSlidePositions();
   updateLabels(); render(); wake();
 })();
 </script>
