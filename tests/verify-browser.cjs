@@ -120,7 +120,10 @@ async function checkTrainer(browser, base) {
     navigator.locks.request('zt.v1', () => new Promise(resolve => { window.releaseTestLock = resolve; }));
   });
   await a.waitForFunction(() => !!window.releaseTestLock);
-  const starts = Promise.all([a.locator('[data-action=start][data-mode=adaptiv]').click(), b.locator('[data-action=start][data-mode=adaptiv]').click()]);
+  // Direkte DOM-Klicks: Der Gewinner schreibt den Lernstand, woraufhin der andere Tab
+  // per storage-Event neu rendert und Playwrights Actionability-Checks durch Detachments scheitern können.
+  const clickStart = page => page.evaluate(() => document.querySelector('[data-action="start"][data-mode="adaptiv"]').click());
+  const starts = Promise.all([clickStart(a), clickStart(b)]);
   await a.waitForFunction(async () => (await navigator.locks.query()).pending.filter(lock => lock.name === 'zt.v1').length === 2);
   await a.evaluate(() => window.releaseTestLock());
   await starts;
