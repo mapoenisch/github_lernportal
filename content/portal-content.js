@@ -6145,7 +6145,7 @@ window.createPortalContent = function () {
         hero: { eyebrow:'Unternehmensprojekt · Praxisprojekt', title:'Meine Geschäftsidee: LeadPilot', desc:'Aus einer leeren Seite ist ein vollständiges fiktives B2B-Unternehmen geworden. Diese Seite begleitet die Entstehung von LeadPilot Schritt für Schritt – vom ersten Brainstorming über Branche, Buyer Persona, Hero Statement und ICP über das Business Model Canvas und den Geschäftsbericht bis zur eigenen Lead-Management-Strategie.', chips:['Modul 2 · Praxisprojekt','LeadPilot GmbH · B2B SaaS','Begleitdokumentation des Projekts'] },
         sections: [
           { eyebrow:'Der Auftakt', title:'Warum ein eigenes Unternehmen?', lead:'Im Laufe von Modul 2 entsteht ein eigenes fiktives Unternehmen, das als Grundlage für alle Praxisaufgaben dient – von der Buyer Persona bis zur CRM-Umsetzung in HubSpot.', pill:'01 · Der Auftakt', blocks:[
-            { t:'image', src:'assets/leadpilot-logo-wide.jpg', maxW:'640px', caption:'LeadPilot – die Marke, die im Laufe des Projekts entstanden ist. „Systematische Sales-CRM-Software“.' },
+            { t:'image', src:'assets/leadpilot-logo-wide.webp', maxW:'640px', caption:'LeadPilot – die Marke, die im Laufe des Projekts entstanden ist. „Systematische Sales-CRM-Software“.' },
             { t:'heading', text:'Was das Projekt leisten soll' },
             { t:'checklist', items:[
               { title:'Praxis statt Theorie', text:'Vertrieb, Marketing und CRM werden an einem realistischen Unternehmen praktisch umgesetzt – als würde man wirklich dort arbeiten.' },
@@ -6186,11 +6186,11 @@ window.createPortalContent = function () {
               { num:'3', title:'Welches Problem lösen wir?', text:'Vertriebsteams verlieren Leads, weil das Nachfassen nach dem Erstkontakt nicht systematisch organisiert ist. LeadPilot sorgt dafür, dass jeder Lead automatisch seinen nächsten fälligen Schritt bekommt.' },
               { num:'4', title:'Wie funktioniert das Produkt?', text:'Alle Leads werden zentral erfasst. Nach jedem Kontakt legt das System automatisch die nächste fällige Aktivität an und weist sie zu. Ein Dashboard zeigt jederzeit, welche Leads überfällig sind.' },
             ] },
-            { t:'image', src:'assets/leadpilot-ad.png', maxW:'520px', bg:'#EDEFF2', caption:'Erste Kommunikations-Idee: So bringt LeadPilot den Kern-Nutzen nach außen – „Bis zu 70 % aller Leads werden nie kontaktiert.“' },
+            { t:'image', src:'assets/leadpilot-ad.webp', maxW:'520px', bg:'#EDEFF2', caption:'Erste Kommunikations-Idee: So bringt LeadPilot den Kern-Nutzen nach außen – „Bis zu 70 % aller Leads werden nie kontaktiert.“' },
           ] },
 
           { eyebrow:'Der Kunde', title:'Buyer Persona: „Vertriebsleiter-Volker“', lead:'Damit alle folgenden Aufgaben ein Gesicht haben, wurde die zentrale Buyer Persona ausgearbeitet – der typische Entscheider, an den LeadPilot verkauft.', pill:'04 · Buyer Persona', blocks:[
-            { t:'image', src:'assets/buyer-persona-canvas.png', caption:'Die vollständige Buyer-Persona-Karte von „Vertriebsleiter-Volker“ – zum Vergrößern anklicken.', zoomTitle:'Buyer Persona · Vertriebsleiter-Volker' },
+            { t:'image', src:'assets/buyer-persona-canvas.webp', caption:'Die vollständige Buyer-Persona-Karte von „Vertriebsleiter-Volker“ – zum Vergrößern anklicken.', zoomTitle:'Buyer Persona · Vertriebsleiter-Volker' },
             { t:'heading', text:'Wer ist Volker?' },
             { t:'cards', cols:4, items:[
               { big:'47', title:'Alter', text:'Seit 6 Jahren Head of Sales, 18 Jahre Vertriebserfahrung.' },
@@ -6351,7 +6351,7 @@ window.createPortalContent = function () {
           ] },
 
           { eyebrow:'Übergabe', title:'Leads priorisieren: Kalt, warm, heiß', lead:'Fit allein macht noch keinen heißen Lead. Erst im Zusammenspiel mit einem echten Kaufsignal entsteht die Priorität, nach der der Vertrieb arbeitet.', pill:'10 · Priorisierung & SLA', blocks:[
-            { t:'image', src:'assets/leadpilot-lead-qualifizierung.png', caption:'Die Lead-Qualifizierung von LeadPilot entlang zweier Achsen: ICP-Fit und Stärke des Kaufsignals.' },
+            { t:'image', src:'assets/leadpilot-lead-qualifizierung.webp', caption:'Die Lead-Qualifizierung von LeadPilot entlang zweier Achsen: ICP-Fit und Stärke des Kaufsignals.' },
             { t:'heading', text:'Übergabepunkt zwischen Marketing und Vertrieb' },
             { t:'table', head:['Feld','Wert'], rows:[
               ['Status vor der Übergabe','Marketing Qualified Lead (MQL)'],

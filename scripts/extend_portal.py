@@ -32,7 +32,7 @@ def offline_bundle(source, generated):
         if content is None:
             content = file.read_bytes()
         mime = {'.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png',
-                '.jpg': 'image/jpeg', '.pdf': 'application/pdf', '.html': 'text/html'}.get(file.suffix)
+                '.jpg': 'image/jpeg', '.webp': 'image/webp', '.pdf': 'application/pdf', '.html': 'text/html'}.get(file.suffix)
         if not mime:
             raise ValueError(f'Unbekannter Ressourcentyp: {path}')
         key = str(uuid.uuid5(uuid.NAMESPACE_URL, path))
