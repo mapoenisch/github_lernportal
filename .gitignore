@@ -8,3 +8,8 @@ docs/*[Aa]nalyse*.md
 docs/*[Cc]ritique*.md
 **/.impeccable/audit/
 **/.impeccable/critique/
+
+# Lokale Build- und Testausgaben
+node_modules/
+dist/
+__pycache__/

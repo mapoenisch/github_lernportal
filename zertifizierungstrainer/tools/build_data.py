@@ -2,17 +2,16 @@
 """Baut zertifizierungstrainer/data.js aus der Excel-Quelle und den redaktionellen Ergänzungen.
 
 Aufruf (braucht openpyxl):
-  python3 zertifizierungstrainer/tools/build_data.py [Pfad zur Excel-Datei]
+  python3 zertifizierungstrainer/tools/build_data.py /pfad/zur/quelle.xlsx
 """
-import json, re, sys
+import argparse
+import json
+import re
 from pathlib import Path
 import openpyxl
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-from redaktion import TERMS, ABGRENZUNG, TEMPLATES  # noqa: E402
-
-DEFAULT_XLSX = Path('/Users/marcpoenisch/Documents/DBA Batch 8/Glossar_Digital_Sales_Management_mit_Pruefungsfragen.xlsx')
+from redaktion import TERMS, ABGRENZUNG, TEMPLATES, CLOZE_ALTERNATIVES, FOCUSED_PROMPTS
 OUT = HERE.parent / 'data.js'
 LIMIT = 139
 
@@ -25,40 +24,47 @@ FUNCTION_OVERRIDES = {
 }
 
 
-def crit(text):
+def crit(text, alternatives):
     m = re.search(r'\[(.+?)\]', text)
     if not m:
         raise ValueError('Lücke fehlt: ' + text)
-    return {'t': text.replace('[', '').replace(']', ''), 'k': m[1]}
+    result = {'t': text.replace('[', '').replace(']', ''), 'k': m[1]}
+    if alternatives:
+        result['alternatives'] = alternatives
+    return result
 
 
-def main():
-    xlsx = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_XLSX
-    wb = openpyxl.load_workbook(xlsx, data_only=True)
+def build(xlsx, output, *, limit=LIMIT):
+    wb = openpyxl.load_workbook(xlsx, data_only=True, read_only=True)
     glossary = [r for r in wb['Glossar'].iter_rows(min_row=2, values_only=True) if isinstance(r[0], int)]
     rows = list(wb['Beispiel Prüfungsfragen'].iter_rows(min_row=2, values_only=True))
-    split = next(i for i, r in enumerate(rows) if r[0] and not isinstance(r[0], int))
+    wb.close()
+    split = next((i for i, r in enumerate(rows) if r[0] and not isinstance(r[0], int)), None)
+    if split is None:
+        raise ValueError('Die Trennzeile zwischen Haupt- und Zusatzfragen fehlt.')
     main_q = [r for r in rows[:split] if isinstance(r[0], int)]
     extra_q = [r for r in rows[split + 1:] if isinstance(r[0], int)]
 
     terms = []
     for nr, cat, de, en, definition, lesson in glossary:
-        if nr > LIMIT:
+        if nr > limit:
             continue
         name, crits, conf = TERMS[nr]
         cat_no, cat_name = cat.split('. ', 1)
         terms.append({
             'nr': nr, 'de': de.strip(), 'en': (en or '').strip(), 'name': name,
             'cat': int(cat_no), 'catName': cat_name.strip(), 'def': definition.strip(),
-            'lesson': str(lesson).strip(), 'crit': [crit(c) for c in crits], 'conf': conf,
+            'lesson': str(lesson).strip(), 'crit': [crit(c, CLOZE_ALTERNATIVES.get((nr, i))) for i, c in enumerate(crits)],
+            'conf': [other for other in conf if other <= limit],
         })
-    assert len(terms) == LIMIT, len(terms)
+    if sorted(t['nr'] for t in terms) != list(range(1, limit + 1)):
+        raise ValueError(f'Das Glossar muss die Begriffe 1–{limit} jeweils genau einmal enthalten.')
     by_nr = {t['nr']: t for t in terms}
 
     questions = []
     for kind, source in (('haupt', main_q), ('zusatz', extra_q)):
         for nr, _term, text, origin, also in source:
-            if nr > LIMIT or also:  # Fragen, die Begriffe ab Nr. 140 brauchen, bleiben deaktiviert
+            if nr > limit or also:  # Fragen, die Begriffe ab Nr. 140 brauchen, bleiben deaktiviert
                 continue
             original = origin.startswith('Original')
             ref = origin.split('·')[-1].strip() if original else None
@@ -80,12 +86,15 @@ def main():
                 picks.append(idx)
             k += 3
         for j, idx in enumerate(picks):
-            questions.append({'id': f'r{nr}-{j + 1}', 'terms': [nr], 'text': TEMPLATES[idx].format(n=t['name']),
+            prompt = FOCUSED_PROMPTS.get(nr) if j == 2 else None
+            questions.append({'id': f'r{nr}-{j + 1}', 'terms': [nr], 'text': prompt or TEMPLATES[idx].format(n=t['name']),
                               'fn': 'def', 'src': 'ergaenzt', 'ref': None, 'sheet': None, 'reserved': False})
 
     for i, (pair, text) in enumerate(ABGRENZUNG):
-        for nr in pair:
-            assert nr in by_nr, nr
+        if any(nr not in by_nr for nr in pair):
+            if limit < LIMIT:
+                continue
+            raise ValueError(f'Abgrenzungsfrage enthält unbekannte Begriffe: {pair}')
         questions.append({'id': f'v{i + 1}', 'terms': list(pair), 'text': text, 'fn': 'abgr', 'src': 'ergaenzt',
                           'ref': None, 'sheet': None, 'reserved': False})
 
@@ -95,7 +104,6 @@ def main():
     groups = {n: [] for n in names}
     for i, t in enumerate(order):
         groups[names[i % 10]].append(t['nr'])
-    assert [len(groups[n]) for n in names] == [14] * 9 + [13], [len(groups[n]) for n in names]
 
     cats = {}
     for t in terms:
@@ -111,10 +119,16 @@ def main():
         },
     }
     payload = {'meta': meta, 'categories': cats, 'terms': terms, 'questions': questions, 'groups': groups}
-    OUT.write_text('// Automatisch erzeugt von tools/build_data.py. Nicht von Hand bearbeiten.\n'
-                   'window.ZT_DATA = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n')
-    print(f"{len(terms)} Begriffe, {len(questions)} Fragen ({meta['counts']}), Gruppen ok → {OUT}")
+    if len({q['id'] for q in questions}) != len(questions):
+        raise ValueError('Fragen-IDs sind nicht eindeutig.')
+    output.write_text('// Automatisch erzeugt von tools/build_data.py. Nicht von Hand bearbeiten.\n'
+                   'window.ZT_DATA = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+    print(f"{len(terms)} Begriffe, {len(questions)} Fragen ({meta['counts']}), Gruppen ok → {output}")
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('xlsx', type=Path, help='Pfad zur Excel-Quelle')
+    parser.add_argument('--output', type=Path, default=OUT)
+    args = parser.parse_args()
+    build(args.xlsx, args.output)

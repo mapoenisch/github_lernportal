@@ -9,7 +9,8 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const data = JSON.parse(read('content/continuation.json'));
 function component(doc, quiz, storage = {dba_completed_v1:JSON.stringify({'1.1.2':true,'2.7.4':true})}) {
   const code = doc.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/)[1];
-  const context = vm.createContext({window:{matchMedia:()=>({addEventListener(){}, removeEventListener(){}}),addEventListener(){}, removeEventListener(){}},document:{addEventListener(){}, querySelector:()=>null},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v}, React:{createRef:()=>({current:null}),createElement:()=>({})},DCLogic:class { constructor(props){this.props=props} setState(update,cb){Object.assign(this.state,typeof update==='function'?update(this.state):update);if(cb)cb()}},console,setTimeout});
+  const context = vm.createContext({window:{matchMedia:()=>({addEventListener(){}, removeEventListener(){}}),addEventListener(){}, removeEventListener(){}},document:{addEventListener(){}, querySelector:()=>null},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v}, React:{createRef:()=>({current:null}),createElement:(type, props, ...children)=>({type, props, children})},DCLogic:class { constructor(props){this.props=props} setState(update,cb){Object.assign(this.state,typeof update==='function'?update(this.state):update);if(cb)cb()}},console,setTimeout});
+  vm.runInContext(read('content/portal-content.js'),context);
   vm.runInContext(quiz,context);
   vm.runInContext(code+'\nthis.portal = new Component({accentColor:"#E4694B",showProgress:true,showLessonNumbers:true});',context);
   context.portal.componentDidMount();
@@ -91,11 +92,11 @@ function check(doc, quiz, label) {
   const compact = portal.CONTENT.kompakt;
   const styledCompact = portal.styleLesson(compact, '#E4694B');
   const comparison = compact.sections.find(section => section.pill === '13 · Frameworks im Überblick');
-  const table = portal.styleBlock(comparison.blocks.find(block => block.t === 'table'), '#E4694B');
-  for (const {style} of [...table.head, ...table.rows.flatMap(row => row.cells)]) {
-    assert.equal(style.minWidth, 0, 'Tabellenspalten dürfen durch lange Wörter nicht breiter werden');
-    assert.equal(style.overflowWrap, 'anywhere', 'Lange Begriffe müssen in der Spalte umbrechen können');
-  }
+  const table = portal.styleBlock(comparison.blocks.find(block => block.t === 'table'), '#E4694B').tableRegion.children[0];
+  assert.equal(table.type, 'table');
+  assert.equal(table.children[0].type, 'caption');
+  assert.ok(table.children[1].children[0].children[0].every(cell => cell.props.scope === 'col'));
+  assert.match(doc, /\.portal-lesson-table th,.*overflow-wrap:anywhere/);
   assert.equal(compact.sections.length, 18);
   assert.ok(compact.hero.chips.includes('17 Abschnitte + Glossar'));
   assert.equal(portal.COMPACT.length, compact.sections.length);
@@ -160,12 +161,18 @@ function check(doc, quiz, label) {
 }
 check(read('Lernportal.dc.html'),read('quizData.js'),'DC-Quelle');
 assert.match(read('Lernportal-standalone.dc.html'), /url=\.\/Lernportal\.dc\.html/);
-const bundle=read('index.html');
+assert.equal(read('index.html'), read('Lernportal.dc.html'));
+const bundle=read('Lernportal-offline.html');
 const get=kind=>JSON.parse(bundle.match(new RegExp('<script type="__bundler/'+kind+'">([\\s\\S]*?)</script>'))[1]);
 const manifest=get('manifest');
-const item=manifest['d3b9f937-d128-463d-851c-f9ea093629b5'];
-check(get('template'),zlib.gunzipSync(Buffer.from(item.data,'base64')).toString(),'HTML-Bundle');
-assert.match(read('DBA Lernportal (offline).html'), /url=\.\/index\.html/);
+const contents = Object.values(manifest).map(item => zlib.gunzipSync(Buffer.from(item.data,'base64')));
+for (const path of ['quizData.js', 'content/portal-content.js', 'support.js', 'assets/vendor/react-18.3.1.min.js', 'assets/vendor/react-dom-18.3.1.min.js', 'smarketing-infografik-bundled.html']) {
+  assert.ok(contents.some(bytes => bytes.equals(fs.readFileSync(require('node:path').join(root, path)))), path);
+}
+const componentCode = doc => doc.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/)[1];
+assert.equal(componentCode(get('template')), componentCode(read('Lernportal.dc.html')));
+check(get('template'),read('quizData.js'),'HTML-Bundle');
+assert.match(read('DBA Lernportal (offline).html'), /url=\.\/Lernportal-offline\.html/);
 assert.ok(!fs.existsSync(path.join(root, 'assets/kurs')));
 const storage = {};
 const original = component(read('Lernportal.dc.html'), read('quizData.js'), storage);
@@ -183,15 +190,15 @@ const tabA = component(read('Lernportal.dc.html'), read('quizData.js'), shared);
 const tabB = component(read('Lernportal.dc.html'), read('quizData.js'), shared);
 tabA.toggleComplete('1.1.2');
 tabB.toggleComplete('4.1.1');
-assert.equal(JSON.parse(shared.dba_completed_v1)['1.1.2'], true);
-assert.equal(JSON.parse(shared.dba_completed_v1)['4.1.1'], true);
+assert.equal(JSON.parse(shared.dba_progress_v2).completed['1.1.2'], true);
+assert.equal(JSON.parse(shared.dba_progress_v2).completed['4.1.1'], true);
 tabA.select('1.1.2');
 tabA.state.quizData['1.1.2'].questions.forEach((q, i) => tabA.selectQuizAnswer(i, q.correctAnswer));
 tabA.submitQuiz();
 tabB.select('4.1.1');
 tabB.state.quizData['4.1.1'].questions.forEach((q, i) => tabB.selectQuizAnswer(i, q.correctAnswer));
 tabB.submitQuiz();
-const storedQuiz = JSON.parse(shared.dba_quiz_results_v1);
+const storedQuiz = JSON.parse(shared.dba_progress_v2).quizResults;
 assert.equal(storedQuiz['1.1.2'].length, tabA.state.quizData['1.1.2'].questions.length);
 assert.equal(storedQuiz['4.1.1'].length, tabB.state.quizData['4.1.1'].questions.length);
 assert.equal(storedQuiz['1.1.2'][0], tabA.state.quizData['1.1.2'].questions[0].correctAnswer);

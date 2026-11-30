@@ -7,7 +7,8 @@ const assert = require('assert');
 const dir = path.join(__dirname, '..', 'zertifizierungstrainer');
 const dataSource = fs.readFileSync(path.join(dir, 'data.js'), 'utf8');
 const appSource = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
-function trainer(store = {}, location = { search: '', hostname: 'example.org' }) {
+const validationSource = fs.readFileSync(path.join(dir, 'state-validation.js'), 'utf8');
+function trainer(store = {}, location = { search: '', hostname: 'example.org' }, drafts = {}) {
   const events = {};
   let focused = null;
   let activeElement = null;
@@ -21,6 +22,7 @@ function trainer(store = {}, location = { search: '', hostname: 'example.org' })
   const queryHooks = {};
   const ctx = vm.createContext({
     window, console, location, URLSearchParams, Event,
+    sessionStorage: { getItem: k => drafts[k] ?? null, setItem: (k, v) => { drafts[k] = v; }, removeItem: k => { delete drafts[k]; } },
     localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
     document: {
       get activeElement() { return activeElement; },
@@ -38,10 +40,11 @@ function trainer(store = {}, location = { search: '', hostname: 'example.org' })
         return null;
       },
       querySelectorAll: () => [] },
-    FileReader: class { readAsText(text) { this.result = text; this.onload(); } },
+    FileReader: class { readAsText(file) { this.result = file.content ?? file; this.onload(); } },
     setTimeout: (fn, wait) => setTimeout(fn, wait).unref(), clearTimeout,
   });
   vm.runInContext(dataSource, ctx);
+  vm.runInContext(validationSource, ctx);
   vm.runInContext(appSource, ctx);
   return { ctx, box, notice, events, state: window.ZT.state, queryHooks,
     setActive: el => { activeElement = el; },
@@ -118,6 +121,29 @@ open.click('confirm-yes');
 assert.equal(saved[key + '.backup'], valid);
 assert.match(open.box.innerHTML, /data-action="import"/);
 
+// Ein altes Backup behält historische Bewertungen auch nach Entfernen seiner Frage.
+const legacyStorage = {};
+const legacyTrainer = trainer(legacyStorage);
+legacyTrainer.click('start', { mode: 'sprint' });
+legacyTrainer.click('lesson', { id: ZT.PLAN[0].id });
+legacyTrainer.click('dunno');
+legacyTrainer.click('save');
+const legacy = JSON.parse(legacyStorage[key]);
+const legacyRun = legacy.runs[0];
+legacyRun.log[0].qid = 'entfernte-frage';
+legacyRun.session.tasks[legacyRun.session.i].qid = 'entfernte-folgefrage';
+legacyRun.lastQ[legacyRun.log[0].nr] = 'entfernte-frage';
+legacyTrainer.click('leave');
+legacyTrainer.importFile(JSON.stringify(legacy));
+assert.match(legacyTrainer.box.innerHTML, /mit geänderten Fragen werden zurückgesetzt/);
+legacyTrainer.click('confirm-yes');
+assert.equal(legacyTrainer.state().runs[0].session, null);
+assert.equal(legacyTrainer.state().runs[0].log[0].qid, 'entfernte-frage');
+assert.equal(legacyTrainer.state().runs[0].lastQ[legacyRun.log[0].nr], undefined);
+const beforeTooLarge = legacyStorage[key];
+legacyTrainer.importFile({ size: 4 * 1024 * 1024 + 1, content: state() });
+assert.equal(legacyStorage[key], beforeTooLarge);
+
 const damaged = { [key]: invalid, [key + '.backup']: valid };
 const recovery = trainer(damaged);
 assert.match(recovery.box.innerHTML, /Sicherung wiederherstellen/);
@@ -155,8 +181,12 @@ vm.runInContext('Math.random = () => 0.9', ctx);
 assert.equal(ZT.makeFix(39, { conf: 41 }).other, 41);
 assert.equal(ZT.clozeMatches('Kundenbindung', 'kund'), false);
 assert.equal(ZT.clozeMatches('Management', 'ment'), false);
-assert.equal(ZT.clozeMatches('Kundenbindung', 'Kundenbind'), true);
+assert.equal(ZT.clozeMatches('Kundenbindung', 'Kundenbind'), false);
 assert.equal(ZT.clozeMatches('wählt', 'Wählt'), true);
+assert.equal(ZT.clozeMatches('wählt', 'waehlt'), true);
+const abo = D.terms.find(t => t.nr === 7).crit[1];
+assert.equal(ZT.clozeMatches(abo.k, 'Abonnement', abo.alternatives), true);
+assert.equal(ZT.clozeMatches(abo.k, 'Abonnent', abo.alternatives), false);
 for (const [nr, word] of [[23, 'Kunden'], [26, 'wählt'], [92, 'Abschluss']]) {
   assert.ok(D.terms.find(t => t.nr === nr).crit.some(c => c.k === word));
 }
@@ -274,12 +304,14 @@ assert.equal(retry.state().runs[0].log.length, 1);
 
 // Eine pausierte Lektion bleibt auch nach Neuladen auf genau derselben Frage.
 const pauseStorage = {};
-const pause = trainer(pauseStorage);
+const drafts = {};
+const pause = trainer(pauseStorage, undefined, drafts);
 pause.click('start', { mode: 'sprint' });
 pause.click('lesson', { id: ZT.PLAN[0].id });
 const pausedRun = () => pause.state().runs[0];
 const firstQuestion = pausedRun().session.tasks[0];
 pause.typeNotes('Stichworte vor dem Autosave');
+assert.equal(trainer(pauseStorage, undefined, drafts).state().runs[0].session.ui.notes, 'Stichworte vor dem Autosave');
 pause.click('leave');
 assert.match(pause.box.innerHTML, /Frage 1 fortsetzen/);
 assert.equal(pausedRun().session.ui.notes, 'Stichworte vor dem Autosave');

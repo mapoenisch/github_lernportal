@@ -1,0 +1,244 @@
+const assert = require('node:assert/strict');
+const { createServer } = require('node:http');
+const { createReadStream } = require('node:fs');
+const { stat } = require('node:fs/promises');
+const { resolve, sep, extname } = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { chromium } = require('playwright');
+
+const root = resolve(__dirname, '..');
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const server = createServer(async (req, res) => {
+  try {
+    let path = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
+    if (path !== root && !path.startsWith(root + sep)) throw new Error('Ungültiger Pfad');
+    if ((await stat(path)).isDirectory()) path = resolve(path, 'index.html');
+    res.setHeader('Content-Type', types[extname(path)] || 'application/octet-stream');
+    createReadStream(path).on('error', () => res.destroy()).pipe(res);
+  } catch {
+    res.writeHead(404).end();
+  }
+});
+
+const mark = page => page.getByRole('button', { name: 'Als erledigt markieren', exact: true });
+const quizResult = page => page.locator('.portal-quiz-result');
+async function answerQuiz(page, keyboard = false) {
+  const groups = page.getByRole('radiogroup');
+  await groups.first().waitFor();
+  for (const group of await groups.all()) {
+    const radio = group.getByRole('radio').first();
+    await radio.check();
+    if (keyboard) {
+      await radio.press('ArrowDown');
+      assert.equal(await group.getByRole('radio').nth(1).isChecked(), true);
+    }
+  }
+  await page.getByRole('button', { name: 'Antworten senden' }).click();
+  await quizResult(page).waitFor();
+}
+
+async function checkPortal(browser, base) {
+  const context = await browser.newContext({ acceptDownloads: true });
+  await context.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+  context.setDefaultTimeout(8000);
+  const a = await context.newPage();
+  const b = await context.newPage();
+  await Promise.all([a.goto(base), b.goto(base)]);
+  const search = b.getByRole('textbox', { name: 'Alle Inhalte durchsuchen' });
+  await search.fill('4.1.1');
+  await b.locator('.portal-search-result').first().waitFor();
+  assert.match(await b.locator('.portal-search [role=status]').textContent(), /Treffer/);
+  await search.press('ArrowDown');
+  assert.equal(await b.locator('.portal-search-result').first().evaluate(el => el === document.activeElement), true);
+  await b.locator('.portal-search-result').first().press('Enter');
+  assert.match(b.url(), /#lektion=4\.1\.1$/);
+  await Promise.all([mark(a).click(), mark(b).click()]);
+  await Promise.all([answerQuiz(a, true), answerQuiz(b)]);
+  const progress = await a.evaluate(() => JSON.parse(localStorage.getItem('dba_progress_v2')));
+  assert.deepEqual(Object.keys(progress.completed).sort(), ['1.1.2', '4.1.1']);
+  assert.deepEqual(Object.keys(progress.quizResults).sort(), ['1.1.2', '4.1.1']);
+  await b.reload();
+  await quizResult(b).waitFor();
+  await b.getByRole('button', { name: /Als erledigt markiert$/ }).waitFor();
+  await b.goBack();
+  assert.doesNotMatch(b.url(), /#lektion=/);
+  await quizResult(b).waitFor();
+
+  await a.getByText('Lernstand sichern', { exact: true }).click();
+  const [download] = await Promise.all([
+    a.waitForEvent('download'),
+    a.getByRole('button', { name: 'Exportieren' }).click(),
+  ]);
+  const parts = [];
+  for await (const chunk of await download.createReadStream()) parts.push(chunk);
+  const exported = Buffer.concat(parts);
+  assert.deepEqual(JSON.parse(exported), progress);
+  await a.evaluate(() => localStorage.clear());
+  await a.reload();
+  await mark(a).waitFor();
+  await a.getByText('Lernstand sichern', { exact: true }).click();
+  a.once('dialog', dialog => dialog.accept());
+  await a.getByLabel('Sicherung importieren').setInputFiles({ name: 'lernstand.json', mimeType: 'application/json', buffer: exported });
+  await quizResult(a).waitFor();
+
+  await b.setViewportSize({ width: 320, height: 700 });
+  await b.getByRole('button', { name: 'Lektionen' }).click();
+  await b.getByRole('button', { name: 'Schließen' }).press('Escape');
+  assert.equal(await b.getByRole('button', { name: 'Lektionen' }).evaluate(el => el === document.activeElement), true);
+  assert.equal(await b.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await b.goto(base + '/#lektion=kompakt');
+  await b.locator('.portal-section-toggle').filter({ hasText: 'Modelle und Frameworks auf einen Blick' }).click();
+  await b.locator('.portal-lesson-table').first().waitFor({ state: 'attached' });
+  assert.equal(await b.locator('.portal-lesson-table th[scope=col]').count() > 0, true);
+  assert.equal(await b.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await context.close();
+
+  const denied = await browser.newContext();
+  await denied.addInitScript(() => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'dba_progress_v2') throw new DOMException('Test', 'QuotaExceededError');
+      return write.call(this, key, value);
+    };
+  });
+  const page = await denied.newPage();
+  await page.goto(base);
+  await mark(page).click();
+  assert.match(await page.getByRole('alert').textContent(), /konnte nicht gespeichert/);
+  assert.equal(await mark(page).count(), 1);
+  await denied.close();
+}
+
+async function checkTrainer(browser, base) {
+  const context = await browser.newContext();
+  context.setDefaultTimeout(8000);
+  const a = await context.newPage();
+  const b = await context.newPage();
+  const url = base + '/zertifizierungstrainer/';
+  await Promise.all([a.goto(url), b.goto(url)]);
+  await a.evaluate(() => {
+    navigator.locks.request('zt.v1', () => new Promise(resolve => { window.releaseTestLock = resolve; }));
+  });
+  await a.waitForFunction(() => !!window.releaseTestLock);
+  const starts = Promise.all([a.locator('[data-action=start][data-mode=adaptiv]').click(), b.locator('[data-action=start][data-mode=adaptiv]').click()]);
+  await a.waitForFunction(async () => (await navigator.locks.query()).pending.filter(lock => lock.name === 'zt.v1').length === 2);
+  await a.evaluate(() => window.releaseTestLock());
+  await starts;
+  await a.locator('[data-action=lesson]').first().waitFor();
+  await b.locator('[data-action=lesson]').first().waitFor();
+  assert.equal(await a.evaluate(() => JSON.parse(localStorage.getItem('zt.v1')).runs.length), 1);
+  await a.locator('[data-action=lesson]').first().click();
+  await a.locator('#notes').waitFor();
+  await a.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('zt.v1'));
+    const nr = state.runs[0].session.tasks[0].nr;
+    const q = window.ZT_DATA.questions.find(question => question.fn === 'def' && question.terms.includes(nr));
+    const log = Array.from({length: 1500}, () => ({
+      nr, qid: q.id, d: window.ZT.todayStr(), day: 1, res: 'voll', fn: 'def', kind: 'erst', indep: false,
+    }));
+    for (let i = 0; i < 6; i++) state.runs.push({
+      ...state.runs[0], id: 'verlauf-' + i, endedAt: window.ZT.todayStr(), session: null, log,
+    });
+    localStorage.setItem('zt.v1', JSON.stringify(state));
+  });
+  await a.reload();
+  const timing = await a.evaluate(() => {
+    const field = document.querySelector('#notes');
+    const before = localStorage.getItem('zt.v1');
+    const times = [];
+    for (let i = 1; i <= 50; i++) {
+      field.value = 'x'.repeat(i);
+      const start = performance.now();
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      times.push(performance.now() - start);
+    }
+    return { bytes: before.length, p95: times.sort((a, b) => a - b)[47], same: before === localStorage.getItem('zt.v1') };
+  });
+  assert.equal(timing.same, true);
+  assert.ok(timing.bytes > 500_000);
+  assert.ok(timing.p95 < 40, JSON.stringify(timing));
+  console.log(`Trainer-Stichworte: ${timing.bytes} Zeichen Hauptstand, p95 ${timing.p95.toFixed(1)} ms für 50 Eingaben.`);
+  await a.locator('#notes').fill('Unmittelbar vor dem Neuladen');
+  await a.reload();
+  assert.equal(await a.locator('#notes').inputValue(), 'Unmittelbar vor dem Neuladen');
+  await a.locator('[data-action=leave]').first().click();
+  await a.locator('[data-action=resume-lesson]').first().click();
+  assert.equal(await a.locator('#notes').inputValue(), 'Unmittelbar vor dem Neuladen');
+  const sprint = await context.newPage();
+  await sprint.goto(url + '?zeitreise=30');
+  await sprint.evaluate(() => {
+    const today = window.ZT.todayStr();
+    const start = new Date(today + 'T12:00:00Z');
+    start.setUTCDate(start.getUTCDate() - 6);
+    const nr = window.ZT_DATA.groups.E2[0];
+    const q = window.ZT_DATA.questions.find(q => q.fn === 'def' && q.terms.length === 1 && q.terms[0] === nr);
+    const done = Object.fromEntries(window.ZT.PLAN.map(p => [p.id, { date: today, n: 0, gaps: [], summary: '' }]));
+    localStorage.setItem('zt.v1.zeitreise', JSON.stringify({
+      active: 'late', runs: [{ id: 'late', mode: 'sprint', start: start.toISOString().slice(0, 10), done, lastQ: {}, seen: {},
+        log: [{ nr, qid: q.id, d: today, day: 7, res: 'voll', fn: 'def', kind: 'erst', indep: true }], session: null }],
+    }));
+  });
+  await sprint.reload();
+  await sprint.getByRole('heading', { name: 'Zweitchecks warten' }).waitFor();
+  await sprint.goto(url + '?zeitreise=31');
+  await sprint.getByRole('button', { name: /Zweitchecks starten/ }).click();
+  await sprint.locator('#notes').waitFor();
+  await context.close();
+}
+
+async function checkOffline(browser) {
+  const offline = await browser.newContext({ offline: true });
+  offline.setDefaultTimeout(8000);
+  const page = await offline.newPage();
+  const open = file => page.goto(pathToFileURL(resolve(root, file)).href);
+  await open('Lernportal-offline.html');
+  await mark(page).waitFor();
+  await page.locator('.portal-search input').fill('2.1.4');
+  await page.locator('.portal-search input').press('Enter');
+  await page.getByRole('link', { name: /SMARKETING Die perfekte Pipeline/ }).click();
+  const overlay = page.locator('iframe[title="SMARKETING Die perfekte Pipeline"]');
+  assert.equal(await overlay.getAttribute('sandbox'), 'allow-scripts');
+  const graphic = page.frameLocator('iframe[title="SMARKETING Die perfekte Pipeline"]');
+  await graphic.getByText('SLA-Rechenbeispiel').waitFor();
+  await graphic.locator('#funnelChart').waitFor();
+  assert.equal(await graphic.getByRole('textbox').count(), 0);
+  await open('assets/leadpilot-dashboard.html');
+  await page.getByRole('heading', { name: 'LeadPilot GmbH' }).waitFor();
+  await open('assets/leadpilot-landingpage.html');
+  await page.locator('#root h1').first().waitFor();
+  await open('assets/leadpilot/pitch/pitch-cockpit.html');
+  await page.locator('h1').first().waitFor();
+  for (const file of [
+    'assets/leadpilot/lektionen/2.5.4/2.5.4 Gesprächsleitfaden LeadPilot SPIN.html',
+    'assets/leadpilot/lektionen/2.7.7/2.7.7 One-Pager AutoTech QBR.html',
+  ]) {
+    await open(file);
+    const fonts = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return [...document.fonts].filter(face => face.status === 'loaded').map(face => face.family).sort();
+    });
+    assert.deepEqual(fonts, ['Inter', 'JetBrains Mono', 'Space Grotesk'], file);
+  }
+  for (const file of ['ui_kits/lernportal/index.html', ...['core', 'content', 'navigation', 'process'].map(group => `components/${group}/${group}.card.html`)]) {
+    await open('dist/design/' + file);
+    await page.locator('#root > *').first().waitFor();
+  }
+  await offline.close();
+}
+
+(async () => {
+  await new Promise((resolve, reject) => server.listen(0, '127.0.0.1', resolve).once('error', reject));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  try {
+    await checkPortal(browser, base);
+    await checkTrainer(browser, base);
+    await checkOffline(browser);
+    console.log('Chromium: Portal, Mehrtab-Speicherung, Sicherung, Tastatur, mobile Navigation, Trainer-Entwurf und Offline-Start geprüft.');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+}).finally(() => server.close());

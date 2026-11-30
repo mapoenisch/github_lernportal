@@ -1,0 +1,13 @@
+{
+  "name": "dba-lernportal",
+  "private": true,
+  "scripts": {
+    "test": "node tests/verify-portal.cjs && node tests/verify-trainer.cjs",
+    "test:browser": "node tests/verify-browser.cjs",
+    "build:design": "node scripts/build-design-previews.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.58.2"
+  }
+}

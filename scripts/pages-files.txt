@@ -1,0 +1,91 @@
+.nojekyll
+DBA Lernportal (offline).html
+Lernportal-offline.html
+Lernportal-standalone.dc.html
+Lernportal.dc.html
+assets/buyer-persona-canvas.png
+assets/crm-icon.png
+assets/leadpilot-ad.png
+assets/leadpilot-bmc.pdf
+assets/leadpilot-buyer-persona.pdf
+assets/leadpilot-dashboard.html
+assets/leadpilot-geschaeftsbericht.pdf
+assets/leadpilot-landingpage.html
+assets/leadpilot-lead-qualifizierung.png
+assets/leadpilot-logo-final.png
+assets/leadpilot-logo-wide.jpg
+assets/leadpilot-logo.png
+assets/leadpilot/ad-leads.png
+assets/leadpilot/business-model-canvas.pdf
+assets/leadpilot/buyer-persona-board.png
+assets/leadpilot/geschaeftsbericht-2025.pdf
+assets/leadpilot/lektionen/2.5.4/2.5.4 Bedarfsanalyse Deep Dive - Tag 4 SPIN - Lösung.pdf
+assets/leadpilot/lektionen/2.5.4/2.5.4 Gesprächsleitfaden LeadPilot SPIN.html
+assets/leadpilot/lektionen/2.5.4/2.5.4 Partnerbriefing.pdf
+assets/leadpilot/lektionen/2.5.4/2.5.4 Tag 5 Zertifizierung - Spickzettel 80 Prozent.pdf
+assets/leadpilot/lektionen/2.7.13/2.7.13 Wissensdatenbank & Self-Service - Aufgabe 3B Artikel mit Callout-Box.pdf
+assets/leadpilot/lektionen/2.7.13/2.7.13 Wissensdatenbank & Self-Service - Lösungen.pdf
+assets/leadpilot/lektionen/2.7.6/2.7.6 Kommunikation und Konfliktmanagement im KAM - Lösungen.pdf
+assets/leadpilot/lektionen/2.7.7/2.7.7 Einsatz von KPIs im KAM - Health-Score Lösung.xlsx
+assets/leadpilot/lektionen/2.7.7/2.7.7 Einsatz von KPIs im KAM - Lösungen.pdf
+assets/leadpilot/lektionen/2.7.7/2.7.7 One-Pager AutoTech QBR.html
+assets/leadpilot/lektionen/2.8.1/2.8.1 Grundlagen der Verkaufspräsentation - Lösungen.docx.pdf
+assets/leadpilot/lektionen/2.8.1/2.8.1 Masterplan Pitch Day (16.10.2026).md
+assets/leadpilot/lektionen/2.8.1/Mittel (Luftaufnahme des Weidner-Industriecampus).png
+assets/leadpilot/lektionen/2.8.1/Mittel (Professionelles Porträt im modernen Büro).png
+assets/leadpilot/lektionen/2.8.1/Mittel (Souveräner Manager im modernen Büro).png
+assets/leadpilot/lektionen/2.8.2/2.8.2 Die Gestaltung deiner Botschaft - Lösungen.pdf
+assets/leadpilot/lektionen/2.8.3/2.8.3 Gestaltung der Präsentation mit Pitch - Lösungen.pdf
+assets/leadpilot/lektionen/2.8.4/2.8.4 Präsentationstechniken - Lösungen.pdf
+assets/leadpilot/lektionen/2.9.1/2.9.1 Recap – Idee, Zielkunde & Wertversprechen - Lösungen.pdf
+assets/leadpilot/lektionen/2.9.2/2.9.2 Recap – Sichtbar werden Inbound & Content - Lösungen.pdf
+assets/leadpilot/lektionen/2.9.3/2.9.3 Digitale Ansprache & Outreach-Kampagnen - Lösungen.pdf
+assets/leadpilot/lektionen/2.9.4/2.9.4 Pitch Day Präsentieren & Feedback - Lösungen.pdf
+assets/leadpilot/logo-mockup.jpg
+assets/leadpilot/logo.png
+assets/leadpilot/pitch/LeadPilot Final Pitch-Deck Weidner.pdf
+assets/leadpilot/pitch/LeadPilot Zoom-Hintergrund 1920x1080.png
+assets/leadpilot/pitch/Präsentation-Entwurfsskizzen1.pptx
+assets/leadpilot/pitch/Team-Pitch Dossier LeadPilot1.pdf
+assets/leadpilot/pitch/Teampitch-Deck final mit Schlussfolie.pptx
+assets/leadpilot/pitch/Teleprompter LeadPilot.html
+assets/leadpilot/pitch/pitch-cockpit.html
+assets/vendor/REACT-LICENSE.txt
+assets/vendor/leadpilot-fonts/fonts.css
+assets/vendor/leadpilot-fonts/inter-OFL.txt
+assets/vendor/leadpilot-fonts/inter-latin.woff2
+assets/vendor/leadpilot-fonts/jetbrains-mono-latin.woff2
+assets/vendor/leadpilot-fonts/jetbrainsmono-OFL.txt
+assets/vendor/leadpilot-fonts/space-grotesk-latin.woff2
+assets/vendor/leadpilot-fonts/spacegrotesk-OFL.txt
+assets/vendor/portal-fonts/ARCHIVO-OFL.txt
+assets/vendor/portal-fonts/PUBLIC-SANS-OFL.txt
+assets/vendor/portal-fonts/archivo-latin-ext.woff2
+assets/vendor/portal-fonts/archivo-latin.woff2
+assets/vendor/portal-fonts/fonts.css
+assets/vendor/portal-fonts/public-sans-latin-ext.woff2
+assets/vendor/portal-fonts/public-sans-latin.woff2
+assets/vendor/react-18.3.1.min.js
+assets/vendor/react-dom-18.3.1.min.js
+assets/volker-portrait.png
+content/portal-content.js
+index.html
+quizData.js
+smarketing-infografik-bundled.html
+smarketing-pipeline-infografik.html
+support.js
+zertifizierungstrainer/app.css
+zertifizierungstrainer/app.js
+zertifizierungstrainer/data.js
+zertifizierungstrainer/fonts.css
+zertifizierungstrainer/fonts/OFL.txt
+zertifizierungstrainer/fonts/barlow-400.woff2
+zertifizierungstrainer/fonts/barlow-500.woff2
+zertifizierungstrainer/fonts/barlow-600.woff2
+zertifizierungstrainer/fonts/barlow-700.woff2
+zertifizierungstrainer/fonts/barlow-semi-condensed-500.woff2
+zertifizierungstrainer/fonts/barlow-semi-condensed-600.woff2
+zertifizierungstrainer/fonts/barlow-semi-condensed-700.woff2
+zertifizierungstrainer/fonts/barlow-semi-condensed-800.woff2
+zertifizierungstrainer/index.html
+zertifizierungstrainer/state-validation.js

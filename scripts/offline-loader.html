@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DBA Lernportal · Offline</title>
+</head>
+<body>
+  <p id="offline-status" role="status">Lernportal wird geladen …</p>
+  <noscript>Aktiviere JavaScript, um das Lernportal zu öffnen.</noscript>
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      const data = name => JSON.parse(document.querySelector('script[type="__bundler/' + name + '"]').textContent);
+      try {
+        const urls = new Map(await Promise.all(Object.entries(data('manifest')).map(async ([id, item]) => {
+          const bytes = Uint8Array.from(atob(item.data), char => char.charCodeAt(0));
+          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+          const blob = await new Response(stream).blob();
+          if (item.mime === 'font/woff2') {
+            return [id, 'data:font/woff2;base64,' + btoa(String.fromCharCode(...new Uint8Array(await blob.arrayBuffer())))];
+          }
+          return [id, URL.createObjectURL(new Blob([blob], {type: item.mime}))];
+        })));
+        let html = data('template');
+        for (const [id, url] of urls) html = html.replaceAll(id, url);
+        window.__resources = Object.fromEntries(data('ext_resources').map(({id, uuid}) => [id, urls.get(uuid)]));
+        const page = new DOMParser().parseFromString(html, 'text/html');
+        document.replaceChild(page.documentElement, document.documentElement);
+        for (const old of document.querySelectorAll('script[src]')) {
+          const script = document.createElement('script');
+          script.src = old.src;
+          const loaded = new Promise((resolve, reject) => {
+            script.onload = resolve;
+            script.onerror = () => reject(new Error('Laufzeitdatei konnte nicht geladen werden'));
+          });
+          old.replaceWith(script);
+          await loaded;
+        }
+      } catch (error) {
+        const status = document.getElementById('offline-status') || document.createElement('p');
+        status.textContent = 'Das Lernportal konnte nicht geladen werden. ' + error.message;
+        if (!status.isConnected) document.body.append(status);
+      }
+    });
+  </script>

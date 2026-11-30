@@ -23,86 +23,23 @@
   const timeOffset = Number.isInteger(offset) && Math.abs(offset) <= 365 ? offset : 0;
   const KEY = 'zt.v1' + (timeOffset ? '.zeitreise' : '');
 
+  const DRAFT_KEY = KEY + '.draft';
+  const MAX_IMPORT_BYTES = 4 * 1024 * 1024;
+
   const isGuess = x => x.guess || x.res === 'geraten';
   const resultLabel = x => isGuess(x) ? RES.geraten : RES[x.res];
 
   /* ---------- Speicher ---------- */
-  const empty = () => ({ runs: [], active: null });
-  const object = v => v !== null && typeof v === 'object' && !Array.isArray(v);
-  const text = v => typeof v === 'string';
-  const date = v => text(v) && /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(v)) &&
-    new Date(v).toISOString().slice(0, 10) === v;
-  const number = v => Number.isSafeInteger(v);
-  const list = (v, check) => Array.isArray(v) && v.every(check);
-  const lessonId = v => text(v) && /^(s[1-7][12]|a-?\d+(l[12]|x\d+)|g\d+)$/.test(v);
-  const knownTerm = nr => TERM.has(nr);
-  const question = id => Q.has(id);
-  const optionalFlag = v => v == null || typeof v === 'boolean';
-  const indices = (v, nr) => list(v, i => number(i) && i >= 0 && i < TERM.get(nr).crit.length);
-  const result = v => object(v) && knownTerm(v.nr) && Object.hasOwn(RES, v.res) &&
-    (v.miss == null || indices(v.miss, v.nr)) && (v.conf == null || knownTerm(v.conf)) &&
-    optionalFlag(v.indep) && optionalFlag(v.guess);
-  const entry = e => result(e) && date(e.d) && number(e.day) && question(e.qid) &&
-    Q.get(e.qid).terms.includes(e.nr) && e.fn === Q.get(e.qid).fn && Object.hasOwn(KIND, e.kind) &&
-    optionalFlag(e.assisted);
-  const taskValid = t => object(t) && question(t.qid) && knownTerm(t.nr) &&
-    list(t.terms, knownTerm) && t.terms.join() === Q.get(t.qid).terms.join() &&
-    t.terms.includes(t.nr) && Object.hasOwn(KIND, t.kind) && optionalFlag(t.assisted);
+  const { empty, parseState } = window.createZTStateValidator({ TERM, Q, D, MODES, RES, KIND });
 
-  function fixValid(f, t) {
-    if (!object(f) || !t.terms.includes(f.nr) || !optionalFlag(f.done) || !optionalFlag(f.ok)) return false;
-    if (f.type === 'tf') return knownTerm(f.other);
-    if (f.type === 'cloze') return indices([f.i], f.nr) && (f.value == null || text(f.value));
-    return f.type === 'choice' && list(f.opts, knownTerm) && f.opts.includes(f.nr) &&
-      (!f.done || (number(f.pick) && knownTerm(f.opts[f.pick])));
-  }
-
-  function sessionValid(l, mode) {
-    if (!object(l) || l.mode !== mode || !lessonId(l.id) || !text(l.title) ||
-        !list(l.tasks, taskValid) || !list(l.results, x => x === null || result(x)) ||
-        !number(l.i) || l.i < 0 || l.i > l.tasks.length || l.results.length > l.tasks.length ||
-        !['pflicht', 'luecke'].includes(l.phase) || !optionalFlag(l.over) || !optionalFlag(l.paused) ||
-        !list(l.gleis, g => Object.hasOwn(D.groups, g)) ||
-        (l.held != null && !list(l.held, h => object(h) && knownTerm(h.nr) && date(h.from))) ||
-        (l.extra != null && !['fix', 'luecke', 'vergleich', 'nachpruef', 'pruefcheck'].includes(l.extra)) ||
-        (l.extraCap != null && (!number(l.extraCap) || l.extraCap < 0)) ||
-        (l.extraGroups != null && !list(l.extraGroups, g => Object.hasOwn(D.groups, g))) ||
-        (l.pflichtN != null && (!number(l.pflichtN) || l.pflichtN < 0 || l.pflichtN > l.tasks.length))) return false;
-    const t = l.tasks[l.i];
-    if (!t || l.over || l.ui == null) return true;
-    const u = l.ui;
-    return object(u) && ['ask', 'rate', 'fix'].includes(u.stage) && text(u.notes) && object(u.marks) &&
-      t.terms.every(nr => {
-        const mark = u.marks[nr];
-        return object(mark) && object(mark.has) && optionalFlag(mark.contra) &&
-          (mark.conf === '' || TERM.get(nr).conf.some(other => String(other) === mark.conf));
-      }) && (u.stage !== 'fix' || fixValid(u.fix, t));
-  }
-
-  function parseState(raw) {
-    if (raw === null) return empty();
-    try {
-      const s = JSON.parse(raw);
-      const validRun = r => object(r) && text(r.id) && r.id.length > 0 && Object.hasOwn(MODES, r.mode) &&
-        date(r.start) && (r.endedAt == null || date(r.endedAt)) && list(r.log, entry) &&
-        object(r.done) && Object.entries(r.done).every(([id, d]) => lessonId(id) && object(d) && date(d.date) &&
-          number(d.n) && d.n >= 0 && text(d.summary) && list(d.gaps, knownTerm)) &&
-        object(r.lastQ) && Object.values(r.lastQ).every(question) &&
-        object(r.seen) && Object.values(r.seen).every(v => v === true) &&
-        (r.session == null || sessionValid(r.session, r.mode));
-      if (!object(s) || !list(s.runs, validRun) || new Set(s.runs.map(r => r.id)).size !== s.runs.length ||
-          (s.active !== null && !s.runs.some(r => r.id === s.active))) return null;
-      return { runs: s.runs, active: s.active };
-    } catch {
-      return null;
-    }
-  }
+  const structuredCopy = value => JSON.parse(JSON.stringify(value));
 
   function read(key) {
     try { return localStorage.getItem(key); } catch { return null; }
   }
   let snapshot = read(KEY);
   let S = parseState(snapshot);
+  let persisted = S && structuredCopy(S);
   let storageCorrupt = !S;
   if (storageCorrupt) rememberCorrupt();
   S ||= empty();
@@ -123,6 +60,8 @@
       const raw = JSON.stringify(next);
       localStorage.setItem(KEY, raw);
       snapshot = raw;
+      persisted = JSON.parse(raw);
+      try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* Der Hauptstand ist gesichert. */ }
       return true;
     } catch {
       const unsaved = draft || currentDraft(true);
@@ -287,7 +226,9 @@
     const g = diffDays(a.first.d, todayStr());
     if (g >= 2) return { ok: true };
     if (g >= 1 && dayOf(r) >= 7) return { ok: true, short: true };
-    return { ok: false, from: addDays(a.first.d, 2) };
+    const standard = addDays(a.first.d, 2);
+    const shortened = [addDays(a.first.d, 1), addDays(r.start, 6)].sort().at(-1);
+    return { ok: false, from: standard < shortened ? standard : shortened };
   }
   function sprintPendingChecks(r, A) {
     const ready = [], waiting = [];
@@ -490,7 +431,6 @@
     return !!(lastUndo && r && L && lastUndo.runId === r.id && lastUndo.sessionId === L.id);
   }
   function adopt(next) {
-    clearTimeout(nTimer);
     clearTimeout(qTimer);
     S = next || empty();
     storageCorrupt = !next;
@@ -505,7 +445,7 @@
     const L = r?.session;
     const t = L?.tasks[L.i];
     if (!t || L.over || !ui.stage) return null;
-    const savedRun = parseState(snapshot)?.runs.find(past => past.id === r.id);
+    const savedRun = persisted?.runs.find(past => past.id === r.id);
     const saved = savedRun?.session;
     if (saved?.id !== L.id || saved.i !== L.i || saved.tasks[saved.i]?.qid !== t.qid) return null;
     const content = ui.notes || ui.touched || ui.guess || ui.confirmEmpty || ui.stage === 'fix';
@@ -531,7 +471,9 @@
     const previousView = view;
     const previousRun = run()?.id;
     const keepView = !inLesson(run());
-    adopt(parseState(latest));
+    const next = parseState(latest);
+    persisted = next && structuredCopy(next);
+    adopt(next);
     if (keepView && run()?.id === previousRun && !inLesson(run())) view = { ...previousView, confirm: null };
     if (storageCorrupt) rememberCorrupt();
     render(true);
@@ -573,6 +515,12 @@
     return raw === null ? null : parseState(raw);
   }
 
+  function importMessage() {
+    const count = pendingImport?.omittedSessions;
+    return 'Aktuellen Lernstand durch die ausgewählte Datei ersetzen?' +
+      (count ? ` ${count} laufende Lektion(en) mit geänderten Fragen werden zurückgesetzt. Bisherige Bewertungen bleiben erhalten.` : '');
+  }
+
   function importControl() {
     return '<label class="btn btn--line">Lernstand importieren<input type="file" accept="application/json,.json" data-action="import" class="sr-only"></label>';
   }
@@ -584,7 +532,7 @@
     ${S.runs.length ? '<button class="btn btn--line" data-action="export">Lernstand exportieren</button>' : ''}
     ${full ? importControl() : ''}
   </div>
-  ${full ? confirmBar('import', 'Aktuellen Lernstand durch die ausgewählte Datei ersetzen?', 'Importieren', false) : ''}
+  ${full ? confirmBar('import', importMessage(), 'Importieren', false) : ''}
 </section>`;
   }
 
@@ -599,7 +547,7 @@
       </div>
       ${confirmBar('restore', 'Gesicherten Lernstand wiederherstellen?', 'Wiederherstellen', false)}
       ${confirmBar('restart', 'Einen neuen Lernstand beginnen? Der beschädigte Stand wird überschrieben.', 'Neu beginnen', true)}
-      ${confirmBar('import', 'Aktuellen Lernstand durch die ausgewählte Datei ersetzen?', 'Importieren', false)}
+      ${confirmBar('import', importMessage(), 'Importieren', false)}
     </main>`;
   }
 
@@ -1047,7 +995,7 @@ ${legendBox()}`;
   <span class="stop__when"><b>Tag ${esc(e.day)}</b> ${fmtDate(e.d)}</span>
   <span class="stop__what">${esc(KIND[e.kind] || e.kind)}${isGuess(e) ? ' · Übung' : e.indep ? ' · Nachweis' : e.fn === 'anw' ? ' · Fall' : ' · Übung'}</span>
   <span class="stop__res">${resultLabel(e)}</span>
-  <span class="stop__q">${esc(q?.text || '')}</span>
+  <span class="stop__q">${esc(q?.text || 'Frage aus einem früheren Bestand')}</span>
   ${miss.length ? `<span class="stop__miss">fehlte: ${miss.map(esc).join('; ')}</span>` : ''}
   ${e.conf ? `<span class="stop__miss">verwechselt mit ${esc(TERM.get(e.conf).name)}</span>` : ''}
 </li>`;
@@ -1335,7 +1283,6 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
   function startLesson(r, L) {
     L.tasks = L.tasks.filter(Boolean);
     L.pflichtN = L.tasks.length;
-    clearTimeout(nTimer);
     lastUndo = null;
     r.session = L;
     if (L.tasks[0]) newTaskUi(L.tasks[0], r);
@@ -1420,11 +1367,20 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
   }
 
   /* ---------- Ereignisse ---------- */
+  function withWriteLock(action) {
+    const locks = window.navigator?.locks;
+    if (!locks) return action();
+    return locks.request(KEY, action).catch(() => toast('Der Lernstand konnte nicht aktualisiert werden.'));
+  }
+
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-action]');
-    if (!b) return;
+    const button = e.target.closest('[data-action]');
+    if (button) return withWriteLock(() => handleAction(button));
+  });
+
+  function handleAction(b) {
     const a = b.dataset.action;
-    if (refresh(true)) return;
+    if (b.isConnected === false || refresh(true)) return;
     const r = run();
     if (a === 'dismiss-draft') {
       conflictDraft = null;
@@ -1452,7 +1408,13 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
       const c = view.confirm;
       view.confirm = null;
       if (!c) return;
-      if (c.type === 'restore') { const backup = backupState(); if (backup) replaceState(backup); return; }
+      if (c.type === 'restore') {
+        const backup = backupState();
+        if (backup && replaceState(backup) && backup.omittedSessions) {
+          toast('Sicherung wiederhergestellt. Geänderte Fragen haben offene Lektionen zurückgesetzt.');
+        }
+        return;
+      }
       if (c.type === 'restart') { replaceState(empty()); return; }
       if (c.type === 'import') {
         const parsed = pendingImport; pendingImport = null;
@@ -1504,7 +1466,7 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
       return;
     }
     if (a === 'export') {
-      const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ version: 1, ...S }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url; link.download = `lernstand-${todayStr()}.json`;
@@ -1567,7 +1529,6 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
     const L = r.session;
     if (!inLesson(r)) return;
     if (a === 'leave') {
-      clearTimeout(nTimer);
       view.tab = 'fahrplan';
       if (L.over) {
         r.session = null;
@@ -1615,8 +1576,9 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
     if (a === 'cloze') {
       const v = (document.getElementById('cloze') || {}).value || '';
       if (!norm(v)) { toast('Bitte erst das fehlende Wort eintragen.'); document.getElementById('cloze')?.focus(); return; }
-      const k = TERM.get(ui.fix.nr).crit[ui.fix.i].k;
-      ui.fix.value = v; ui.fix.done = true; ui.fix.ok = clozeMatches(k, v);
+      const criterion = TERM.get(ui.fix.nr).crit[ui.fix.i];
+      const k = criterion.k;
+      ui.fix.value = v; ui.fix.done = true; ui.fix.ok = clozeMatches(k, v, criterion.alternatives);
       if (syncUi(r)) { render(); focusAfterFix(); } return;
     }
     if (a === 'tf') { ui.fix.done = true; ui.fix.ok = (b.dataset.v === '1') === (ui.fix.other === ui.fix.nr); if (syncUi(r)) { render(); focusAfterFix(); } return; }
@@ -1639,15 +1601,17 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
       L.tasks = L.tasks.concat(tasks); L.results.length = L.i; L.phase = 'luecke'; L.over = false;
       L.pflichtN = L.i; newTaskUi(L.tasks[L.i], r); if (save()) { render(); focusQ(); } return;
     }
-  });
-  function clozeMatches(solution, answer) {
-    const expected = norm(solution);
+  }
+  function clozeMatches(solution, answer, alternatives = []) {
     const actual = norm(answer);
-    return expected === actual || (expected.startsWith(actual) &&
-      actual.length >= Math.max(5, Math.ceil(expected.length * 0.7)));
+    return !!actual && [solution, ...alternatives].some(value => norm(value) === actual);
   }
 
-  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-zäöüß0-9]/g, ''); }
+  function norm(s) {
+    return String(s || '').normalize('NFC').toLocaleLowerCase('de-DE')
+      .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+      .replace(/[\s\p{Pd}]+/gu, ' ').trim();
+  }
 
   function updateTermsResults() {
     if (refresh(true)) return true;
@@ -1674,6 +1638,14 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
 
   document.addEventListener('change', e => {
     const el = e.target;
+    if (['mark', 'contra', 'conf', 'guess'].includes(el.dataset?.action)) {
+      const value = { dataset: { ...el.dataset }, checked: el.checked, value: el.value };
+      return withWriteLock(() => { if (el.isConnected !== false) handleChange(value); });
+    }
+    return handleChange(el);
+  });
+
+  function handleChange(el) {
     const a = el.dataset && el.dataset.action;
     if (!a) return;
     if (a !== 'import' && storageCorrupt) return;
@@ -1690,6 +1662,8 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
     if (a === 'import') {
       const f = el.files && el.files[0];
       if (!f) return;
+      el.value = '';
+      if (f.size > MAX_IMPORT_BYTES) { toast('Die Sicherung ist größer als 4 MB.'); return; }
       const before = snapshot;
       const reader = new FileReader();
       reader.onerror = () => toast('Die Datei konnte nicht gelesen werden.');
@@ -1720,7 +1694,7 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
     }
     ui.confirmEmpty = false;
     if (syncUi(r)) task.terms.forEach(updateVerdict);
-  });
+  }
   function updateVerdict(nr) {
     const sec = document.querySelector(`[data-action="mark"][data-nr="${nr}"]`)?.closest('.model');
     const v = sec && sec.querySelector('.verdict');
@@ -1730,7 +1704,32 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
     if (v.className !== cls) v.className = cls;
     if (v.textContent !== verdict.text) v.textContent = verdict.text;
   }
-  let qTimer, nTimer;
+  function draftIdentity(r) {
+    const L = r?.session;
+    const t = L?.tasks[L.i];
+    return t && !L.over ? [r.id, L.id, L.i, t.qid, ui.stage].join(':') : null;
+  }
+
+  function storeInputDraft() {
+    const id = draftIdentity(run());
+    if (!id) return;
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ id, notes: ui.notes, cloze: ui.fix?.value }));
+    } catch {
+      withWriteLock(() => { if (!refresh(true) && id === draftIdentity(run())) syncUi(run()); });
+    }
+  }
+
+  function restoreInputDraft() {
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null');
+      if (!draft || draft.id !== draftIdentity(run()) || typeof draft.notes !== 'string') return;
+      ui.notes = draft.notes;
+      if (ui.fix?.type === 'cloze' && !ui.fix.done && typeof draft.cloze === 'string') ui.fix.value = draft.cloze;
+    } catch { /* Ein unlesbarer Entwurf ändert den Hauptstand nicht. */ }
+  }
+
+  let qTimer;
   document.addEventListener('input', e => {
     if (storageCorrupt) return;
     if (e.target.dataset.action === 'query') {
@@ -1753,9 +1752,7 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
     if (e.target.id === 'notes' || (e.target.id === 'cloze' && ui.fix && !ui.fix.done)) {
       if (e.target.id === 'notes') ui.notes = e.target.value;
       else ui.fix.value = e.target.value;
-      if (refresh(true)) return;
-      clearTimeout(nTimer);
-      nTimer = setTimeout(() => syncUi(run()), 250);
+      storeInputDraft();
     }
   });
   document.addEventListener('keydown', e => {
@@ -1860,5 +1857,7 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
 
   ensureToast();
   ui = run()?.session?.ui || {};
+  restoreInputDraft();
   render();
+  if (S.omittedSessions) toast('Geänderte Fragen haben offene Lektionen zurückgesetzt. Bisherige Bewertungen sind erhalten.');
 })();

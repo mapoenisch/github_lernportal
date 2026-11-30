@@ -202,3 +202,24 @@ TEMPLATES = [
   "Wie würdest du „{n}“ in der mündlichen Prüfung definieren?",
   "Was macht „{n}“ aus? Nenne alle wesentlichen Bestandteile.",
 ]
+
+# Zusätzliche Einsetzformen für genau das jeweilige Pflichtmerkmal.
+CLOZE_ALTERNATIVES = {
+    (3, 2): ['AE'],
+    (7, 1): ['Abonnement'],
+    (9, 0): ['private Verbraucher'],
+    (13, 0): ['Kontaktperson'],
+}
+
+# Definitionen mit konkreten Abrufhinweisen. IDs und Bewertungsmerkmale bleiben stabil.
+FOCUSED_PROMPTS = {
+    3: 'Definiere SDR. Beschreibe, was die Rolle mit neuen Kontakten macht und an wen sie qualifizierte Leads übergibt.',
+    4: 'Definiere Account Executive. Wer führt die Verkaufsgespräche und wer verantwortet den Abschluss?',
+    5: 'Definiere Account Manager. Ordne die Rolle zeitlich zum Kauf ein und erkläre ihr Umsatzziel.',
+    6: 'Definiere Customer Success Manager anhand des Kundenziels und des Risikos, das diese Rolle reduziert.',
+    7: 'Definiere SaaS. Löse die Abkürzung auf und beschreibe, wie Kunden die Software beziehen.',
+    8: 'Definiere B2B. Wer verkauft an wen, und wer entscheidet typischerweise auf der Käuferseite?',
+    9: 'Definiere B2C anhand der Käuferschaft und der typischen Kaufentscheidung.',
+    12: 'Definiere das ICP. Welche Art von Kunde wird beschrieben, und anhand welcher Merkmale wird die Passung beurteilt?',
+    13: 'Definiere Buyer Persona. Welche Person wird beschrieben, und welche Informationen gehören in den Steckbrief?',
+}
