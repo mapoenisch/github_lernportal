@@ -4170,32 +4170,73 @@
           "blocks": [
             {
               "t": "lead",
-              "text": "Nach der Probe bündelst du die Rückmeldungen aus Gruppe und Dozent und passt Inhalte, Reihenfolge oder Betonung gezielt an. Ziel ist ein klarerer, runderer und sicherer Pitch."
+              "text": "Nach der Probe sammelst du die Rückmeldungen aus Gruppe und Dozent und machst sie umsetzbar. Notiere konkret statt allgemein, etwa „Problem zu schnell“ statt „unverständlich“. Regel: Jede Änderung muss den Pitch klarer machen."
             },
             {
               "t": "checklist",
               "items": [
                 {
-                  "title": "Bündeln",
-                  "text": "Gleiche Rückmeldungen zusammenfassen und nach Wirkung priorisieren."
+                  "title": "Feedback ordnen",
+                  "text": "Nach Klarheit, Struktur, Zeit, Storytelling, Problem–Lösung–Nutzen, USP und Vertriebsprozess sortieren."
                 },
                 {
-                  "title": "Gezielt ändern",
-                  "text": "Zuerst das, was die Botschaft unklar macht, dann Feinschliff."
+                  "title": "Deck überarbeiten",
+                  "text": "Inhalte kürzen oder schärfen, Sprache vereinfachen, Reihenfolge und Übergänge anpassen, Lücken verstärken."
                 },
                 {
-                  "title": "Neu takten",
-                  "text": "Nach Änderungen erneut mit Stoppuhr sprechen."
+                  "title": "Erneut frei sprechen",
+                  "text": "Mit Slides und Notizen, bewusst auf Zeit und Übergänge achten."
                 },
                 {
-                  "title": "Sprechernotizen anpassen",
-                  "text": "Kernaussagen und Übergänge an das neue Deck angleichen."
+                  "title": "Reflektieren",
+                  "text": "Ist die Botschaft klarer, fühlst du dich sicherer, was willst du weiter üben?"
                 }
               ]
             },
             {
+              "t": "table",
+              "head": [
+                "Baustein des 10-Minuten-Pitches",
+                "Prüffrage"
+              ],
+              "rows": [
+                [
+                  "Hook",
+                  "Ist der Einstieg klar und aufmerksamkeitsstark?"
+                ],
+                [
+                  "Kundenproblem und Kontext",
+                  "Wird der Markt und das Problem greifbar?"
+                ],
+                [
+                  "Lösung, Benefits und Geschäftsmodell",
+                  "Ist klar, was das Produkt bringt und wie es Geld verdient?"
+                ],
+                [
+                  "USP",
+                  "Grenzt sich das Angebot klar vom Wettbewerb ab?"
+                ],
+                [
+                  "Use Case (optional)",
+                  "Gibt es eine kurze, greifbare Kundenstory?"
+                ],
+                [
+                  "Vertriebsstrategie, Kanäle und Funnel",
+                  "Ist der Weg zum Kunden nachvollziehbar?"
+                ],
+                [
+                  "KPIs und Erfolgsmessung",
+                  "Wird gezeigt, woran Erfolg gemessen wird?"
+                ],
+                [
+                  "Call-to-Action",
+                  "Ist der nächste Schritt eindeutig?"
+                ]
+              ]
+            },
+            {
               "t": "note",
-              "text": "Ein Teleprompter oder ein Sprechertext mit Regieanweisungen hilft beim Üben. In der Prüfung sprichst du trotzdem frei und nutzt die Slides als Anker."
+              "text": "Kommst du noch nicht auf zehn Minuten, erweitere gezielt ein bis zwei Elemente: mehr Kontext zum Problem, ein konkreteres Nutzenbeispiel, eine klarere Abgrenzung oder eine kurze Kundenstory. Ein Teleprompter oder Sprechertext hilft beim Üben, in der Prüfung sprichst du frei."
             }
           ]
         },
@@ -4255,7 +4296,7 @@
                 },
                 {
                   "title": "Überarbeiten",
-                  "text": "Bündeln, priorisieren, gezielt ändern und neu takten."
+                  "text": "Feedback konkret ordnen, Deck schärfen und alle acht Pitch-Bausteine prüfen."
                 },
                 {
                   "title": "Fachgespräch",
@@ -4269,8 +4310,8 @@
               "title": "Generalprobe mit Fachgespräch",
               "goals": [
                 "Halte deinen Pitch vollständig vor mindestens einer Person und stoppe die Zeit.",
-                "Lass dir Feedback zu allen sechs Kriterien geben und priorisiere die drei wichtigsten Änderungen.",
-                "Überarbeite Deck und Sprechernotizen und sprich den Pitch erneut mit Stoppuhr.",
+                "Notiere das Feedback konkret nach Klarheit, Struktur, Zeit, Storytelling, Problem–Lösung–Nutzen, USP und Vertriebsprozess.",
+                "Überarbeite dein Deck so, dass jede Änderung den Pitch klarer macht, und prüfe alle acht Bausteine vom Hook bis zum Call-to-Action.",
                 "Beantworte fünf typische Fachfragen laut in je zwei bis drei Sätzen: Definition, Beispiel, Bezug zum Produkt."
               ]
             }
@@ -4340,7 +4381,7 @@
               },
               {
                 "id": "C",
-                "text": "Rückmeldungen bündeln, gezielt Inhalte, Reihenfolge oder Betonung anpassen und erneut mit Stoppuhr üben"
+                "text": "Feedback konkret ordnen, das Deck gezielt klarer machen und den Pitch erneut frei mit Blick auf Zeit und Übergänge sprechen"
               },
               {
                 "id": "D",
