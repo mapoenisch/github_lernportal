@@ -2153,7 +2153,11 @@ function spy(){
   links.forEach(a=>a.classList.toggle('on',a.dataset.id===cur.id));
   const act=links.find(a=>a.dataset.id===cur.id);
   if(act){
-    bc.innerHTML='<b>'+act.dataset.grp+'</b> · '+act.textContent;
+    bc.textContent='';
+    const b=document.createElement('b');
+    b.textContent=act.dataset.grp||'';
+    bc.appendChild(b);
+    bc.appendChild(document.createTextNode(' · '+(act.textContent||'')));
     const g=act.closest('.grp');
     if(g && !g.classList.contains('open')){
       document.querySelectorAll('.grp').forEach(x=>x.classList.remove('open'));
