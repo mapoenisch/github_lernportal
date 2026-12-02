@@ -1529,7 +1529,15 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
       return;
     }
     if (a === 'start') {
-      const id = 'r' + (window.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2));
+      const id = 'r' + (window.crypto?.randomUUID?.() || (() => {
+        const c = window.crypto;
+        if (c?.getRandomValues) {
+          const bytes = new Uint8Array(16);
+          c.getRandomValues(bytes);
+          return Array.from(bytes, x => x.toString(16).padStart(2, '0')).join('');
+        }
+        return Date.now() + '-fallback';
+      })());
       S.runs.push({ id, mode: b.dataset.mode, start: todayStr(), log: [], done: {}, lastQ: {}, seen: {}, session: null });
       S.active = id; view.tab = 'fahrplan'; if (save()) render(true); return;
     }
