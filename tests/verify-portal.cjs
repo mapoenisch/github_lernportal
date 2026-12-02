@@ -59,13 +59,25 @@ function check(doc, quiz, label) {
   assert.ok(moduleFour, label + ': Modul 4 fehlt');
   const moduleFourGroups = [['4.1', 7], ['4.2', 7], ['4.3', 1]];
   assert.deepEqual(Array.from(moduleFour.groups, g => g.id), moduleFourGroups.map(([id]) => id));
-  for (const [groupId, count] of moduleFourGroups) {
-    const lessons = moduleFour.groups.find(g => g.id === groupId).lessons;
-    assert.deepEqual(Array.from(lessons, l => l.id), Array.from({length: count}, (_, i) => groupId + '.' + (i + 1)));
+  const moduleThree = portal.CURR.find(m => m.id === 'm3');
+  assert.ok(moduleThree, label + ': Modul 3 fehlt');
+  assert.deepEqual(Array.from(portal.CURR, m => m.id), ['m1', 'm2', 'm3', 'm4'], label + ': Modulreihenfolge');
+  assert.deepEqual(Array.from(moduleThree.groups, g => g.id), ['3.2-w1', '3.2-w2', '3.2-w3']);
+  const moduleThreeIds = ['3.2.1', '3.2.2', '3.2.3', '3.2.4', '3.2.5', '3.2.6', '3.2.7', '3.2.8', '3.2.9', '3.2.10', '3.2.11', '3.2.12', '3.2.13'];
+  assert.deepEqual(Array.from(moduleThree.groups.flatMap(g => g.lessons.map(l => l.id))), moduleThreeIds);
+  const checkedGroups = [
+    { lessons: moduleThree.groups.flatMap(g => g.lessons) },
+    ...moduleFourGroups.map(([groupId, count]) => {
+      const lessons = moduleFour.groups.find(g => g.id === groupId).lessons;
+      assert.deepEqual(Array.from(lessons, l => l.id), Array.from({length: count}, (_, i) => groupId + '.' + (i + 1)));
+      return { lessons };
+    }),
+  ];
+  for (const { lessons } of checkedGroups) {
     for (const {id} of lessons) {
       const {sections} = portal.CONTENT[id];
       const quiz = portal.state.quizData[id];
-      assert.equal(sections.length, 5, id);
+      assert.equal(sections.filter(s => s.pill !== 'Projektarchiv').length, 5, id);
       assert.equal(quiz.questions.length, 4, id);
       for (const question of quiz.questions) {
         assert.equal(new Set(question.options.map(o => o.id)).size, 4, id);
@@ -97,11 +109,11 @@ function check(doc, quiz, label) {
   assert.equal(table.children[0].type, 'caption');
   assert.ok(table.children[1].children[0].children[0].every(cell => cell.props.scope === 'col'));
   assert.match(doc, /\.portal-lesson-table th,.*overflow-wrap:anywhere/);
-  assert.equal(compact.sections.length, 18);
-  assert.ok(compact.hero.chips.includes('17 Abschnitte + Glossar'));
+  assert.equal(compact.sections.length, 19);
+  assert.ok(compact.hero.chips.includes('18 Abschnitte + Glossar'));
   assert.equal(portal.COMPACT.length, compact.sections.length);
   assert.deepEqual(Array.from(portal.COMPACT.slice(0, -1), entry => entry.code),
-    Array.from({length: 17}, (_, index) => String(index + 1).padStart(2, '0')));
+    Array.from({length: 18}, (_, index) => String(index + 1).padStart(2, '0')));
   const glossaryNav = portal.COMPACT.at(-1);
   const glossary = compact.sections.at(-1);
   assert.equal(glossaryNav.title, 'Glossar');
@@ -156,7 +168,7 @@ function check(doc, quiz, label) {
   searchView.searchResults[0].onClick();
   assert.equal(portal.state.query, '');
   assert.equal(portal.state.activeLessonId, '4.2.5');
-  console.log(label+': '+data.lessons.length+' Fortsetzungs- und 15 Modul-4-Lektionen, '+(data.lessons.length+15)*4+' Quizfragen, 18 Kompaktabschnitte, Projektlinks, Suche und Fortschritt geprüft.');
+  console.log(label+': '+data.lessons.length+' Fortsetzungs-, 13 Modul-3- und 15 Modul-4-Lektionen, '+(data.lessons.length+28)*4+' Quizfragen, 19 Kompaktabschnitte, Projektlinks, Suche und Fortschritt geprüft.');
   return portal;
 }
 check(read('Lernportal.dc.html'),read('quizData.js'),'DC-Quelle');

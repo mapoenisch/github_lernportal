@@ -92,9 +92,11 @@ def write_outputs(outputs):
 def build():
     data = json.loads((ROOT / 'content/continuation.json').read_text())
     job = json.loads((ROOT / 'content/job-preparation.json').read_text())
+    ihk = json.loads((ROOT / 'content/ihk-certification.json').read_text())
     lessons = data['lessons']
     job_lessons = job['lessons']
-    all_lessons = lessons + job_lessons
+    ihk_lessons = ihk['lessons']
+    all_lessons = lessons + ihk_lessons + job_lessons
     content = {l['id']: {k: l[k] for k in ('hero', 'sections')} for l in all_lessons}
 
     leadpilot = Path('assets/leadpilot')
@@ -166,8 +168,11 @@ def build():
                    'lessons': [{'id': l['id'], 'title': l['title']} for l in lessons if l['id'].startswith('2.5.')]},
         'recap': [{'id': l['id'], 'title': l['title']} for l in lessons if l['id'].startswith('2.6.')],
         'project': project_sections,
+        'ihk': {'id': 'm3', 'label': 'Modul 3', 'title': 'IHK-Zertifizierung', 'weeks': '3 Wochen',
+                'groups': [{**g, 'lessons': [{'id': l['id'], 'title': l['title']} for l in ihk_lessons if l['id'] in g['lessons']]}
+                           for g in ihk['groups']]},
         'job': {'id': 'm4', 'label': 'Modul 4', 'title': 'Arbeitsmarktvorbereitung', 'weeks': '', 'groups': job_groups},
-        'compact': job['compact'],
+        'compact': job['compact'][:1] + ihk['compact'] + job['compact'][1:],
         'glossary': json.loads((ROOT / 'content/glossary.json').read_text()),
     }
     js = '    '+START+'    const continuation = '+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n'
@@ -185,7 +190,7 @@ def build():
     Object.assign(CONTENT, continuation.lessons);
     CONTENT.projekt.sections.push(...continuation.project);
     CONTENT.projekt.hero.desc += ' Die abschließenden Projektetappen zeigen den Kunden-Pitch und die gemeinsame Team-Vertriebsstrategie mit vollständigen Decks und Dossier.';
-    CURR.push(continuation.job);
+    CURR.push(continuation.ihk, continuation.job);
     const compact = CONTENT.kompakt;
     const glossary = compact.sections.pop();
     COMPACT.pop();
@@ -212,6 +217,7 @@ def build():
     const overview = compact.sections[0].blocks.find(b => b.t === 'checklist');
     overview.items.push(
       { title: 'Key Accounts, Customer Support & Pitch', text: 'Bestandskunden entwickeln, Support organisieren und eine Vertriebsstrategie präsentieren.' },
+      { title: 'IHK-Zertifizierung', text: 'Die eigene B2B-Geschäftsidee in einem Zehn-Minuten-Pitch mit Fachgespräch präsentieren.' },
       { title: 'Arbeitsmarktvorbereitung', text: 'Sales-Rollen vergleichen, Lebenslauf zuschneiden und Vorstellungsgespräche vorbereiten.' }
     );
     // END KURS-FORTSETZUNG

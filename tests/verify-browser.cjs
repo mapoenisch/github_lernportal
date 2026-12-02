@@ -56,9 +56,9 @@ async function checkPortal(browser, base) {
   const brand = b.getByRole('link', { name: /Digital Sales Academy Batch 8/ });
   await start.waitFor();
   const overview = b.locator('.portal-start');
-  assert.deepEqual(await overview.locator('section').first().locator('strong').allTextContents(), ['Modul 1', 'Modul 2', 'Modul 4', 'Modul 3', 'Modul 5']);
-  assert.deepEqual(await overview.locator('h2').allTextContents(), ['Lernmodule – Digital Sales', 'Praxis', 'Übersicht', 'Apps']);
-  assert.equal(await overview.getByText('Inhalte folgen', { exact: true }).count(), 3);
+  assert.deepEqual(await overview.locator('section').first().locator('strong').allTextContents(), ['Einführung Digital Sales', 'Spezialisierung digitale Sales Tools', 'IHK-Zertifizierung', 'Arbeitsmarktvorbereitung', 'Salesforce-Zertifizierung']);
+  assert.deepEqual(await overview.locator('h2').allTextContents(), ['Lernmodule', 'Praxis', 'Übersicht', 'Apps']);
+  assert.equal(await overview.getByText('Inhalte folgen', { exact: true }).count(), 1);
   const row = name => overview.locator('.portal-start-row', { hasText: name }).first();
   const topic = name => overview.locator('.portal-start-topic', { hasText: name }).first();
   await row('Modul 1').click();
@@ -89,8 +89,10 @@ async function checkPortal(browser, base) {
     await brand.click();
     await start.waitFor();
   }
-  await row('IHK-Zertifizierungstrainer').click();
-  await row('Salesforce-Zertifizierungstrainer').click();
+  const appToggle = name => overview.locator('.kc-app', { has: b.getByRole('heading', { name, exact: true }) }).locator('.kc-toggle');
+  await appToggle('IHK-Zertifizierungstrainer').click();
+  await appToggle('Salesforce-Zertifizierungstrainer').click();
+  assert.equal(await appToggle('IHK-Zertifizierungstrainer').getAttribute('aria-expanded'), 'true');
   assert.equal(await overview.getByText('folgt', { exact: true }).count(), 2);
   await overview.getByRole('link', { name: '7-Tage-Sprint' }).click();
   assert.match(b.url(), /\/zertifizierungstrainer\/index\.html$/);
@@ -137,13 +139,13 @@ async function checkPortal(browser, base) {
   assert.equal(await start.isVisible(), true);
   assert.equal(await b.locator('.portal-scroll').evaluate(el => el.scrollWidth <= el.clientWidth), true);
   await openFirstLesson(b);
-  await b.getByRole('button', { name: 'Lektionen' }).click();
+  await b.getByRole('button', { name: 'Lektionen', exact: true }).click();
   await brand.click();
   await start.waitFor();
   assert.equal(await b.locator('#portal-main').evaluate(el => el === document.activeElement && !el.inert), true);
-  await b.getByRole('button', { name: 'Lektionen' }).click();
+  await b.getByRole('button', { name: 'Lektionen', exact: true }).click();
   await b.getByRole('button', { name: 'Schließen' }).press('Escape');
-  assert.equal(await b.getByRole('button', { name: 'Lektionen' }).evaluate(el => el === document.activeElement), true);
+  assert.equal(await b.getByRole('button', { name: 'Lektionen', exact: true }).evaluate(el => el === document.activeElement), true);
   assert.equal(await b.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await b.goto(base + '/#lektion=kompakt');
   await b.locator('.portal-section-toggle').filter({ hasText: 'Modelle und Frameworks auf einen Blick' }).click();

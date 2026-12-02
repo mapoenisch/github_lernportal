@@ -1,0 +1,4487 @@
+{
+  "groups": [
+    {
+      "id": "3.2-w1",
+      "code": "W1",
+      "title": "Produkt & Zielgruppe",
+      "lessons": [
+        "3.2.1",
+        "3.2.2",
+        "3.2.3",
+        "3.2.4",
+        "3.2.5"
+      ]
+    },
+    {
+      "id": "3.2-w2",
+      "code": "W2",
+      "title": "Vertrieb & Pitch",
+      "lessons": [
+        "3.2.6",
+        "3.2.7",
+        "3.2.8",
+        "3.2.9",
+        "3.2.10"
+      ]
+    },
+    {
+      "id": "3.2-w3",
+      "code": "W3",
+      "title": "Präsentation & Finale",
+      "lessons": [
+        "3.2.11",
+        "3.2.12",
+        "3.2.13"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "3.2.1",
+      "title": "Produktvision & Wertversprechen",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.1 · Lektion 1",
+        "title": "Produktvision & Wertversprechen",
+        "desc": "Zum Start der IHK-Vorbereitung legst du das Fundament deines Pitches: eine Vision als Nordstern, den Golden Circle und ein Wertversprechen, das den Nutzen für deine Zielkunden auf den Punkt bringt.",
+        "chips": [
+          "Modul 3 · Produkt & Zielgruppe",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "Die IHK-Prüfung im Blick",
+          "pill": "01 · Die IHK-Prüfung im Blick",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Modul 3 führt alles aus der Weiterbildung in einem eigenen Sales-Pitch zusammen. Am Ende präsentierst du deine B2B-Geschäftsidee zehn Minuten lang und beantwortest danach Fragen. Dozent und IHK-Prüfer bewerten gemeinsam."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Kriterium",
+                "Prüffrage"
+              ],
+              "rows": [
+                [
+                  "Klarheit der Botschaft",
+                  "Ist sofort verständlich, welches Problem du löst?"
+                ],
+                [
+                  "Struktur",
+                  "Folgt der Pitch einer Logik: Hook → Problem → Lösung → Nutzen → Umsetzung → KPIs → Abschluss?"
+                ],
+                [
+                  "Zeitmanagement",
+                  "Bleibst du in zehn Minuten und ist dein Fokus klar?"
+                ],
+                [
+                  "Storytelling",
+                  "Wird der Kunde emotional abgeholt?"
+                ],
+                [
+                  "Auftreten",
+                  "Wirkst du sicher, professionell und verständlich?"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Typische Schwachstellen: viele Features und wenig Nutzen, kein klarer Call-to-Action, zu schnelles Sprechen ohne Pausen und defensive statt strukturierte Antworten im Fachgespräch."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "Die Produktvision als Nordstern",
+          "pill": "02 · Die Produktvision als Nordstern",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Eine Produktvision beschreibt einen erstrebenswerten Zustand in der Zukunft, den dein Produkt herbeiführen soll. Sie beantwortet, warum es das Produkt gibt und welchen positiven Fußabdruck es hinterlassen will."
+            },
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Strategischer Kompass",
+                  "text": "Jede neue Funktion und jede Investition muss sich fragen lassen: Bringt uns das dem Nordstern näher?"
+                },
+                {
+                  "title": "Fokus und Einheit",
+                  "text": "Ein gemeinsames Zielbild verhindert, dass das Team in verschiedene Richtungen arbeitet."
+                },
+                {
+                  "title": "Außenwirkung",
+                  "text": "Kunden und Partner sehen, wofür das Unternehmen langfristig steht. Das schafft Vertrauen."
+                },
+                {
+                  "title": "Konstanz",
+                  "text": "Märkte und Wege ändern sich, die Vision bleibt und gibt in Krisen Halt."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Adidas will „die beste Sportmarke der Welt“ sein, Miele lebt seit 1899 „Immer besser“. Beide Visionen sind kurz, intern wie extern sofort verständlich und in ihrer Konsequenz kompromisslos."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "Der Golden Circle: Start with Why",
+          "pill": "03 · Der Golden Circle: Start with Why",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Simon Sinek beschreibt drei Ebenen: das Warum im Kern, das Wie als Ansatz und das Was als greifbares Ergebnis. Die meisten Firmen kommunizieren von außen nach innen. Erfolgreiche Marken beginnen beim Warum."
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Why · Zweck",
+                  "text": "Welche Überzeugung treibt das Unternehmen jenseits des Profits an?"
+                },
+                {
+                  "num": "02",
+                  "title": "How · Strategie",
+                  "text": "Wie setzt du dein Warum besonders um, zum Beispiel durch Qualität oder Einfachheit?"
+                },
+                {
+                  "num": "03",
+                  "title": "What · Produkt",
+                  "text": "Was erhält der Kunde am Ende konkret: Software, Gerät oder Dienstleistung?"
+                }
+              ]
+            },
+            {
+              "t": "table",
+              "head": [
+                "Marke",
+                "Why",
+                "How",
+                "What"
+              ],
+              "rows": [
+                [
+                  "Apple",
+                  "Den Status quo herausfordern („Think Different“)",
+                  "Schön gestaltete, einfach bedienbare Produkte",
+                  "Computer, Smartphones, Uhren"
+                ],
+                [
+                  "Tesla",
+                  "Den Übergang zu nachhaltiger Energie beschleunigen",
+                  "Elektromobilität ohne Kompromisse bei Leistung und Design",
+                  "Elektroautos, Batteriespeicher, Solarlösungen"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Das Warum spricht den Teil des Gehirns an, der Emotionen und Kaufentscheidungen steuert. Menschen kaufen nicht, was du tust, sondern warum du es tust."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Das Wertversprechen formulieren",
+          "pill": "04 · Das Wertversprechen formulieren",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Das Wertversprechen (Value Proposition) erklärt aus Kundensicht, welchen konkreten Mehrwert dein Angebot bringt und warum es besser ist als die Alternativen. Es ist die Brücke zwischen Produkt und Kundenproblem."
+            },
+            {
+              "t": "checklist",
+              "items": [
+                {
+                  "title": "Spezifität",
+                  "text": "Konkrete Vorteile statt Floskeln: „spart zwei Stunden pro Woche“ statt „spart Zeit und Geld“."
+                },
+                {
+                  "title": "Problemfokus",
+                  "text": "Das Versprechen adressiert einen klaren Pain Point der Zielgruppe."
+                },
+                {
+                  "title": "Einzigartigkeit",
+                  "text": "Es wird klar, warum du für genau diesen Kunden die bessere Wahl bist."
+                }
+              ]
+            },
+            {
+              "t": "quote",
+              "text": "Für [Zielkunde] mit [Problem] ist [Produkt] die Lösung, die [Mehrwert] bietet."
+            },
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Sodass-Methode",
+                  "text": "Hänge an jedes Merkmal „…, sodass …“: „Offline-Modus, sodass Sie auch im Flugzeug arbeiten können.“"
+                },
+                {
+                  "title": "Praxisbeispiel dm",
+                  "text": "„Hier bin ich Mensch, hier kauf ich ein“ verspricht Wertschätzung. Faire Dauerpreise und Beratung lösen das Versprechen im Alltag ein."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "IHK-Pitch",
+                  "text": "Zehn Minuten Pitch plus Fachgespräch. Bewertet werden Klarheit, Struktur, Zeit, Storytelling und Auftreten."
+                },
+                {
+                  "title": "Vision",
+                  "text": "Der Nordstern: ein langfristiges Zielbild, an dem sich Entscheidungen im Tagesgeschäft messen lassen."
+                },
+                {
+                  "title": "Golden Circle",
+                  "text": "Von innen nach außen kommunizieren: Why → How → What."
+                },
+                {
+                  "title": "Wertversprechen",
+                  "text": "Zielkunde, Problem und konkreter Mehrwert in zwei bis drei klaren Sätzen."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "Vision und Wertversprechen für deine Geschäftsidee",
+              "goals": [
+                "Formuliere eine Produktvision in höchstens zwei Sätzen, ohne Buzzwords wie „End-to-End“.",
+                "Wandle drei Merkmale deines Produkts mit der Sodass-Methode in Kundennutzen um.",
+                "Schreibe dein Wertversprechen nach der Vorlage und lass es von einer KI als kritischer Zielkunde prüfen.",
+                "Bonus: Stelle Vision und Wertversprechen auf einem visuellen One-Pager dar (max. zwei Schriften, drei Farben)."
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Welche Reihenfolge entspricht der Pitch-Struktur, die im IHK-Kriterium „Struktur“ genannt wird?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Lösung → Preis → Team → Abschluss"
+              },
+              {
+                "id": "B",
+                "text": "Hook → Problem → Lösung → Nutzen → Umsetzung → KPIs → Abschluss"
+              },
+              {
+                "id": "C",
+                "text": "Agenda → Unternehmenshistorie → Produktdetails → Fragen"
+              },
+              {
+                "id": "D",
+                "text": "KPIs → Lösung → Problem → Hook"
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Der Pitch beginnt mit Aufmerksamkeit und dem Problem, die Zahlen kommen spät."
+          },
+          {
+            "question": "Wozu dient eine Produktvision im Tagesgeschäft?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Sie legt den Verkaufspreis für das nächste Quartal fest."
+              },
+              {
+                "id": "B",
+                "text": "Sie ersetzt die Beschreibung der Produktfunktionen."
+              },
+              {
+                "id": "C",
+                "text": "Sie ist ein Kompass: Neue Funktionen und Investitionen werden daran gemessen, ob sie dem Zielbild näherbringen."
+              },
+              {
+                "id": "D",
+                "text": "Sie wird jedes Jahr neu formuliert, damit sie aktuell bleibt."
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "Denk an das Bild des Nordsterns."
+          },
+          {
+            "question": "Was steht im Golden Circle im Kern?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Das Warum: der Zweck und die Überzeugung hinter dem Unternehmen"
+              },
+              {
+                "id": "B",
+                "text": "Das Was: das konkrete Produkt"
+              },
+              {
+                "id": "C",
+                "text": "Das Wie: die Prozesse und Qualitätsstandards"
+              },
+              {
+                "id": "D",
+                "text": "Der Preis: das stärkste Kaufargument"
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Sineks Leitsatz lautet „Start with …“."
+          },
+          {
+            "question": "Welches Wertversprechen erfüllt die Kriterien Spezifität und Problemfokus am besten?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Die weltbeste Lösung für Ihren Vertrieb."
+              },
+              {
+                "id": "B",
+                "text": "Unsere Software spart Zeit und Geld."
+              },
+              {
+                "id": "C",
+                "text": "Innovative End-to-End-Plattform mit Synergieeffekten."
+              },
+              {
+                "id": "D",
+                "text": "Für Vertriebsleiter, deren Messeanfragen liegen bleiben: Jeder Kontakt erhält automatisch einen Verantwortlichen und eine Frist."
+              }
+            ],
+            "correctAnswer": "D",
+            "hint": "Achte auf Zielkunde, konkretes Problem und messbaren Mehrwert."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2.2",
+      "title": "Ideal Customer Profile & Buyer Persona",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.2 · Lektion 2",
+        "title": "Ideal Customer Profile & Buyer Persona",
+        "desc": "Du definierst den wirtschaftlichen Sweet Spot deines Angebots: welches Unternehmen am meisten von deinem Produkt profitiert, welche Menschen darin entscheiden und welche Kunden du bewusst nicht ansprichst.",
+        "chips": [
+          "Modul 3 · Produkt & Zielgruppe",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "ICP und Buyer Persona unterscheiden",
+          "pill": "01 · ICP und Buyer Persona unterscheiden",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Das Ideal Customer Profile (ICP) beschreibt das Unternehmen oder Marktsegment, das den größten Nutzen aus deinem Produkt zieht. Diese Kunden konvertieren schneller, zahlen faire Preise und bleiben lange."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Ebene",
+                "Beschreibt",
+                "Bild"
+              ],
+              "rows": [
+                [
+                  "ICP",
+                  "Das ideale Unternehmen (B2B) oder Marktsegment (B2C)",
+                  "Der Teich"
+                ],
+                [
+                  "Buyer Persona",
+                  "Die konkrete Person im Zielunternehmen, etwa die Vertriebsleitung",
+                  "Die Fische im Teich"
+                ]
+              ]
+            },
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Fokus",
+                  "text": "Zeit fließt nur in Leads mit hoher Abschlusswahrscheinlichkeit."
+                },
+                {
+                  "title": "Alignment",
+                  "text": "Marketing erzeugt genau die Leads, die der Vertrieb abschließen kann."
+                },
+                {
+                  "title": "Kürzere Zyklen",
+                  "text": "Passen Problem und Lösung, entfallen lange Überzeugungsphasen."
+                },
+                {
+                  "title": "Kosten",
+                  "text": "Höhere Abschlussquote bei sinkenden Akquisekosten pro Kunde."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Erst das ICP, dann die Persona. Wer beides verwechselt, spricht die richtigen Rollen oft im falschen Unternehmen an."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "Merkmale und Datenquellen",
+          "pill": "02 · Merkmale und Datenquellen",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Im B2B filtern firmografische Merkmale unpassende Organisationen früh heraus. Im B2C treten Lebensumstände und Werte an ihre Stelle."
+            },
+            {
+              "t": "table",
+              "head": [
+                "B2B · Firmografie",
+                "B2C · Demografie"
+              ],
+              "rows": [
+                [
+                  "Branche und Vertikale mit hohem Leidensdruck",
+                  "Lebensphase und Einkommen"
+                ],
+                [
+                  "Unternehmensgröße nach Mitarbeitenden oder Umsatz",
+                  "Interessen, Werte und Psychografie"
+                ],
+                [
+                  "Vorhandener Tool-Stack (Integrationen)",
+                  "Geografie: Stadt oder ländlicher Raum"
+                ]
+              ]
+            },
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Decision Maker",
+                  "text": "Wer unterschreibt und gibt Budget frei, zum Beispiel Geschäftsführung oder CFO?"
+                },
+                {
+                  "title": "Champion und Gatekeeper",
+                  "text": "Wer treibt das Projekt intern voran, wer könnte es blockieren?"
+                },
+                {
+                  "title": "Persönliche Ziele",
+                  "text": "Kostensenkung, Zeitersparnis oder der nächste Karriereschritt."
+                }
+              ]
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Bestandskunden",
+                  "text": "Was haben deine erfolgreichsten Kunden gemeinsam?"
+                },
+                {
+                  "num": "02",
+                  "title": "CRM-Daten",
+                  "text": "Welche Leads hatten die kürzeste Laufzeit und die höchste Conversion?"
+                },
+                {
+                  "num": "03",
+                  "title": "Marktforschung",
+                  "text": "LinkedIn Sales Navigator, Statista oder Google Trends für Einblicke von außen."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "B2B, B2C und das negative ICP",
+          "pill": "03 · B2B, B2C und das negative ICP",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Im B2B entscheiden oft sechs bis zehn Beteiligte rational und über längere Zeit. Im B2C kauft meist eine Person oder ein Paar, häufiger emotional. B2B-Kunden haben in der Regel einen deutlich höheren Lifetime Value."
+            },
+            {
+              "t": "lead",
+              "text": "Das negative ICP beschreibt Kunden, die du bewusst nicht gewinnen willst, etwa weil sie zu klein sind oder zu viel Support brauchen."
+            },
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Ressourcenschutz",
+                  "text": "Ein klares Nein bewahrt das Team vor unprofitablen Projekten und Überlastung."
+                },
+                {
+                  "title": "Markenklarheit",
+                  "text": "Ein definiertes Nicht-Ziel schärft das Profil für die Kunden, die wirklich passen."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Zu wissen, wen man nicht bedient, ist oft wertvoller als die Beschreibung des Idealkunden."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Die Persona lebendig machen",
+          "pill": "04 · Die Persona lebendig machen",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Eine starke Buyer Persona hat Namen, Alter, Rolle und einen typischen Arbeitsalltag. Sie benennt mindestens drei konkrete Probleme, die Gefühlslage dahinter und was für sie wirklich auf dem Spiel steht."
+            },
+            {
+              "t": "flow",
+              "cols": 2,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Problem und Nutzen",
+                  "text": "Welches brennende Problem löst du und wer leidet am stärksten?"
+                },
+                {
+                  "num": "02",
+                  "title": "Segmentierung",
+                  "text": "Branche, Region, Größe und Budget festlegen: der Teich."
+                },
+                {
+                  "num": "03",
+                  "title": "Merkmale und Entscheider",
+                  "text": "Rollen, Ziele, technischer Stand und typische Einwände."
+                },
+                {
+                  "num": "04",
+                  "title": "Negatives Profil",
+                  "text": "Red Flags für Kunden, die zu viel Support brauchen oder unprofitabel sind."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "KI-Tipp aus dem Workshop: Lass eine KI die Persona spielen und interviewe sie. Ein wörtliches Zitat zum Problem macht die Persona greifbar."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "ICP",
+                  "text": "Das ideale Unternehmen, also der Teich, in dem du fischst."
+                },
+                {
+                  "title": "Buyer Persona",
+                  "text": "Der konkrete Mensch im Zielunternehmen mit Zielen, Pain Points und Zitat."
+                },
+                {
+                  "title": "Daten statt Raten",
+                  "text": "Bestandskunden, CRM-Auswertungen und Marktforschung stützen das Profil."
+                },
+                {
+                  "title": "Negatives ICP",
+                  "text": "Klare Ausschlusskriterien schützen Profitabilität und Teamkapazität."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "ICP, Persona und Anti-Profil für deinen Pitch",
+              "goals": [
+                "Lege drei bis fünf firmografische Merkmale für dein ICP fest, mit konkreten Ausprägungen.",
+                "Erstelle eine Buyer Persona mit Arbeitsalltag, drei Problemen, dem Pain hinter dem Pain und einem Zitat.",
+                "Notiere mindestens fünf Ausschlusskriterien für dein negatives ICP.",
+                "Fasse alles auf einem One-Pager zusammen, der in wenigen Sekunden verständlich ist."
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Was ist der Hauptunterschied zwischen ICP und Buyer Persona?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Das ICP gilt nur im B2C, die Persona nur im B2B."
+              },
+              {
+                "id": "B",
+                "text": "Das ICP beschreibt das ideale Unternehmen, die Persona die konkrete Person darin."
+              },
+              {
+                "id": "C",
+                "text": "Die Persona legt den Preis fest, das ICP die Kanäle."
+              },
+              {
+                "id": "D",
+                "text": "Es gibt keinen Unterschied, beide Begriffe sind austauschbar."
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Denk an das Bild von Teich und Fischen."
+          },
+          {
+            "question": "Welches Merkmal ist im B2B ein firmografisches Kriterium für das ICP?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Die Hobbys der Geschäftsführerin"
+              },
+              {
+                "id": "B",
+                "text": "Die Lebensphase des Einkäufers"
+              },
+              {
+                "id": "C",
+                "text": "Der vorhandene Tool-Stack des Unternehmens"
+              },
+              {
+                "id": "D",
+                "text": "Die Lieblingsmarke im Privatleben"
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "Firmografie beschreibt die Organisation, nicht die Privatperson."
+          },
+          {
+            "question": "Wozu dient ein negatives ICP?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Es legt fest, welche Kunden du bewusst nicht ansprichst, um Ressourcen und Profitabilität zu schützen."
+              },
+              {
+                "id": "B",
+                "text": "Es listet Kunden auf, die bereits gekündigt haben."
+              },
+              {
+                "id": "C",
+                "text": "Es beschreibt die Einwände, die im Verkaufsgespräch zu erwarten sind."
+              },
+              {
+                "id": "D",
+                "text": "Es ersetzt das positive ICP, sobald genügend Kunden vorhanden sind."
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Es geht um den Mut zum Nein."
+          },
+          {
+            "question": "Welche Datenquelle hilft am meisten, ein ICP auf Fakten statt Vermutungen zu stützen, wenn bereits Kunden vorhanden sind?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Eine spontane Umfrage im eigenen Team"
+              },
+              {
+                "id": "B",
+                "text": "Die Auswertung der erfolgreichsten Bestandskunden und CRM-Daten zu Laufzeit und Conversion"
+              },
+              {
+                "id": "C",
+                "text": "Die Kundenliste des größten Wettbewerbers"
+              },
+              {
+                "id": "D",
+                "text": "Die Branchen mit den meisten Unternehmen in Deutschland"
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Daten statt Raten: Was haben deine besten Kunden gemeinsam?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2.3",
+      "title": "Problemanalyse: Pain, Feature, Benefit",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.3 · Lektion 3",
+        "title": "Problemanalyse: Pain, Feature, Benefit",
+        "desc": "Kunden kaufen keine Features, sondern Lösungen für ihre Probleme. Du benennst die Pain Points deiner Zielkunden, ordnest ihnen Funktionen zu und übersetzt sie in Nutzen, der im Pitch trägt.",
+        "chips": [
+          "Modul 3 · Produkt & Zielgruppe",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "Pain Points erkennen",
+          "pill": "01 · Pain Points erkennen",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Pain Points sind die konkreten Herausforderungen, die Kunden „nachts wach halten“. Kunden kaufen keine Produkte, sie kaufen Ergebnisse (Outcomes)."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Art des B2B-Pains",
+                "Typisches Beispiel"
+              ],
+              "rows": [
+                [
+                  "Finanziell",
+                  "Zu hohe Kosten, ineffiziente Budgetnutzung"
+                ],
+                [
+                  "Operativ",
+                  "Zeitfressende Prozesse, Ressourcenmangel"
+                ],
+                [
+                  "Technisch",
+                  "Veraltete Software, fehlende Schnittstellen"
+                ],
+                [
+                  "Strategisch",
+                  "Fehlender Wettbewerbsvorteil, Marktdruck"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Formuliere Pains aus Kundensicht: „Ich verliere Zeit, weil Kundendaten verstreut in Excel, E-Mails und Notizen liegen.“"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "Fragen statt sagen",
+          "pill": "02 · Fragen statt sagen",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Echte Pains entdeckst du mit einer neugierigen, offenen Haltung. Die Fragen sollen klären, was das Problem auslöst und wie dringend es ist."
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Neugierig fragen",
+                  "text": "Offen nach dem Arbeitsalltag und den Hürden fragen, statt Funktionen aufzuzählen."
+                },
+                {
+                  "num": "02",
+                  "title": "Konsequenzen erfragen",
+                  "text": "Was passiert, wenn das Problem ungelöst bleibt?"
+                },
+                {
+                  "num": "03",
+                  "title": "Dringlichkeit verstehen",
+                  "text": "Wie viel kostet das Problem an Zeit, Geld oder Risiko und wann muss es gelöst sein?"
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Findest du zu einem Pain kein passendes Feature, ist entweder der Pain falsch gewählt oder dein Produkt löst ihn nicht. Beides ist eine wichtige Erkenntnis für den Pitch."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "Vom Feature zum Benefit",
+          "pill": "03 · Vom Feature zum Benefit",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Ein Feature beschreibt, was ein Produkt ist. Ein Benefit beschreibt, was es dem Kunden bringt. Features erklären, Benefits verkaufen."
+            },
+            {
+              "t": "quote",
+              "text": "Weil [Feature], können Sie [Advantage], was bedeutet, dass [Benefit]."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Ebene",
+                "Bedeutung",
+                "Beispiel Smartphone im B2B"
+              ],
+              "rows": [
+                [
+                  "Feature",
+                  "Merkmal",
+                  "5G und E-Mail-Push-Funktion"
+                ],
+                [
+                  "Advantage",
+                  "Vorteil",
+                  "Überall und sofort erreichbar"
+                ],
+                [
+                  "Benefit",
+                  "Nutzen",
+                  "Schnellere Reaktion erhöht die Kundenzufriedenheit"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Ein guter Benefit beantwortet die Frage „Und was bringt mir das?“ und wird konkret: Zeit, Kosten, Qualität, Sicherheit oder weniger Stress."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Mapping, Emotion und KI",
+          "pill": "04 · Mapping, Emotion und KI",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Das Pain-Feature-Benefit-Mapping bringt Struktur in dein Argumentarium: Problem definieren, passende Funktion wählen, konkreten Mehrwert formulieren. Jedes Feature im Pitch braucht einen Benefit als Daseinsberechtigung."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Rationale Benefits",
+                "Emotionale Benefits"
+              ],
+              "rows": [
+                [
+                  "Kosten senken",
+                  "Stress reduzieren"
+                ],
+                [
+                  "Zeit sparen",
+                  "Sicherheit gewinnen"
+                ],
+                [
+                  "Prozesse beschleunigen",
+                  "Karriere fördern, der „Held“ im Unternehmen sein"
+                ]
+              ]
+            },
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "KI als Pain-Detektiv",
+                  "text": "KI erkennt Muster in CRM-Daten und hilft, personalisierte Pitches auf Basis individueller Pains zu erstellen."
+                },
+                {
+                  "title": "KI zur Priorisierung",
+                  "text": "Prognosen zeigen, welche Kunden den größten Schmerz und die höchste Abschlusswahrscheinlichkeit haben."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "B2B-Entscheider sind auch Menschen. Ein Pitch, der nur rational argumentiert, verschenkt Wirkung. Unnötige Features lässt du weg."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Pains",
+                  "text": "Finanziell, operativ, technisch oder strategisch, formuliert aus Kundensicht."
+                },
+                {
+                  "title": "Fragetechnik",
+                  "text": "Konsequenzen und Dringlichkeit erfragen, statt Lösungen aufzuzählen."
+                },
+                {
+                  "title": "FAB-Formel",
+                  "text": "Weil [Feature], können Sie [Advantage], was bedeutet, dass [Benefit]."
+                },
+                {
+                  "title": "Mapping",
+                  "text": "Jedes Feature im Pitch ist an einen Pain und einen Benefit gekoppelt, rational und emotional."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "Dein Pain-Feature-Benefit-Mapping",
+              "goals": [
+                "Wähle auf Basis von ICP und Persona drei kaufrelevante Pain Points und formuliere sie aus Kundensicht.",
+                "Ordne jedem Pain mindestens ein Feature zu und beschreibe es sachlich, ohne Werbesprache.",
+                "Formuliere zu jedem Paar einen konkreten Benefit mit der Formel und ergänze einen emotionalen Nutzen.",
+                "Bringe das Mapping auf eine Folie, die du im Pitch verwenden kannst."
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Zu welcher Art von B2B-Pain gehören „fehlende Schnittstellen“?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Finanzieller Pain"
+              },
+              {
+                "id": "B",
+                "text": "Strategischer Pain"
+              },
+              {
+                "id": "C",
+                "text": "Operativer Pain"
+              },
+              {
+                "id": "D",
+                "text": "Technischer Pain"
+              }
+            ],
+            "correctAnswer": "D",
+            "hint": "Es geht um Software und Systeme."
+          },
+          {
+            "question": "Welche Frage hilft am besten, die Dringlichkeit eines Problems zu verstehen?",
+            "options": [
+              {
+                "id": "A",
+                "text": "„Wussten Sie, dass unser Tool 40 Funktionen hat?“"
+              },
+              {
+                "id": "B",
+                "text": "„Was passiert, wenn dieses Problem ungelöst bleibt?“"
+              },
+              {
+                "id": "C",
+                "text": "„Darf ich Ihnen gleich ein Angebot schicken?“"
+              },
+              {
+                "id": "D",
+                "text": "„Nutzen Sie schon eine Software?“, ohne weiter nachzufragen"
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Fragen statt sagen: Konsequenzen erfragen."
+          },
+          {
+            "question": "Welche Aussage ist ein echter Benefit?",
+            "options": [
+              {
+                "id": "A",
+                "text": "„Unsere Software hat eine API-Schnittstelle.“"
+              },
+              {
+                "id": "B",
+                "text": "„Die App lädt in unter 1,2 Sekunden.“"
+              },
+              {
+                "id": "C",
+                "text": "„Sie sparen zwei Stunden pro Woche bei der Buchhaltung und können sich auf den Verkauf konzentrieren.“"
+              },
+              {
+                "id": "D",
+                "text": "„Wir nutzen 256-Bit-Verschlüsselung.“"
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "Ein Benefit beantwortet „Was bringt mir das?“."
+          },
+          {
+            "question": "Warum gehören emotionale Benefits in einen B2B-Pitch?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Weil B2B-Entscheider auch Menschen sind, für die zum Beispiel Sicherheit und weniger Stress zählen"
+              },
+              {
+                "id": "B",
+                "text": "Weil rationale Argumente im B2B keine Rolle spielen"
+              },
+              {
+                "id": "C",
+                "text": "Weil sie Zahlen im Pitch vollständig ersetzen"
+              },
+              {
+                "id": "D",
+                "text": "Weil die IHK-Prüfung nur Emotionen bewertet"
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Rational und emotional ergänzen sich."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2.4",
+      "title": "Wettbewerbsanalyse & USP",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.4 · Lektion 4",
+        "title": "Wettbewerbsanalyse & USP",
+        "desc": "Im Wettbewerb gewinnt nicht das beste Produkt, sondern das klarste. Du findest die Anbieter, mit denen du aus Kundensicht wirklich konkurrierst, vergleichst sie strukturiert und formulierst einen USP, der im Pitch hängen bleibt.",
+        "chips": [
+          "Modul 3 · Produkt & Zielgruppe",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "Relevante Wettbewerber finden",
+          "pill": "01 · Relevante Wettbewerber finden",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Wettbewerber sind die Anbieter, zwischen denen dein Zielkunde tatsächlich wählt. Sie sprechen eine ähnliche Zielgruppe an und lösen ein vergleichbares Problem."
+            },
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Direkte Wettbewerber",
+                  "text": "Gleiche Zielgruppe, ähnliches Produkt, zum Beispiel ein anderes CRM für denselben Mittelstand."
+                },
+                {
+                  "title": "Indirekte Alternativen",
+                  "text": "Andere Wege zum selben Ziel, etwa Excel, Outlook oder ein externer Dienstleister."
+                },
+                {
+                  "title": "Status quo",
+                  "text": "Nichts zu ändern ist oft die stärkste Alternative. Auch dagegen muss dein Nutzen bestehen."
+                },
+                {
+                  "title": "Marktführer",
+                  "text": "Sie sind nicht automatisch deine direkten Wettbewerber, wenn sie eine andere Zielgruppe bedienen."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Zwei reale Wettbewerber reichen für den Pitch, solange sie aus Kundensicht wirklich zur Wahl stehen."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "Strukturiert vergleichen",
+          "pill": "02 · Strukturiert vergleichen",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Vergleiche Nutzen, nicht nur Features. Vier Kriterien machen die Unterschiede aus Kundensicht sichtbar."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Kriterium",
+                "Leitfrage"
+              ],
+              "rows": [
+                [
+                  "Zielgruppe",
+                  "Für welche Unternehmen und Rollen ist das Angebot gemacht?"
+                ],
+                [
+                  "Nutzenversprechen",
+                  "Welches Ergebnis verspricht der Anbieter?"
+                ],
+                [
+                  "Preis und Kostenlogik",
+                  "Lizenz pro Nutzer, Paketpreis, Einrichtungskosten, Mindestlaufzeit?"
+                ],
+                [
+                  "Fokus",
+                  "Worauf konzentriert sich das Produkt, was lässt es bewusst weg?"
+                ]
+              ]
+            },
+            {
+              "t": "lead",
+              "text": "In einer Wettbewerbsmatrix wählst du zwei dieser Kriterien als Achsen, zum Beispiel Einrichtungsaufwand und Funktionsumfang, und positionierst dich und die Wettbewerber darin. Eine freie Ecke zeigt eine mögliche Marktlücke."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "Positionierung ableiten",
+          "pill": "03 · Positionierung ableiten",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Positionierung legt fest, wofür dein Produkt steht und wofür nicht. Sie beantwortet drei Fragen."
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Für wen?",
+                  "text": "Die Zielkunden aus deinem ICP."
+                },
+                {
+                  "num": "02",
+                  "title": "Welches Problem?",
+                  "text": "Der Pain, der im Fokus steht."
+                },
+                {
+                  "num": "03",
+                  "title": "Warum du?",
+                  "text": "Weshalb du für genau diese Kunden passender bist als der Wettbewerb."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Positionierung bedeutet auch, Nein zu sagen. Wer allen alles verspricht, ist für niemanden erste Wahl. Hier hilft dein negatives ICP aus Lektion 3.2.2."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Den USP formulieren und testen",
+          "pill": "04 · Den USP formulieren und testen",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Der USP (Unique Selling Proposition) ist das Alleinstellungsmerkmal: die eine klare Besonderheit, die dich vom Wettbewerb unterscheidet. Das Wertversprechen beschreibt den Nutzen insgesamt, der USP die Abgrenzung."
+            },
+            {
+              "t": "quote",
+              "text": "Für [Zielkunde], die [Problem] haben, ist unser Produkt [klare Besonderheit]."
+            },
+            {
+              "t": "checklist",
+              "items": [
+                {
+                  "title": "Kurz",
+                  "text": "Höchstens zwei Sätze."
+                },
+                {
+                  "title": "Verständlich",
+                  "text": "Ohne zusätzliche Erklärung klar."
+                },
+                {
+                  "title": "Konkret und merkfähig",
+                  "text": "Keine austauschbaren Aussagen wie „innovativ“ oder „kundenorientiert“."
+                },
+                {
+                  "title": "20-Sekunden-Test",
+                  "text": "Laut vorlesen: Bleibt die Kernaussage hängen? Wenn nicht, vereinfachen."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Wettbewerb",
+                  "text": "Direkte Anbieter, indirekte Alternativen und der Status quo aus Kundensicht."
+                },
+                {
+                  "title": "Vergleich",
+                  "text": "Zielgruppe, Nutzenversprechen, Kostenlogik und Fokus gegenüberstellen."
+                },
+                {
+                  "title": "Positionierung",
+                  "text": "Für wen, welches Problem, warum du und wofür bewusst nicht."
+                },
+                {
+                  "title": "USP",
+                  "text": "Eine klare Besonderheit in höchstens zwei Sätzen, im 20-Sekunden-Test geprüft."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "Wettbewerbsmatrix und USP-Folie",
+              "goals": [
+                "Wähle zwei reale Wettbewerber mit ähnlicher Zielgruppe und vergleichbarem Problem.",
+                "Vergleiche sie anhand der vier Kriterien und zeichne eine Matrix mit zwei Achsen.",
+                "Formuliere zwei bis drei Positionierungsaussagen, einschließlich dessen, was du nicht bietest.",
+                "Schreibe deinen USP nach der Vorlage und teste ihn laut in 20 Sekunden."
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Wer gilt bei der Wettbewerbsanalyse als relevanter Wettbewerber?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Immer der größte Marktführer der Branche"
+              },
+              {
+                "id": "B",
+                "text": "Ein Anbieter, der eine ähnliche Zielgruppe hat und ein vergleichbares Problem löst"
+              },
+              {
+                "id": "C",
+                "text": "Jedes Unternehmen, das Software verkauft"
+              },
+              {
+                "id": "D",
+                "text": "Nur Anbieter aus derselben Stadt"
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Entscheidend ist die Sicht des Kunden."
+          },
+          {
+            "question": "Was solltest du bei einem Wettbewerbsvergleich vor allem gegenüberstellen?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Die Anzahl der Mitarbeitenden der Anbieter"
+              },
+              {
+                "id": "B",
+                "text": "Die Farben der Websites"
+              },
+              {
+                "id": "C",
+                "text": "Den Kundennutzen, etwa Zielgruppe, Nutzenversprechen, Kostenlogik und Fokus"
+              },
+              {
+                "id": "D",
+                "text": "Ausschließlich die Länge der Feature-Listen"
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "Vergleiche Nutzen, nicht nur Features."
+          },
+          {
+            "question": "Was bedeutet der Satz „Positionierung bedeutet auch, Nein zu sagen“?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Du legst bewusst fest, welche Kunden und Probleme du nicht bedienst, um für deine Zielkunden die erste Wahl zu sein."
+              },
+              {
+                "id": "B",
+                "text": "Du lehnst jede Anfrage im ersten Gespräch ab."
+              },
+              {
+                "id": "C",
+                "text": "Du verzichtest im Pitch auf einen Call-to-Action."
+              },
+              {
+                "id": "D",
+                "text": "Du nennst im Pitch keine Wettbewerber."
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Denk an das negative ICP."
+          },
+          {
+            "question": "Welcher Satz entspricht am ehesten der USP-Vorlage?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Wir sind innovativ, flexibel und kundenorientiert."
+              },
+              {
+                "id": "B",
+                "text": "Unser Produkt hat über 200 Funktionen und eine moderne Oberfläche."
+              },
+              {
+                "id": "C",
+                "text": "Wir sind seit 2026 am Markt und wachsen stark."
+              },
+              {
+                "id": "D",
+                "text": "Für Vertriebsleitungen im Mittelstand, deren Messekontakte liegen bleiben, ist unser CRM in einem Import startklar, ohne IT-Projekt."
+              }
+            ],
+            "correctAnswer": "D",
+            "hint": "Zielkunde, Problem und eine klare Besonderheit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2.5",
+      "title": "Power Freitag: Produkt-One-Pager",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.5 · Lektion 5",
+        "title": "Power Freitag: Produkt-One-Pager",
+        "desc": "Am ersten Power Freitag verdichtest du Zielkunde, Pain Points, Lösung und USP auf eine Seite. Der One-Pager ist die Grundlage für die Vertriebsstrategie und den Pitch in Woche 2.",
+        "chips": [
+          "Modul 3 · Produkt & Zielgruppe",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "Warum ein One-Pager?",
+          "pill": "01 · Warum ein One-Pager?",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Ein One-Pager zwingt zur Verdichtung. Was nicht auf eine Seite passt, ist für einen Zehn-Minuten-Pitch meist zu viel. Er sammelt die Ergebnisse der ersten Woche an einem Ort."
+            },
+            {
+              "t": "flow",
+              "cols": 2,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Vision und Wertversprechen",
+                  "text": "Lektion 3.2.1"
+                },
+                {
+                  "num": "02",
+                  "title": "ICP und Persona",
+                  "text": "Lektion 3.2.2"
+                },
+                {
+                  "num": "03",
+                  "title": "Pain, Feature, Benefit",
+                  "text": "Lektion 3.2.3"
+                },
+                {
+                  "num": "04",
+                  "title": "Wettbewerb und USP",
+                  "text": "Lektion 3.2.4"
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Kein Marketingtext und kein Blabla: Auf den One-Pager gehört nur, was du später im Pitch auch sagen kannst."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "Zielkunde und Pain Points",
+          "pill": "02 · Zielkunde und Pain Points",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Der obere Teil zeigt, dass du genau weißt, für wen dein Produkt gedacht ist. Beschreibe Rolle, Unternehmen und Kontext und nenne die zwei bis drei wichtigsten Pain Points."
+            },
+            {
+              "t": "checklist",
+              "items": [
+                {
+                  "title": "Entscheidung",
+                  "text": "Wer entscheidet am Ende über den Kauf?"
+                },
+                {
+                  "title": "Verlust",
+                  "text": "Wo verliert diese Person Zeit, Geld oder Übersicht?"
+                },
+                {
+                  "title": "Kaufrelevanz",
+                  "text": "Welcher Pain ist tatsächlich kaufentscheidend?"
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Pain Points aus Kundensicht formulieren: „Ich habe das Problem, dass …“."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "Lösung und USP",
+          "pill": "03 · Lösung und USP",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Im mittleren Teil wählst du zwei bis drei zentrale Features und ordnest jedem einen klaren Benefit zu. Darunter steht dein USP."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Baustein",
+                "Inhalt"
+              ],
+              "rows": [
+                [
+                  "Feature",
+                  "Was kann das Produkt konkret?"
+                ],
+                [
+                  "Benefit",
+                  "Was verbessert sich dadurch für den Kunden?"
+                ],
+                [
+                  "USP",
+                  "Für [Zielkunde], die [Problem] haben, ist unser Produkt [klare Besonderheit]."
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Zwei reale Wettbewerber im Kopf reichen, um den USP zu schärfen. Er muss ohne Erklärung verständlich sein."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Der Pitch-Tauglichkeits-Check",
+          "pill": "04 · Der Pitch-Tauglichkeits-Check",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Bevor der One-Pager in Woche 2 zur Grundlage wird, prüfst du ihn wie ein Zuhörer."
+            },
+            {
+              "t": "checklist",
+              "items": [
+                {
+                  "title": "Frei erklären",
+                  "text": "Kannst du den One-Pager ohne Ablesen erklären?"
+                },
+                {
+                  "title": "Logische Geschichte",
+                  "text": "Führen Zielkunde, Problem, Lösung und USP schlüssig auseinander hervor?"
+                },
+                {
+                  "title": "Relevanz",
+                  "text": "Wird klar, warum das Produkt für genau diese Kunden wichtig ist?"
+                },
+                {
+                  "title": "Gestaltung",
+                  "text": "Wenig Text, klare Hierarchie, Icons statt langer Absätze."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Werden alle Fragen mit Ja beantwortet, ist der One-Pager eine tragfähige Basis für Vertriebsstrategie und Pitch."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Verdichtung",
+                  "text": "Eine Seite mit Zielkunde, Pains, Lösung und USP."
+                },
+                {
+                  "title": "Kundensicht",
+                  "text": "Pains in Ich-Form formulieren und den kaufentscheidenden Pain benennen."
+                },
+                {
+                  "title": "Features → Benefits",
+                  "text": "Zwei bis drei Features, jedes mit konkretem Kundennutzen."
+                },
+                {
+                  "title": "Pitch-Check",
+                  "text": "Frei erklärbar, logisch und relevant, sonst kürzen."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "Deinen Produkt-One-Pager fertigstellen",
+              "goals": [
+                "Beschreibe deinen Zielkunden mit Rolle, Unternehmen und Kontext.",
+                "Nenne die zwei bis drei wichtigsten Pain Points in Ich-Form.",
+                "Ordne zwei bis drei Features je einen Benefit zu und ergänze deinen USP.",
+                "Erkläre den One-Pager einer anderen Person frei und kürze alles, was nicht hängen bleibt."
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Welche Inhalte gehören laut Aufgabenstellung auf den Produkt-One-Pager?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Unternehmenshistorie, Organigramm und Bilanz"
+              },
+              {
+                "id": "B",
+                "text": "Zielkunde mit Pain Points, Produktlösung mit Features und Benefits sowie der USP"
+              },
+              {
+                "id": "C",
+                "text": "Die vollständige Feature-Liste und alle Preisstufen"
+              },
+              {
+                "id": "D",
+                "text": "Ausschließlich Logo, Slogan und Kontaktdaten"
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Er bündelt die Ergebnisse der ersten Woche."
+          },
+          {
+            "question": "Welche Leitfrage hilft, den wichtigsten Pain Point auszuwählen?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Welcher Pain ist kaufentscheidend?"
+              },
+              {
+                "id": "B",
+                "text": "Welcher Pain klingt am technischsten?"
+              },
+              {
+                "id": "C",
+                "text": "Welcher Pain betrifft die meisten Branchen?"
+              },
+              {
+                "id": "D",
+                "text": "Welcher Pain lässt sich am kürzesten formulieren?"
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Es geht um den Pain, der zum Kauf führt."
+          },
+          {
+            "question": "Was sagt der Hinweis „Kein Marketingtext und kein Blabla“?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Der One-Pager soll ohne Zahlen auskommen."
+              },
+              {
+                "id": "B",
+                "text": "Der One-Pager darf keine Benefits nennen."
+              },
+              {
+                "id": "C",
+                "text": "Auf den One-Pager gehört nur, was du später im Pitch auch sagen kannst."
+              },
+              {
+                "id": "D",
+                "text": "Der One-Pager wird nur intern verwendet."
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "Der One-Pager ist die Pitch-Basis."
+          },
+          {
+            "question": "Woran erkennst du, dass dein One-Pager pitch-tauglich ist?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Er enthält möglichst viele Fachbegriffe."
+              },
+              {
+                "id": "B",
+                "text": "Er ist mindestens zwei Seiten lang."
+              },
+              {
+                "id": "C",
+                "text": "Jeder Abschnitt hat eine andere Schriftart."
+              },
+              {
+                "id": "D",
+                "text": "Du kannst ihn frei erklären und er ergibt eine logische, relevante Geschichte."
+              }
+            ],
+            "correctAnswer": "D",
+            "hint": "Denk an den Bonus-Check."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2.6",
+      "title": "Digitale Vertriebsstrategie",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.6 · Lektion 6",
+        "title": "Digitale Vertriebsstrategie",
+        "desc": "Du frischst auf, wie Kunden über Inbound und Outbound zu dir finden, was bei der Ansprache rechtlich erlaubt ist und wie Kundensprache, Keywords und emotionale Trigger wirksame Botschaften für deinen Pitch ergeben.",
+        "chips": [
+          "Modul 3 · Vertrieb & Pitch",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "Digital Sales verstehen",
+          "pill": "01 · Digital Sales verstehen",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Kaufentscheidungen beginnen online. Entscheider informieren sich, bevor sie reagieren, und Vertrauen entsteht digital, lange vor dem ersten Gespräch. Wer digital nicht sichtbar ist, findet nicht statt."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Entwicklungsstufe",
+                "Merkmal",
+                "Grenze"
+              ],
+              "rows": [
+                [
+                  "Vertrieb 1.0",
+                  "Persönlich und lokal über Netzwerke",
+                  "Wenig Skalierung, hoher Zeitaufwand"
+                ],
+                [
+                  "Vertrieb 2.0",
+                  "Telefon und E-Mail, Kaltakquise wird skalierbar",
+                  "Massenansprache, sinkende Aufmerksamkeit"
+                ],
+                [
+                  "Vertrieb 3.0 und 4.0",
+                  "Digital und datenbasiert: CRM, Zielgruppen, Personalisierung",
+                  "Braucht Planung und saubere Daten"
+                ]
+              ]
+            },
+            {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "title": "Reichweite",
+                  "text": "Mehr Kontakte, unabhängig vom Ort."
+                },
+                {
+                  "title": "Messbarkeit",
+                  "text": "Daten zeigen, was funktioniert."
+                },
+                {
+                  "title": "Personalisierung",
+                  "text": "Die Ansprache passt zur Person."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Marketing erzeugt Nachfrage, Vertrieb startet Dialoge und führt zum Abschluss. Digitaler Vertrieb nutzt Marketing, ersetzt es aber nicht."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "Inbound und Outbound",
+          "pill": "02 · Inbound und Outbound",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "",
+                "Inbound (Pull)",
+                "Outbound (Push)"
+              ],
+              "rows": [
+                [
+                  "Prinzip",
+                  "Der Kunde sucht und findet dich.",
+                  "Du sprichst den Kunden aktiv an."
+                ],
+                [
+                  "Beispiele",
+                  "Website, Content, SEO, SEA",
+                  "Telefon, E-Mail, LinkedIn"
+                ]
+              ]
+            },
+            {
+              "t": "lead",
+              "text": "Guter digitaler Vertrieb verbindet beide Wege. Zielgerichteter Outreach heißt: nicht alle ansprechen (Fokus auf ICP und Entscheider), nicht überall aktiv sein (der Kanal folgt dem Ziel) und nicht sofort verkaufen (erst Relevanz, dann Angebot)."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Kanal",
+                "Rechtlicher Rahmen im Überblick"
+              ],
+              "rows": [
+                [
+                  "E-Mail im B2B",
+                  "Nur bei mutmaßlichem Interesse des Empfängers"
+                ],
+                [
+                  "LinkedIn",
+                  "Kontaktaufnahme erlaubt, ein sofortiger Pitch ist riskant"
+                ],
+                [
+                  "WhatsApp Business",
+                  "Nur mit Einwilligung"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "text": "DSGVO und UWG einfach erklärt: Daten nur für einen klaren Zweck (Zweckbindung), so wenig wie nötig (Datensparsamkeit) und transparent sagen, warum du dich meldest. Rechtssicherheit schafft Vertrauen."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "Gefunden werden: Keywords, SEO und SEA",
+          "pill": "03 · Gefunden werden: Keywords, SEO und SEA",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Keywords spiegeln echte Probleme in der Sprache des Kunden. Davon profitiert nicht nur die Suchmaschine, sondern auch der Vertrieb, denn interne Fachbegriffe versteht der Kunde oft nicht."
+            },
+            {
+              "t": "table",
+              "head": [
+                "",
+                "SEO",
+                "SEA"
+              ],
+              "rows": [
+                [
+                  "Bedeutung",
+                  "Search Engine Optimization: organische, unbezahlte Treffer durch gute Inhalte",
+                  "Search Engine Advertising: bezahlte Suchanzeigen, meist Kosten pro Klick"
+                ],
+                [
+                  "Wirkung",
+                  "Langfristig, baut sich langsam auf",
+                  "Sofort, solange Budget läuft"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Beide beginnen beim Keyword des Kunden. Braucht ein Anbieter in vier Wochen erste Anfragen, ist SEA der schnellere Hebel. SEO lohnt sich für dauerhafte Sichtbarkeit."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Sprache und Psychologie",
+          "pill": "04 · Sprache und Psychologie",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Online wird gescannt statt gelesen. Gute Texte nennen den Nutzen vor dem Produkt, das Ergebnis vor der Funktion, und arbeiten mit kurzen Absätzen und klaren Aussagen."
+            },
+            {
+              "t": "lead",
+              "text": "Das limbische System ist der Teil des Gehirns, der Gefühle steuert. Menschen suchen Belohnung und vermeiden Verlust. Emotion entscheidet, Logik rechtfertigt."
+            },
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Belohnung versprechen",
+                  "text": "Sicherheit, Zeitgewinn, Einfachheit, Anerkennung, Kontrolle oder Entlastung in Aussicht stellen."
+                },
+                {
+                  "title": "Verlust vermeiden",
+                  "text": "Zeigen, was ohne Lösung verloren geht, etwa liegen gebliebene Anfragen."
+                }
+              ]
+            },
+            {
+              "t": "quote",
+              "text": "Statt „automatische Ablage“: „Feierabend ohne Zettelsuche.“"
+            },
+            {
+              "t": "note",
+              "text": "Beschreibe das Ergebnis, statt das Gefühl zu benennen. Eine gute Prüfungsantwort besteht aus Definition, Beispiel und Bezug zu deinem Produkt."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Digital Sales",
+                  "text": "Reichweite, Messbarkeit und Personalisierung. Vertrieb beginnt vor dem Gespräch."
+                },
+                {
+                  "title": "Inbound und Outbound",
+                  "text": "Pull und Push gehören zusammen. Outbound gezielt und rechtssicher."
+                },
+                {
+                  "title": "SEO und SEA",
+                  "text": "Organisch und langfristig gegenüber bezahlt und sofort. Beide starten beim Keyword."
+                },
+                {
+                  "title": "Limbisches System",
+                  "text": "Belohnung versprechen oder Verlust vermeiden, mit konkretem Ergebnis statt Gefühlswort."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "Kundensprache und Botschaften für deinen Pitch",
+              "goals": [
+                "Sammle fünf bis sieben Keywords, mit denen deine Zielkunden ihr Problem selbst beschreiben.",
+                "Formuliere zu drei Keywords je einen Satz mit Belohnung und einen mit Verlustvermeidung.",
+                "Sichere die zwei bis drei stärksten Sätze und ordne sie Einstieg, Nutzenargument oder Erstkontakt zu.",
+                "Beantworte die Prüfungsfragen des Tages in zwei bis drei Sätzen: Definition, Beispiel, Bezug zum Produkt."
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Was unterscheidet Inbound von Outbound?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Inbound ist nur telefonisch, Outbound nur per E-Mail."
+              },
+              {
+                "id": "B",
+                "text": "Bei Inbound findet der Kunde dich (Pull), bei Outbound sprichst du ihn aktiv an (Push)."
+              },
+              {
+                "id": "C",
+                "text": "Inbound ist für B2C, Outbound für B2B."
+              },
+              {
+                "id": "D",
+                "text": "Inbound ist kostenlos, Outbound immer bezahlt."
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Denk an Pull und Push."
+          },
+          {
+            "question": "Welche Ansprache ist im Outreach eher zulässig und wirksam?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Eine personalisierte LinkedIn-Nachricht mit Bezug zum Profil des Entscheiders, ohne direktes Verkaufsangebot"
+              },
+              {
+                "id": "B",
+                "text": "Eine Massen-E-Mail mit Produktbeschreibung und Angebot an 500 Geschäftsführer"
+              },
+              {
+                "id": "C",
+                "text": "Eine WhatsApp-Nachricht ohne Einwilligung an eine gekaufte Nummernliste"
+              },
+              {
+                "id": "D",
+                "text": "Dieselbe Copy-Paste-Nachricht an alle Kontakte eines Netzwerks"
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Erst Relevanz, dann Angebot, und die Einwilligungsregeln je Kanal beachten."
+          },
+          {
+            "question": "Ein Anbieter braucht innerhalb von vier Wochen erste Anfragen. Womit startet er sinnvollerweise?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Mit SEO, weil organische Treffer sofort erscheinen"
+              },
+              {
+                "id": "B",
+                "text": "Mit einem Printkatalog"
+              },
+              {
+                "id": "C",
+                "text": "Mit SEA, weil bezahlte Anzeigen sofort sichtbar sind"
+              },
+              {
+                "id": "D",
+                "text": "Mit keiner Maßnahme, bis die Website perfekt ist"
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "SEO wirkt langfristig, SEA sofort."
+          },
+          {
+            "question": "Wie nutzt du das limbische Belohnungssystem in einer Botschaft?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Du zählst möglichst viele technische Funktionen auf."
+              },
+              {
+                "id": "B",
+                "text": "Du nennst ausschließlich Preise und Rabatte."
+              },
+              {
+                "id": "C",
+                "text": "Du verwendest interne Fachbegriffe, um kompetent zu wirken."
+              },
+              {
+                "id": "D",
+                "text": "Du beschreibst ein konkretes Ergebnis, das Belohnung verspricht oder Verlust vermeidet, etwa „Feierabend ohne Zettelsuche“."
+              }
+            ],
+            "correctAnswer": "D",
+            "hint": "Emotion entscheidet, Logik rechtfertigt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2.7",
+      "title": "Go-to-Market-Plan & Kanäle",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.7 · Lektion 7",
+        "title": "Go-to-Market-Plan & Kanäle",
+        "desc": "Du verstehst die Customer Journey im modernen B2B-Vertrieb, wählst zwei bis drei Kanäle passend zu Produkt und Persona und planst deinen ersten Outreach-Schritt als Teil eines einfachen Go-to-Market-Plans.",
+        "chips": [
+          "Modul 3 · Vertrieb & Pitch",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "Customer Journey 4.0",
+          "pill": "01 · Customer Journey 4.0",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Entscheider recherchieren, vergleichen und bewerten selbst, bevor sie reagieren. Der erste Kontakt entsteht oft ohne direkten Einfluss des Vertriebs, und viele kleine Touchpoints führen zur Entscheidung."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Früher",
+                "Heute"
+              ],
+              "rows": [
+                [
+                  "Linear: Kontakt → Gespräch → Angebot → Abschluss",
+                  "Nicht linear: Recherche, Social Media, Empfehlungen und Gespräche wechseln sich ab"
+                ],
+                [
+                  "Der Vertrieb führt",
+                  "Der Vertrieb begleitet, Kunden bestimmen Tempo und Reihenfolge"
+                ]
+              ]
+            },
+            {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "title": "Digitale Touchpoints",
+                  "text": "LinkedIn-Profil, Website, E-Mail und Inhalte."
+                },
+                {
+                  "title": "Persönliche Touchpoints",
+                  "text": "Telefonat, Videocall und Meeting."
+                },
+                {
+                  "title": "Zwischenräume",
+                  "text": "Nachdenken, Vergleichen, Abwarten. Auch hier wirkt Vertrieb, etwa über Inhalte."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "Kanäle strategisch kombinieren",
+          "pill": "02 · Kanäle strategisch kombinieren",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Kanäle sind Werkzeuge, keine Strategie. Kein Kanal funktioniert allein, nicht jeder passt immer, und für den Start reichen zwei bis drei Hauptkanäle."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Kanal",
+                "Stärke"
+              ],
+              "rows": [
+                [
+                  "LinkedIn",
+                  "Beziehung, Sichtbarkeit, Vertrauen"
+                ],
+                [
+                  "E-Mail",
+                  "Struktur, Argumente, Nachvollziehbarkeit"
+                ],
+                [
+                  "WhatsApp Business",
+                  "Nähe und Tempo, vor allem bei Bestandskunden"
+                ],
+                [
+                  "Telefon und Videocall",
+                  "Persönlicher Austausch, Bedarf klären"
+                ],
+                [
+                  "Meetings",
+                  "Vertrauen vertiefen, Entscheidungen vorbereiten"
+                ],
+                [
+                  "Empfehlungen",
+                  "Stärkster, aber kaum planbarer Kanal"
+                ]
+              ]
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Frühe Phase",
+                  "text": "LinkedIn und Sichtbarkeit"
+                },
+                {
+                  "num": "02",
+                  "title": "Mittlere Phase",
+                  "text": "E-Mail und Argumentation"
+                },
+                {
+                  "num": "03",
+                  "title": "Späte Phase",
+                  "text": "Gespräch und Entscheidung"
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Jeder Kanal erfüllt eine andere Aufgabe. Abgestimmt über die Journey hinweg spricht man von Omnichannel-Outreach. Offline-Kanäle verstärken die digitalen."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "Persona und digitale Affinität",
+          "pill": "03 · Persona und digitale Affinität",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Alter, Rolle und Erfahrung beeinflussen, wie digital eine Persona reagiert. Auch gute Produkte scheitern am falschen Ton oder am falschen Kanal."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Persona",
+                "Passende Ansprache"
+              ],
+              "rows": [
+                [
+                  "Digital affin",
+                  "LinkedIn, kurze Texte, schneller Einstieg"
+                ],
+                [
+                  "Weniger affin",
+                  "E-Mail mit klarer Struktur und mehr Kontext, Telefon"
+                ],
+                [
+                  "Entscheider vs. Nutzer",
+                  "Unterschiedliche Bedürfnisse auf derselben Journey"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Kanalwahl ist Personasache. Kundensprache und emotionale Trigger aus Lektion 3.2.6 gehören in jede Nachricht."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Go-to-Market planen",
+          "pill": "04 · Go-to-Market planen",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Ein Go-to-Market-Plan (GTM) ist kein perfekter Masterplan, sondern ein klarer Startpunkt: wer, wo, wie und womit. Tools und KPIs folgen später."
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Zielkunde (ICP)",
+                  "text": "Wen willst du erreichen?"
+                },
+                {
+                  "num": "02",
+                  "title": "Hauptkanäle",
+                  "text": "Wo erreichst du ihn am besten? Zwei bis drei Kanäle."
+                },
+                {
+                  "num": "03",
+                  "title": "Erste Schritte",
+                  "text": "Wie startest du den Kontakt und mit welchem Ziel?"
+                }
+              ]
+            },
+            {
+              "t": "checklist",
+              "items": [
+                {
+                  "title": "Kein Pitch",
+                  "text": "Der erste Kontakt verkauft nicht, er öffnet die Tür zum nächsten Schritt."
+                },
+                {
+                  "title": "Kein Produktdump",
+                  "text": "Keine Feature-Liste in der ersten Nachricht."
+                },
+                {
+                  "title": "Bezug zur Situation",
+                  "text": "Anlass oder Problem des Kunden aufgreifen."
+                },
+                {
+                  "title": "Klare Sprache",
+                  "text": "Einfach, kurz und mit einer Frage oder einem nächsten Schritt."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Journey",
+                  "text": "Nicht linear: Kunden bestimmen Tempo, Reihenfolge und Kanäle."
+                },
+                {
+                  "title": "Fokus",
+                  "text": "Zwei bis drei Hauptkanäle mit klarer Aufgabe je Phase."
+                },
+                {
+                  "title": "Persona",
+                  "text": "Die digitale Affinität steuert Kanal, Tonalität und Kontext."
+                },
+                {
+                  "title": "GTM-Plan",
+                  "text": "Wer, wo, wie: ein klarer Start statt eines perfekten Masterplans."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "Deine Outreach-Folie",
+              "goals": [
+                "Skizziere die Customer Journey deines Zielkunden mit digitalen und persönlichen Touchpoints.",
+                "Lege zwei bis drei Hauptkanäle fest und gib jedem eine Rolle entlang der Journey.",
+                "Beschreibe, wie digital affin deine Persona ist und was das für Ton und Kontext bedeutet.",
+                "Formuliere eine erste Kontaktnachricht ohne Pitch und bring alles auf eine Folie."
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Was kennzeichnet die Customer Journey 4.0 im B2B?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Sie verläuft immer linear vom Erstkontakt bis zum Abschluss."
+              },
+              {
+                "id": "B",
+                "text": "Sie ist nicht linear: Kunden recherchieren selbst und wechseln zwischen Kanälen und Gesprächen."
+              },
+              {
+                "id": "C",
+                "text": "Sie beginnt immer mit einem Anruf des Vertriebs."
+              },
+              {
+                "id": "D",
+                "text": "Sie findet ausschließlich offline statt."
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Der Vertrieb begleitet statt zu führen."
+          },
+          {
+            "question": "Wie viele Hauptkanäle werden für den Start eines Go-to-Market-Plans empfohlen?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Zwei bis drei, mit klarer Aufgabe je Kanal"
+              },
+              {
+                "id": "B",
+                "text": "Möglichst alle verfügbaren Kanäle gleichzeitig"
+              },
+              {
+                "id": "C",
+                "text": "Genau ein Kanal für alle Phasen"
+              },
+              {
+                "id": "D",
+                "text": "Mindestens sieben, um Reichweite zu sichern"
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Weniger Kanäle, mehr Wirkung."
+          },
+          {
+            "question": "Welche Ansprache passt eher zu einer wenig digital affinen Persona, etwa einem Werkstattinhaber mit wenig Zeit?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Kurze LinkedIn-Direktnachrichten mit Emojis"
+              },
+              {
+                "id": "B",
+                "text": "Ein automatisierter Chatbot ohne Ansprechpartner"
+              },
+              {
+                "id": "C",
+                "text": "Eine gut strukturierte E-Mail mit Kontext oder ein Anruf"
+              },
+              {
+                "id": "D",
+                "text": "Ein TikTok-Video als einziger Kontaktpunkt"
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "Weniger affine Personas brauchen Struktur und Kontext."
+          },
+          {
+            "question": "Welches Ziel hat der erste Outreach-Kontakt?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Sofort einen Vertrag abschließen"
+              },
+              {
+                "id": "B",
+                "text": "Alle Produktfunktionen vollständig vorstellen"
+              },
+              {
+                "id": "C",
+                "text": "Den Preis verhandeln"
+              },
+              {
+                "id": "D",
+                "text": "Die Tür für den nächsten Schritt öffnen, mit Bezug zur Situation des Kunden"
+              }
+            ],
+            "correctAnswer": "D",
+            "hint": "Der erste Kontakt verkauft nicht."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2.8",
+      "title": "Vertriebsprozesse & Tools",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.8 · Lektion 8",
+        "title": "Vertriebsprozesse & Tools",
+        "desc": "Du machst aus dem Go-to-Market-Plan einen wiederholbaren Vertriebsprozess: mit Funnel-Phasen, CRM, wenigen aussagekräftigen KPIs, Social Selling auf LinkedIn und digitalen Kundengesprächen mit klarem nächsten Schritt.",
+        "chips": [
+          "Modul 3 · Vertrieb & Pitch",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "Der Vertriebsprozess",
+          "pill": "01 · Der Vertriebsprozess",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Ein Go-to-Market-Plan gibt die Richtung vor. Ohne konkrete Schritte und Zuständigkeiten bleibt er Theorie: Kontakte versanden, Nachfassen wird zur Glückssache. Vertrieb ist eine Abfolge, kein Einzelmoment."
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Ansprache",
+                  "text": "Erster Kontakt, Aufmerksamkeit wecken, zum Beispiel per kurzem, personalisiertem Anruf zum Hauptproblem."
+                },
+                {
+                  "num": "02",
+                  "title": "Nachfassen",
+                  "text": "Konsequente Follow-ups und Bedarf klären, etwa nach fünf bis sieben Tagen mit konkretem Nutzen."
+                },
+                {
+                  "num": "03",
+                  "title": "Abschluss",
+                  "text": "Entscheidung herbeiführen, etwa mit einer Einladung zur 20-minütigen Demo und festem Terminvorschlag."
+                }
+              ]
+            },
+            {
+              "t": "lead",
+              "text": "Im Funnel legst du drei bis fünf Phasen fest und definierst die Übergänge: Wann wird aus einem Interessenten ein Marketing Qualified Lead (MQL), wann ein Sales Qualified Lead (SQL), eine Opportunity und schließlich ein Kunde?"
+            },
+            {
+              "t": "note",
+              "text": "Ein funktionierender Prozess hat klare Schritte mit definiertem Ziel und nächstem Schritt. Du weißt jederzeit, was als Nächstes zu tun ist."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "CRM und KPIs",
+          "pill": "02 · CRM und KPIs",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "title": "Kontaktverwaltung",
+                  "text": "Ansprechpartner, Unternehmen und Kommunikationshistorie an einem Ort."
+                },
+                {
+                  "title": "Status je Kontakt",
+                  "text": "Neu, kontaktiert, Gespräch vereinbart, Angebot versendet, Abschluss."
+                },
+                {
+                  "title": "Nächster Schritt",
+                  "text": "Erinnerungen und Aufgaben: Was mache ich als Nächstes mit diesem Kontakt?"
+                }
+              ]
+            },
+            {
+              "t": "table",
+              "head": [
+                "Einstiegs-KPI",
+                "Zeigt"
+              ],
+              "rows": [
+                [
+                  "Angeschriebene Kontakte pro Woche",
+                  "Aktivität"
+                ],
+                [
+                  "Rückmeldungen auf die Ansprache",
+                  "Resonanz, also wie relevant die Botschaft ist"
+                ],
+                [
+                  "Vereinbarte Gespräche",
+                  "Fortschritt und Qualität der Qualifizierung"
+                ]
+              ]
+            },
+            {
+              "t": "table",
+              "head": [
+                "Übergreifende KPI",
+                "Bedeutung"
+              ],
+              "rows": [
+                [
+                  "Conversion Rate",
+                  "Anteil der Kontakte, die in die nächste Phase wechseln, zum Beispiel 1 Antwort auf 50 Nachrichten = 2 %"
+                ],
+                [
+                  "CAC",
+                  "Customer Acquisition Cost: Kosten, um einen Neukunden zu gewinnen"
+                ],
+                [
+                  "CLV",
+                  "Customer Lifetime Value: Wert, den ein Kunde über die gesamte Beziehung bringt"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Ist die Conversion niedrig, prüfe drei Stellen: die Nachricht (zu werblich, zu lang, kein Nutzen?), die Zielgruppe (richtige Personen und Branchen?) und den Kanal (passt LinkedIn oder wären E-Mail oder Telefon besser?). Nicht viele KPIs machen den Vertrieb steuerbar, sondern die richtigen an den richtigen Stellen."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "Social Selling mit LinkedIn",
+          "pill": "03 · Social Selling mit LinkedIn",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "LinkedIn ist kein Werbekanal, sondern ein Beziehungskanal: Sichtbarkeit vor Kontakt, Vertrauen vor Pitch. Menschen kaufen von Menschen."
+            },
+            {
+              "t": "checklist",
+              "items": [
+                {
+                  "title": "Nutzen im Header",
+                  "text": "Die Headline zeigt, wem du wie hilfst, etwa „Ich helfe Handwerksbetrieben, durch digitale Prozesse täglich zwei Stunden zu gewinnen“."
+                },
+                {
+                  "title": "Konkrete Beschreibung",
+                  "text": "Keine Buzzwords wie „innovativ“ oder „führend“, sondern echte Sprache und Beispiele."
+                },
+                {
+                  "title": "Suchbegriffe",
+                  "text": "Relevante Keywords der Zielgruppe im Profil."
+                }
+              ]
+            },
+            {
+              "t": "table",
+              "head": [
+                "Schwache Ansprache",
+                "Starke Ansprache"
+              ],
+              "rows": [
+                [
+                  "„Wir sind führender Anbieter innovativer Dokumentenlösungen mit KI-Workflows …“",
+                  "„Viele Handwerksbetriebe verlieren täglich Zeit durch Papierchaos. Wie lösen Sie das aktuell?“"
+                ],
+                [
+                  "Fokus auf Unternehmen und Produkt",
+                  "Problemfokus, offene Frage, drei bis vier Sätze"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Digitale Gespräche und das Fachgespräch",
+          "pill": "04 · Digitale Gespräche und das Fachgespräch",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Im Videocall ersetzt die Kamera die Präsenz: Blickkontakt zur Kamera halten, mit der Stimme Energie transportieren und Ablenkungen schließen. Professionalität entsteht in der Vorbereitung."
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Einstieg",
+                  "text": "Kurzer Small Talk, dann das Gesprächsziel transparent nennen."
+                },
+                {
+                  "num": "02",
+                  "title": "Bedarf verstehen",
+                  "text": "Offene Fragen, aktiv zuhören, etwa 70 % zuhören und 30 % sprechen."
+                },
+                {
+                  "num": "03",
+                  "title": "Nächster Schritt",
+                  "text": "Kein „Wir melden uns“, sondern Demo-Termin, Angebot bis Datum X oder Follow-up-Call."
+                }
+              ]
+            },
+            {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "title": "Qualifizieren",
+                  "text": "„Ist Zeit das einzige Hindernis oder gibt es weitere Punkte?“"
+                },
+                {
+                  "title": "Verkleinern",
+                  "text": "„Was wäre, wenn wir mit einem kleinen Pilotprojekt starten?“"
+                },
+                {
+                  "title": "Konkretisieren",
+                  "text": "„Passt Ihnen der 25. September um 14 Uhr?“"
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Fürs IHK-Fachgespräch: Bereite Antworten zu Fragen wie „Warum gerade jetzt?“, „Was ist ein MQL?“ oder „Was bedeuten BANT und MEDDIC?“ vor. Eine KI kann ein kritisches Fachgespräch simulieren, wenn sie immer nur eine Frage stellt und bei oberflächlichen Antworten nachhakt."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Prozess",
+                  "text": "Ansprache, Nachfassen, Abschluss mit klaren Übergängen im Funnel."
+                },
+                {
+                  "title": "CRM und KPIs",
+                  "text": "Status und nächster Schritt je Kontakt. Aktivität, Resonanz, Gespräche, CAC und CLV."
+                },
+                {
+                  "title": "Social Selling",
+                  "text": "Nutzenorientiertes Profil und problemorientierte, kurze Ansprache."
+                },
+                {
+                  "title": "Gesprächsführung",
+                  "text": "Ziel nennen, Bedarf verstehen, verbindlichen nächsten Schritt vereinbaren."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "Funnel-und-KPI-Folie plus Q&A-Training",
+              "goals": [
+                "Lege drei bis fünf Funnel-Phasen fest und definiere die Übergänge vom Lead bis zum Kunden.",
+                "Wähle je Phase eine KPI und schätze die Conversion Rates zwischen den Phasen.",
+                "Ergänze CAC und CLV und notiere, was du änderst, wenn sich eine KPI verschlechtert.",
+                "Simuliere mit einer KI ein Fachgespräch zu MQL, SQL, BANT, SEO, SEA und deinem Vertriebsprozess."
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Welche Aussage beschreibt einen funktionierenden Vertriebsprozess am besten?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Möglichst viele Kontakte anschreiben und auf Resonanz hoffen"
+              },
+              {
+                "id": "B",
+                "text": "Jeden Kontakt individuell improvisieren"
+              },
+              {
+                "id": "C",
+                "text": "Klare Schritte mit definiertem Ziel und nächstem Schritt"
+              },
+              {
+                "id": "D",
+                "text": "Nur nachfassen, wenn sich Kunden von selbst melden"
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "Prozess statt Zufall."
+          },
+          {
+            "question": "Ein Vertriebler schreibt pro Woche 50 Kontakte an und erhält eine Antwort. Welche Conversion Rate ergibt sich, und was prüfst du zuerst?",
+            "options": [
+              {
+                "id": "A",
+                "text": "2 %. Du prüfst Nachricht, Zielgruppe und Kanal."
+              },
+              {
+                "id": "B",
+                "text": "20 %. Du erhöhst einfach die Zahl der Nachrichten."
+              },
+              {
+                "id": "C",
+                "text": "50 %. Der Prozess läuft gut."
+              },
+              {
+                "id": "D",
+                "text": "2 %. Du stellst den Vertrieb ein."
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Rechne 1 ÷ 50 und denk an die drei typischen Fehlerquellen."
+          },
+          {
+            "question": "Was misst der CLV?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Die Kosten, um einen Neukunden zu gewinnen"
+              },
+              {
+                "id": "B",
+                "text": "Den Wert, den ein Kunde über die gesamte Kundenbeziehung bringt"
+              },
+              {
+                "id": "C",
+                "text": "Die Zahl der LinkedIn-Kontakte pro Woche"
+              },
+              {
+                "id": "D",
+                "text": "Die Dauer eines Verkaufsgesprächs"
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "CLV steht für Customer Lifetime Value."
+          },
+          {
+            "question": "Ein Kunde sagt: „Melden Sie sich in ein paar Monaten wieder.“ Welche Reaktion ist am besten?",
+            "options": [
+              {
+                "id": "A",
+                "text": "„Kein Problem, melden Sie sich einfach, wenn es passt.“"
+              },
+              {
+                "id": "B",
+                "text": "„Dann schicke ich Ihnen jede Woche unser Angebot.“"
+              },
+              {
+                "id": "C",
+                "text": "„Schade, dann passt es wohl nicht.“"
+              },
+              {
+                "id": "D",
+                "text": "„Verstehe. Wann wäre ein realistischer Zeitpunkt? Soll ich mich Ende September melden und wir schauen konkret auf Ihre Situation?“"
+              }
+            ],
+            "correctAnswer": "D",
+            "hint": "Konkretisieren statt offenlassen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2.9",
+      "title": "Pitch-Struktur & Storytelling",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.9 · Lektion 9",
+        "title": "Pitch-Struktur & Storytelling",
+        "desc": "Ein Pitch ist keine Feature-Liste, sondern eine Geschichte, in der der Kunde im Mittelpunkt steht. Du lernst die IHK-Pitch-Struktur, das einfache Story-Modell und Grundregeln für Slides und planst deinen Pitch als Strawman.",
+        "chips": [
+          "Modul 3 · Vertrieb & Pitch",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "Warum ein Pitch eine Geschichte ist",
+          "pill": "01 · Warum ein Pitch eine Geschichte ist",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Entscheider hören viele Pitches, ihre Zeit und Aufmerksamkeit sind knapp. Viele Pitches scheitern, weil sie mit Produktdetails beginnen, keinen roten Faden haben und keinen Bezug zum Kundenproblem herstellen."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Schwacher Einstieg",
+                "Starker Einstieg"
+              ],
+              "rows": [
+                [
+                  "„Unsere Software hat viele Funktionen.“",
+                  "„Sie verlieren Zeit und Geld. Wir zeigen, wie Sie das vermeiden.“"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Die zentrale Frage: Warum sollte ein Kunde zuhören, wenn er dein Produkt noch nicht kennt? Die Antwort: weil es um sein Problem geht, nicht um dein Produkt."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "Die Pitch-Struktur für die IHK",
+          "pill": "02 · Die Pitch-Struktur für die IHK",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Struktur gibt Orientierung. Zuhörer wissen, wo sie stehen, und komplexe Inhalte werden verständlich. Für den IHK-Pitch wird die klassische Struktur um Umsetzung und KPIs erweitert."
+            },
+            {
+              "t": "flow",
+              "cols": 2,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Hook",
+                  "text": "Womit holst du dein Gegenüber in den ersten Sekunden ab?"
+                },
+                {
+                  "num": "02",
+                  "title": "Kundenproblem und Markt",
+                  "text": "Wer ist der Kunde, welche Pains hat er, warum ist das relevant?"
+                },
+                {
+                  "num": "03",
+                  "title": "Lösung und Nutzen",
+                  "text": "Wie löst das Produkt das Problem, was bringt es, wie sieht das Angebot aus?"
+                },
+                {
+                  "num": "04",
+                  "title": "USP und Wettbewerb",
+                  "text": "Warum genau deine Lösung?"
+                },
+                {
+                  "num": "05",
+                  "title": "Umsetzung",
+                  "text": "Vertriebsstrategie, Outreach-Kanäle und Sales Funnel."
+                },
+                {
+                  "num": "06",
+                  "title": "KPIs",
+                  "text": "Mit welchen Kennzahlen steuerst du den Vertrieb und warum?"
+                },
+                {
+                  "num": "07",
+                  "title": "Abschluss",
+                  "text": "Call-to-Action: Was soll als Nächstes passieren?"
+                }
+              ]
+            },
+            {
+              "t": "table",
+              "head": [
+                "Problem",
+                "Lösung",
+                "Nutzen"
+              ],
+              "rows": [
+                [
+                  "„Verträge verzögern Projekte.“",
+                  "„Digitale Unterschrift per Klick.“",
+                  "„Abschlüsse in Minuten statt Tagen.“"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "Storytelling: Der Kunde als Held",
+          "pill": "03 · Storytelling: Der Kunde als Held",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Menschen merken sich Geschichten, Emotionen verstärken Aufmerksamkeit, und Komplexität wird reduziert. Das einfache Story-Modell hat drei Schritte."
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Kunde hat ein Problem",
+                  "text": "Eine HR-Leitung kämpft mit Papierverträgen: drucken, scannen, warten."
+                },
+                {
+                  "num": "02",
+                  "title": "Lösung tritt auf",
+                  "text": "Eine digitale Signatur ersetzt den Papierweg."
+                },
+                {
+                  "num": "03",
+                  "title": "Kunde gewinnt",
+                  "text": "Der Vertrag ist in wenigen Minuten erledigt."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Das Produkt ist das Werkzeug, nicht der Held. Ist das Produkt der Held, fühlt sich der Kunde nicht angesprochen und der Pitch wird zur Werbung."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Pitch sichtbar machen: Slides und Strawman",
+          "pill": "04 · Pitch sichtbar machen: Slides und Strawman",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Slides unterstützen den Sprecher, sie ersetzen ihn nicht. Klarheit schlägt Kreativität, weniger ist mehr."
+            },
+            {
+              "t": "checklist",
+              "items": [
+                {
+                  "title": "Eine Kernbotschaft pro Slide",
+                  "text": "Jede Folie hat genau eine Aussage."
+                },
+                {
+                  "title": "Klare Überschrift",
+                  "text": "Die Überschrift trägt die Botschaft."
+                },
+                {
+                  "title": "Wenig Text",
+                  "text": "Stichworte statt Absätze."
+                },
+                {
+                  "title": "Visuelle Unterstützung",
+                  "text": "Vorher-nachher-Grafik, Funnel, Prozess, Vergleich, Icon mit Schlagwort oder eine einzelne Kennzahl."
+                }
+              ]
+            },
+            {
+              "t": "lead",
+              "text": "Ein Strawman ist eine grobe, aber klare Struktur, auf der du den Pitch aufbaust: die Reihenfolge der Inhalte in Stichworten, eine Story-Idee und ein einheitliches Design mit Tool, Farben und Schriften."
+            },
+            {
+              "t": "note",
+              "text": "Test: Wenn du deinen Pitch allein anhand des Slide-Plans erklären kannst, ist der Strawman bereit für den nächsten Schritt."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Geschichte",
+                  "text": "Der Kunde und sein Problem stehen am Anfang, nicht das Produkt."
+                },
+                {
+                  "title": "IHK-Struktur",
+                  "text": "Hook → Problem → Lösung und Nutzen → USP → Umsetzung → KPIs → Call-to-Action."
+                },
+                {
+                  "title": "Story-Modell",
+                  "text": "Problem → Lösung tritt auf → Kunde gewinnt. Das Produkt ist das Werkzeug."
+                },
+                {
+                  "title": "Slides",
+                  "text": "Eine Kernbotschaft pro Folie, klare Überschrift, wenig Text, starkes Visual."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "Dein Pitch-Strawman",
+              "goals": [
+                "Lege die acht Bausteine deines Pitches in Stichworten und in logischer Reihenfolge fest.",
+                "Beschreibe deine Story mit je drei bis fünf Stichworten: Kunde, Herausforderung, Veränderung, positiver Ausgang.",
+                "Entscheide Tool, Vorlage, Farben und Schriftgrößen für ein ruhiges, einheitliches Design.",
+                "Erstelle einen Slide-Plan mit einer Kernaussage und einer Visual-Idee pro Folie."
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Warum scheitern viele Pitches?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Sie beginnen mit dem Kundenproblem."
+              },
+              {
+                "id": "B",
+                "text": "Sie haben zu wenige Folien."
+              },
+              {
+                "id": "C",
+                "text": "Sie enden mit einem Call-to-Action."
+              },
+              {
+                "id": "D",
+                "text": "Sie steigen mit Produktdetails ein und haben keinen roten Faden und keinen Bezug zum Kundenproblem."
+              }
+            ],
+            "correctAnswer": "D",
+            "hint": "Denk an die Complication auf den Folien."
+          },
+          {
+            "question": "Welche Bausteine ergänzt die IHK-Pitch-Struktur gegenüber der klassischen Struktur Hook – Problem – Lösung – Nutzen – Abschluss?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Umsetzung und KPIs"
+              },
+              {
+                "id": "B",
+                "text": "Unternehmensgeschichte und Team"
+              },
+              {
+                "id": "C",
+                "text": "Preisliste und AGB"
+              },
+              {
+                "id": "D",
+                "text": "Lebenslauf und Zeugnisse"
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Die Prüfung fragt nach Vertriebsstrategie und Erfolgsmessung."
+          },
+          {
+            "question": "Wer ist im Storytelling-Modell der Held?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Das Produkt"
+              },
+              {
+                "id": "B",
+                "text": "Der Kunde"
+              },
+              {
+                "id": "C",
+                "text": "Der Vertriebsmitarbeiter"
+              },
+              {
+                "id": "D",
+                "text": "Der Wettbewerber"
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Das Produkt ist das Werkzeug."
+          },
+          {
+            "question": "Welche Slide funktioniert im Pitch besser?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Eine Folie mit viel Text und allen Features"
+              },
+              {
+                "id": "B",
+                "text": "Eine Folie mit drei Kernbotschaften und fünf Diagrammen"
+              },
+              {
+                "id": "C",
+                "text": "Eine Folie mit klarer Aussage, einem Bild und einem Nutzen"
+              },
+              {
+                "id": "D",
+                "text": "Eine Folie ohne Überschrift, damit der Sprecher erklären kann"
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "Eine Kernbotschaft pro Slide."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2.10",
+      "title": "Power Freitag: Pitch-Draft abgeben",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.10 · Lektion 10",
+        "title": "Power Freitag: Pitch-Draft abgeben",
+        "desc": "Am zweiten Power Freitag bringst du deinen Pitch auf Prüfungsniveau: alle Elemente vollständig, auf höchstens zehn Minuten abgestimmt, frei geübt und in der Gruppe mit konkretem Feedback getestet.",
+        "chips": [
+          "Modul 3 · Vertrieb & Pitch",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "Struktur vollständig prüfen",
+          "pill": "01 · Struktur vollständig prüfen",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Für den Draft prüfst du, ob jedes Element der Pitch-Struktur klar erkennbar ist. Nichts wird nur angedeutet."
+            },
+            {
+              "t": "checklist",
+              "items": [
+                {
+                  "title": "Hook",
+                  "text": "Ein klarer Einstieg, der in den ersten Sekunden abholt."
+                },
+                {
+                  "title": "Problem und Markt",
+                  "text": "Kundenproblem und Kontext."
+                },
+                {
+                  "title": "Lösung",
+                  "text": "Produkt, zentrale Benefits und Geschäftsmodell."
+                },
+                {
+                  "title": "USP",
+                  "text": "Abgrenzung zum Wettbewerb."
+                },
+                {
+                  "title": "Story",
+                  "text": "Optional eine Kundenstory oder ein Use Case."
+                },
+                {
+                  "title": "Vertrieb",
+                  "text": "Digitale Vertriebsstrategie, Outreach-Kanäle und Sales Funnel."
+                },
+                {
+                  "title": "KPIs",
+                  "text": "Erfolgsmessung mit den richtigen Kennzahlen."
+                },
+                {
+                  "title": "Call-to-Action",
+                  "text": "Ein klarer nächster Schritt."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "Auf zehn Minuten abstimmen",
+          "pill": "02 · Auf zehn Minuten abstimmen",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Der Pitch soll inhaltlich tragen und klar bleiben. Erweitere oder kürze gezielt ein bis zwei Elemente, die zu kurz, zu lang, oberflächlich oder überladen wirken."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Wenn der Pitch zu kurz ist",
+                "Wenn der Pitch zu lang ist"
+              ],
+              "rows": [
+                [
+                  "Mehr Kontext zum Kundenproblem",
+                  "Features ohne Benefit streichen"
+                ],
+                [
+                  "Ein konkreteres Nutzenbeispiel",
+                  "Pro Folie nur eine Kernbotschaft"
+                ],
+                [
+                  "Klarere Abgrenzung zum Wettbewerb",
+                  "Zahlen auf die wichtigsten KPIs reduzieren"
+                ],
+                [
+                  "Eine kurze Kundenstory oder ein Use Case",
+                  "Wiederholungen zwischen Problem und Lösung entfernen"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "text": "In der Prüfung ist kein Überziehen möglich. Plane Puffer ein, statt die zehn Minuten exakt auszureizen."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "Allein üben",
+          "pill": "03 · Allein üben",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Sicherheit entsteht durch lautes, vollständiges Üben: im Stehen, mit Slides und Notizen und mit Stoppuhr."
+            },
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Ruhiges Tempo",
+                  "text": "Pausen setzen, besonders nach Kernaussagen."
+                },
+                {
+                  "title": "Klare Übergänge",
+                  "text": "Jeder Abschnitt leitet erkennbar zum nächsten über."
+                },
+                {
+                  "title": "Verständliche Sprache",
+                  "text": "Kurze Sätze, Kundensprache statt Fachjargon."
+                },
+                {
+                  "title": "Aufnahme",
+                  "text": "Eine Aufzeichnung zeigt, wo du stockst oder hetzt."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Ziel ist Sicherheit, nicht Perfektion. Übe holprige Stellen mehrfach hintereinander und halte das passende Wording fest."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Feedback in der Gruppe",
+          "pill": "04 · Feedback in der Gruppe",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "In Gruppen von zwei bis vier Personen präsentiert jede Person, die anderen hören aktiv zu und geben Feedback entlang fester Kriterien."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Kriterium",
+                "Leitfrage"
+              ],
+              "rows": [
+                [
+                  "Klarheit der Botschaft",
+                  "Ist sofort klar, welches Problem gelöst wird?"
+                ],
+                [
+                  "Struktur und roter Faden",
+                  "Folgen die Teile logisch aufeinander?"
+                ],
+                [
+                  "Zeit",
+                  "Bleibt der Pitch im Rahmen?"
+                ],
+                [
+                  "Storytelling",
+                  "Wird der Kunde emotional abgeholt?"
+                ],
+                [
+                  "Problem, Lösung, Nutzen",
+                  "Ist die Kette nachvollziehbar?"
+                ],
+                [
+                  "USP",
+                  "Ist die Abgrenzung klar?"
+                ],
+                [
+                  "Vertriebsprozess",
+                  "Ist verständlich, wie aus einem Fremden ein Kunde wird?"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Gutes Feedback ist konkret, sachlich und konstruktiv: Was hat besonders gut funktioniert? Welche zwei Punkte sind aufgefallen, und wie lautet der Verbesserungsvorschlag?"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Vollständigkeit",
+                  "text": "Alle acht Bausteine sind klar erkennbar."
+                },
+                {
+                  "title": "Zeit",
+                  "text": "Gezielt kürzen oder erweitern, maximal zehn Minuten mit Puffer."
+                },
+                {
+                  "title": "Üben",
+                  "text": "Laut, im Stehen, mit Stoppuhr und gern mit Aufnahme."
+                },
+                {
+                  "title": "Feedback",
+                  "text": "Konkret und konstruktiv anhand der Prüfungskriterien."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "Pitch-Draft prüfen, üben und reflektieren",
+              "goals": [
+                "Hake die acht Bausteine deines Pitches ab und ergänze, was nur angedeutet ist.",
+                "Halte den Pitch einmal vollständig mit Stoppuhr und kürze oder erweitere gezielt ein bis zwei Elemente.",
+                "Hol dir Feedback anhand der sieben Kriterien und notiere zwei konkrete Verbesserungen.",
+                "Beantworte für dich: Was funktioniert schon? Wo verliere ich Klarheit? Was übe ich bis zur Prüfung?"
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Welche Regel gilt bei der Strukturprüfung des Pitch-Drafts?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Es reicht, die wichtigsten drei Elemente zu zeigen."
+              },
+              {
+                "id": "B",
+                "text": "Jedes Element muss klar erkennbar sein, nichts wird nur angedeutet."
+              },
+              {
+                "id": "C",
+                "text": "KPIs werden erst in der Fragerunde genannt."
+              },
+              {
+                "id": "D",
+                "text": "Der Call-to-Action ist optional."
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Vollständigkeit ist das Ziel des Drafts."
+          },
+          {
+            "question": "Dein Pitch dauert nur sechs Minuten. Welcher Ansatz ist sinnvoll?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Mehr Kontext zum Kundenproblem oder eine kurze Kundenstory ergänzen"
+              },
+              {
+                "id": "B",
+                "text": "Langsamer sprechen, bis zehn Minuten erreicht sind"
+              },
+              {
+                "id": "C",
+                "text": "Alle Features vollständig aufzählen"
+              },
+              {
+                "id": "D",
+                "text": "Die Unternehmenshistorie ausführlich erzählen"
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Inhaltlich erweitern, was trägt."
+          },
+          {
+            "question": "Worauf achtest du beim Üben allein besonders?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Möglichst schnell zu sprechen, um Zeit zu sparen"
+              },
+              {
+                "id": "B",
+                "text": "Den Text wortwörtlich auswendig zu lernen"
+              },
+              {
+                "id": "C",
+                "text": "Nur die Folien zu überarbeiten, ohne laut zu sprechen"
+              },
+              {
+                "id": "D",
+                "text": "Ruhiges Tempo, klare Übergänge und verständliche Sprache"
+              }
+            ],
+            "correctAnswer": "D",
+            "hint": "Ziel ist Sicherheit, nicht Perfektion."
+          },
+          {
+            "question": "Welches Feedback entspricht den Vorgaben?",
+            "options": [
+              {
+                "id": "A",
+                "text": "„War gut.“"
+              },
+              {
+                "id": "B",
+                "text": "„Gefällt mir nicht.“"
+              },
+              {
+                "id": "C",
+                "text": "„Der Einstieg mit der Messe-Szene war stark. Beim Funnel fehlte mir der Übergang zum SQL. Vorschlag: eine Folie mit den drei Phasen.“"
+              },
+              {
+                "id": "D",
+                "text": "„Mach einfach alles neu.“"
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "Konkret, sachlich und mit Verbesserungsvorschlag."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2.11",
+      "title": "Kommunikations- & Präsentationstechnik",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.11 · Lektion 11",
+        "title": "Kommunikations- & Präsentationstechnik",
+        "desc": "Gute Inhalte kommen nur an, wenn der Auftritt überzeugt. Du setzt Stimme und Körpersprache bewusst ein, passt Tonalität an verschiedene B2B-Rollen an und übst, mit eigenen Slides frei zu sprechen.",
+        "chips": [
+          "Modul 3 · Präsentation & Finale",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "Wirkung schlägt Inhalt",
+          "pill": "01 · Wirkung schlägt Inhalt",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Entscheider bilden sich in wenigen Sekunden einen Eindruck. Sympathie und Sicherheit wirken, bevor Argumente geprüft werden. Die Präsentation ist ein Filter: Unsicherheit überdeckt Kompetenz, Ablesen erzeugt Distanz."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Frage des Entscheiders",
+                "Worum es geht"
+              ],
+              "rows": [
+                [
+                  "Wirkt die Person souverän und vorbereitet?",
+                  "Glaubwürdigkeit"
+                ],
+                [
+                  "Fühlt sich der Pitch relevant für meine Situation an?",
+                  "Anschlussfähigkeit"
+                ],
+                [
+                  "Würde ich dieser Person eine Entscheidung zutrauen?",
+                  "Vertrauen"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "Stimme und Körpersprache",
+          "pill": "02 · Stimme und Körpersprache",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "title": "Sprechtempo",
+                  "text": "Langsames Sprechen erhöht Verständlichkeit und Wirkung."
+                },
+                {
+                  "title": "Pausen",
+                  "text": "Kurze Pausen geben Aussagen Gewicht und Raum."
+                },
+                {
+                  "title": "Betonung",
+                  "text": "Betonte Kernpunkte bleiben besser im Gedächtnis."
+                }
+              ]
+            },
+            {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "title": "Haltung",
+                  "text": "Eine offene Körperhaltung signalisiert Sicherheit."
+                },
+                {
+                  "title": "Blickkontakt",
+                  "text": "Verbindung entsteht durch echtes Ansprechen, im Videocall über die Kamera."
+                },
+                {
+                  "title": "Bewegung",
+                  "text": "Ruhige Gesten wirken souverän, Unruhe wirkt unsicher."
+                }
+              ]
+            },
+            {
+              "t": "table",
+              "head": [
+                "Typischer Fehler",
+                "Wirkung"
+              ],
+              "rows": [
+                [
+                  "Monotonie",
+                  "Eine gleichbleibende Stimme ermüdet die Zuhörer."
+                ],
+                [
+                  "Hektik",
+                  "Zu schnelles Sprechen wirkt unsicher."
+                ],
+                [
+                  "Abschottung",
+                  "Verschränkte Arme oder der Blick nach unten schaffen Distanz."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "Tonalität und Personalisierung",
+          "pill": "03 · Tonalität und Personalisierung",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Ein Pitch ist nie neutral. Was gesagt wird, bleibt gleich, wie es gesagt wird, nicht. Relevanz entsteht, wenn sich jemand gemeint fühlt."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Rolle im B2B",
+                "Hört vor allem auf"
+              ],
+              "rows": [
+                [
+                  "Geschäftsführung",
+                  "Ergebnis, Geschwindigkeit und Wirkung"
+                ],
+                [
+                  "Fachabteilung",
+                  "Alltag, Entlastung und Prozesse"
+                ],
+                [
+                  "IT und Einkauf",
+                  "Sicherheit, Integration und Kosten"
+                ]
+              ]
+            },
+            {
+              "t": "checklist",
+              "items": [
+                {
+                  "title": "Beispiele wählen",
+                  "text": "Szenarien aus dem Alltag der Zielgruppe nutzen."
+                },
+                {
+                  "title": "Begriffe bewusst einsetzen",
+                  "text": "Sprache schafft Nähe oder Distanz."
+                },
+                {
+                  "title": "Schwerpunkte verschieben",
+                  "text": "Nicht alles gleich stark betonen."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Frei sprechen mit Slides",
+          "pill": "04 · Frei sprechen mit Slides",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Wer frei spricht, hält Blickkontakt, kann auf das Gegenüber eingehen und wirkt kompetenter. Slides sind Anker, kein Skript: Wenige Worte zwingen zur Klarheit und geben dir und dem Publikum Orientierung."
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Kernaussage",
+                  "text": "Ein Satz pro Slide, den du frei formulierst."
+                },
+                {
+                  "num": "02",
+                  "title": "Beispiel",
+                  "text": "Ein Bild oder Fall, den du mündlich erklärst."
+                },
+                {
+                  "num": "03",
+                  "title": "Übergang",
+                  "text": "Ein Satz, der zur nächsten Slide führt."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Notiere diese drei Punkte als Stichworte in der Notizfunktion deines Präsentationstools, nicht auf der Slide. Nicht auswendig lernen, sondern verstehen. Zum Aufwärmen: Erkläre dein Produkt in 30 Sekunden frei als Elevator Pitch."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Wirkung",
+                  "text": "Der erste Eindruck filtert, ob Inhalte ankommen."
+                },
+                {
+                  "title": "Stimme und Haltung",
+                  "text": "Ruhiges Tempo, Pausen, Betonung, offene Haltung und Blickkontakt."
+                },
+                {
+                  "title": "Personalisierung",
+                  "text": "Geschäftsführung, Fachabteilung und IT oder Einkauf hören unterschiedlich zu."
+                },
+                {
+                  "title": "Freies Sprechen",
+                  "text": "Slides als Anker, Notizen mit Kernaussage, Beispiel und Übergang."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "Slides ausarbeiten und frei vortragen",
+              "goals": [
+                "Übertrage deinen Strawman in mindestens zwei ausgearbeitete Slides, etwa Hook und Kundenproblem.",
+                "Prüfe jede Slide auf eine Kernaussage, wenige Stichworte und ein passendes Visual.",
+                "Notiere pro Slide Kernaussage, Beispiel und Übergang in den Sprechernotizen.",
+                "Präsentiere zwei Slides frei vor einer Partnerin oder einem Partner und frage: verständlich, hilfreich, erklärt oder abgelesen?"
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Warum wirken gute Inhalte im Pitch manchmal nicht?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Weil Entscheider Inhalte grundsätzlich nicht prüfen"
+              },
+              {
+                "id": "B",
+                "text": "Weil Unsicherheit, Ablesen und fehlende Präsenz die Kompetenz überdecken"
+              },
+              {
+                "id": "C",
+                "text": "Weil zu wenige Folien gezeigt werden"
+              },
+              {
+                "id": "D",
+                "text": "Weil der Pitch nicht auf Englisch gehalten wird"
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Wirkung schlägt Inhalt."
+          },
+          {
+            "question": "Was bewirken kurze Pausen beim Sprechen?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Sie geben Aussagen Gewicht und Raum."
+              },
+              {
+                "id": "B",
+                "text": "Sie wirken unsicher und sollten vermieden werden."
+              },
+              {
+                "id": "C",
+                "text": "Sie verlängern den Pitch ohne Nutzen."
+              },
+              {
+                "id": "D",
+                "text": "Sie ersetzen die Betonung."
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Denk an die Mini-Übung mit dem CRM-Satz."
+          },
+          {
+            "question": "Worauf achtet die IT oder der Einkauf bei einem B2B-Pitch vor allem?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Auf die Lieblingsfarbe im Design"
+              },
+              {
+                "id": "B",
+                "text": "Auf Geschwindigkeit und Wirkung im Markt"
+              },
+              {
+                "id": "C",
+                "text": "Auf Sicherheit, Integration und Kosten"
+              },
+              {
+                "id": "D",
+                "text": "Auf Entlastung im Arbeitsalltag der Fachabteilung"
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "Jede Rolle hört mit einem anderen Fokus zu."
+          },
+          {
+            "question": "Wie nutzt du Slides beim freien Vortragen richtig?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Als vollständiges Skript, das du vorliest"
+              },
+              {
+                "id": "B",
+                "text": "Mit möglichst viel Text, damit nichts vergessen wird"
+              },
+              {
+                "id": "C",
+                "text": "Gar nicht, weil Slides vom Sprecher ablenken"
+              },
+              {
+                "id": "D",
+                "text": "Als Anker mit einer Kernaussage, ergänzt durch Stichworte in den Sprechernotizen"
+              }
+            ],
+            "correctAnswer": "D",
+            "hint": "Die Slide erinnert dich, sie erklärt nicht alles."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2.12",
+      "title": "Pitch-Deck Erstellung",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.12 · Lektion 12",
+        "title": "Pitch-Deck Erstellung",
+        "desc": "Jede Slide im Pitch hat eine Funktion. Du lernst, was auf Hook-, Problem-, Lösungs-, Nutzen- und Abschluss-Slides gehört, vermeidest typische Fehler und arbeitest dein Pitch-Deck mit Notizen für den freien Vortrag fertig aus.",
+        "chips": [
+          "Modul 3 · Präsentation & Finale",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "Einstieg & Hook-Slides",
+          "pill": "01 · Einstieg & Hook-Slides",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Entscheider entscheiden in den ersten Sekunden, ob sie weiter zuhören. Der Einstieg öffnet einen Problemraum und erklärt noch keine Lösung. Ein guter Hook macht sofort klar: Das betrifft mich."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Einstieg",
+                "Wirkung"
+              ],
+              "rows": [
+                [
+                  "Unternehmensvorstellung oder Produktbeschreibung ohne Kontext",
+                  "Schwach: Das Publikum weiß nicht, warum es zuhören sollte."
+                ],
+                [
+                  "Konkretes Kundenproblem oder überraschende Beobachtung",
+                  "Stark: Das Publikum erkennt seine eigene Situation wieder."
+                ]
+              ]
+            },
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Do: Problem öffnen",
+                  "text": "Eine Situation beschreiben, die das Zielpublikum wiedererkennt."
+                },
+                {
+                  "title": "Do: Konkret bleiben",
+                  "text": "Je konkreter das Problem, desto höher die Aufmerksamkeit."
+                },
+                {
+                  "title": "Don't: Lösung spoilern",
+                  "text": "Die Lösung kommt später, nicht auf der ersten Slide."
+                },
+                {
+                  "title": "Don't: Abstrakt bleiben",
+                  "text": "Allgemeine Aussagen erzeugen keine Aufmerksamkeit."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Vergleiche: „Wir sind ein DMS-Anbieter mit moderner Technologie.“ gegen „Jede dritte Rechnung in KMUs geht mindestens einmal verloren.“ Der zweite Einstieg macht neugierig, weil er ein Problem öffnet."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "Kundenproblem & Lösung klar darstellen",
+          "pill": "02 · Kundenproblem & Lösung klar darstellen",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Gute Problem-Slides zeigen mehr als Symptome. Sie machen die Auswirkungen auf Zeit, Kosten oder Risiko sichtbar und zeigen, was passiert, wenn das Problem ungelöst bleibt."
+            },
+            {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "title": "Problem einordnen",
+                  "text": "In welchem Arbeitsalltag tritt das Problem auf?"
+                },
+                {
+                  "title": "Zielgruppe sichtbar machen",
+                  "text": "Wer leidet konkret darunter und wann?"
+                },
+                {
+                  "title": "Konsequenzen zeigen",
+                  "text": "Zum Beispiel: Suchzeiten und unklare Freigaben kosten täglich über 30 Minuten."
+                }
+              ]
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Problem",
+                  "text": "Die Herausforderung klar benennen."
+                },
+                {
+                  "num": "02",
+                  "title": "Lösung",
+                  "text": "Die vorgeschlagene Maßnahme präsentieren."
+                },
+                {
+                  "num": "03",
+                  "title": "Wirkung",
+                  "text": "Ergebnis und Nutzen zeigen."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Jede Lösung zahlt direkt auf das vorherige Problem ein. Zeige, was sich verbessert, nicht wie die Technik funktioniert."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "Nutzenargumente & Differenzierung",
+          "pill": "03 · Nutzenargumente & Differenzierung",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Ein Feature erklärt, was das Produkt kann. Ein Benefit erklärt, was sich für den Kunden konkret verbessert. Auf die Slide gehört der Benefit."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Feature",
+                "Benefit"
+              ],
+              "rows": [
+                [
+                  "Volltextsuche über alle Dokumente",
+                  "Dokumente finden statt suchen, in Sekunden statt Minuten."
+                ]
+              ]
+            },
+            {
+              "t": "checklist",
+              "items": [
+                {
+                  "title": "Kundensprache nutzen",
+                  "text": "Benefits greifen die Worte des Kunden auf."
+                },
+                {
+                  "title": "Konkrete Wirkung zeigen",
+                  "text": "Zeitersparnis, Risikoreduktion oder Effizienzgewinn."
+                },
+                {
+                  "title": "Messbar machen",
+                  "text": "Zahlen erhöhen die Glaubwürdigkeit."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Ein USP funktioniert nur im Vergleich zum Markt. „Einfach, modern und flexibel“ ist eine Behauptung. Besser: „Während klassische DMS mehrere Wochen Setup brauchen, ist unser DMS in weniger als 60 Minuten einsatzbereit, ohne IT-Projekt.“"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Use Case, Call-to-Action & Notizen",
+          "pill": "04 · Use Case, Call-to-Action & Notizen",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Konkrete Geschichten wirken stärker als Behauptungen. Ein kurzer Use Case mit Vorher-Nachher-Logik macht den Nutzen greifbar. Am Ende steht ein klarer nächster Schritt."
+            },
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Use Case",
+                  "text": "Wer hatte das Problem und was hat sich geändert? Kurz und fokussiert, kein Referenzbericht."
+                },
+                {
+                  "title": "Call-to-Action",
+                  "text": "„Vielen Dank“ ist kein CTA. Sag, was nach dem Pitch passieren soll, etwa eine gemeinsame Prüfung oder ein Demo-Termin."
+                }
+              ]
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Kernaussage",
+                  "text": "Ein Satz als Intro zur Slide."
+                },
+                {
+                  "num": "02",
+                  "title": "Beispiel",
+                  "text": "Ein Vergleich, eine Zahl oder eine Erläuterung."
+                },
+                {
+                  "num": "03",
+                  "title": "Übergang",
+                  "text": "Ein Satz, der zur nächsten Slide führt."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Fazit: Jede Slide hat eine Funktion, Story schlägt Detailtiefe, und jede Slide bringt den Kunden einen Schritt weiter zur Entscheidung."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Hook",
+                  "text": "Ein Problem öffnen, das das Publikum wiedererkennt, keine Firmenvorstellung."
+                },
+                {
+                  "title": "Problem und Lösung",
+                  "text": "Auswirkungen zeigen, dann eine Lösung, die direkt darauf einzahlt."
+                },
+                {
+                  "title": "Nutzen und USP",
+                  "text": "Benefits in Kundensprache, USP konkret im Vergleich zum Markt."
+                },
+                {
+                  "title": "Abschluss",
+                  "text": "Kurzer Use Case, klarer Call-to-Action, Notizen statt Skript."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "Pitch-Deck fertig ausarbeiten und frei vortragen",
+              "goals": [
+                "Ergänze die fehlenden Slides und prüfe jede: Welche eine Kernaussage hat sie, was erkläre ich mündlich, passt sie zur vorherigen und nächsten Slide?",
+                "Schreibe zu jeder Slide Notizen mit Kernaussage, einem Beispiel und dem Übergang in die Notizfunktion deines Präsentationstools.",
+                "Sprich den Pitch zwei- bis dreimal nur mit Slides und Notizen durch und stoppe die Zeit. Ziel sind zehn Minuten.",
+                "Reflektiere: Wo war ich souverän, wo unsicher, und welche Slide verbessere ich bis morgen?"
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Was gehört auf die erste Slide eines Pitches?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Eine ausführliche Vorstellung des eigenen Unternehmens"
+              },
+              {
+                "id": "B",
+                "text": "Ein konkretes Kundenproblem oder eine überraschende Beobachtung"
+              },
+              {
+                "id": "C",
+                "text": "Die vollständige Produktlösung mit allen Funktionen"
+              },
+              {
+                "id": "D",
+                "text": "Die Preisliste"
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Der Einstieg öffnet einen Problemraum."
+          },
+          {
+            "question": "Was macht eine Problem-Slide besonders wirkungsvoll?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Sie zeigt Auswirkungen auf Zeit, Kosten oder Risiko und was passiert, wenn das Problem ungelöst bleibt."
+              },
+              {
+                "id": "B",
+                "text": "Sie listet möglichst viele Symptome auf."
+              },
+              {
+                "id": "C",
+                "text": "Sie erklärt bereits die technische Lösung."
+              },
+              {
+                "id": "D",
+                "text": "Sie verzichtet auf Kontext, damit sie allgemein gilt."
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Mehr als Symptome."
+          },
+          {
+            "question": "Welche Aussage ist ein echter USP?",
+            "options": [
+              {
+                "id": "A",
+                "text": "„Unser Produkt ist besonders einfach, modern und flexibel.“"
+              },
+              {
+                "id": "B",
+                "text": "„Wir sind innovativ und kundenorientiert.“"
+              },
+              {
+                "id": "C",
+                "text": "„In weniger als 60 Minuten einsatzbereit, während andere Systeme Wochen brauchen.“"
+              },
+              {
+                "id": "D",
+                "text": "„Unser Produkt hat eine Volltextsuche.“"
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "Ein USP braucht den Vergleich zum Markt."
+          },
+          {
+            "question": "Wie schließt du einen Pitch am besten ab?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Mit „Vielen Dank für Ihre Aufmerksamkeit“"
+              },
+              {
+                "id": "B",
+                "text": "Mit einer Wiederholung aller Features"
+              },
+              {
+                "id": "C",
+                "text": "Mit einer offenen Frage ohne Ziel"
+              },
+              {
+                "id": "D",
+                "text": "Mit einem klaren Call-to-Action, der den nächsten Schritt benennt"
+              }
+            ],
+            "correctAnswer": "D",
+            "hint": "Was soll nach dem Pitch passieren?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2.13",
+      "title": "Pitch-Proben & Feedback",
+      "hero": {
+        "eyebrow": "Kapitel 3.2.13 · Lektion 13",
+        "title": "Pitch-Proben & Feedback",
+        "desc": "Am Pitch-Tag hältst du deinen Pitch zehn Minuten vor der Gruppe, bekommst Feedback nach festen Kriterien und überarbeitest Deck und Vortrag. Zum Abschluss bereitest du dich auf das Fachgespräch der IHK-Prüfung vor.",
+        "chips": [
+          "Modul 3 · Präsentation & Finale",
+          "Lektion + Wissenscheck"
+        ]
+      },
+      "sections": [
+        {
+          "eyebrow": "Abschnitt 01",
+          "title": "Der Pitch-Tag",
+          "pill": "01 · Der Pitch-Tag",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Jede Person präsentiert ihren Pitch in einem klaren Zeitrahmen von zehn Minuten vor der gesamten Gruppe. Es geht nicht um Perfektion, sondern um Wirkung, Klarheit und Weiterentwicklung."
+            },
+            {
+              "t": "flow",
+              "cols": 3,
+              "steps": [
+                {
+                  "num": "01",
+                  "title": "Pitch vor der Gruppe",
+                  "text": "Zehn Minuten, so prüfungsnah wie möglich."
+                },
+                {
+                  "num": "02",
+                  "title": "Feedback in zwei Schritten",
+                  "text": "Zuerst die Gruppe, danach ergänzt der Dozent."
+                },
+                {
+                  "num": "03",
+                  "title": "Direkte Umsetzung",
+                  "text": "Pitch-Deck und Präsentation gezielt überarbeiten."
+                }
+              ]
+            },
+            {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "title": "Mut vor Perfektion",
+                  "text": "Fehler sind erlaubt, Stillstand nicht."
+                },
+                {
+                  "title": "Feedback annehmen",
+                  "text": "Jede Rückmeldung ist eine Chance, besser zu werden."
+                },
+                {
+                  "title": "Pitch als Prozess",
+                  "text": "Die Probe ist ein wichtiger Schritt, nicht das Ende."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 02",
+          "title": "Feedback geben als Zuhörer",
+          "pill": "02 · Feedback geben als Zuhörer",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Als Zuhörer hörst du aktiv mit der Frage zu: Was kommt klar an und was nicht? Feedback bezieht sich auf feste Kriterien, nicht auf persönliche Vorlieben, und hilft beim Verbessern, statt die Person zu bewerten."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Kriterium",
+                "Leitfrage"
+              ],
+              "rows": [
+                [
+                  "Klarheit der Botschaft",
+                  "War jederzeit verständlich, worum es geht und warum es relevant ist?"
+                ],
+                [
+                  "Struktur und roter Faden",
+                  "War der Pitch logisch aufgebaut und nachvollziehbar?"
+                ],
+                [
+                  "Umgang mit Zeit",
+                  "Wurde der Zeitrahmen sinnvoll genutzt, ohne Hektik oder Leerlauf?"
+                ],
+                [
+                  "Storytelling-Effekt",
+                  "Hat der Pitch Spannung erzeugt und Interesse gehalten?"
+                ],
+                [
+                  "Problem, Lösung, Nutzen",
+                  "Wurde klar, welches Problem gelöst wird und welcher Nutzen entsteht?"
+                ],
+                [
+                  "Umsetzung und KPIs",
+                  "War der Vertriebsprozess verständlich und wurden passende KPIs gezeigt?"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 03",
+          "title": "Nach dem Feedback überarbeiten",
+          "pill": "03 · Nach dem Feedback überarbeiten",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Nach der Probe bündelst du die Rückmeldungen aus Gruppe und Dozent und passt Inhalte, Reihenfolge oder Betonung gezielt an. Ziel ist ein klarerer, runderer und sicherer Pitch."
+            },
+            {
+              "t": "checklist",
+              "items": [
+                {
+                  "title": "Bündeln",
+                  "text": "Gleiche Rückmeldungen zusammenfassen und nach Wirkung priorisieren."
+                },
+                {
+                  "title": "Gezielt ändern",
+                  "text": "Zuerst das, was die Botschaft unklar macht, dann Feinschliff."
+                },
+                {
+                  "title": "Neu takten",
+                  "text": "Nach Änderungen erneut mit Stoppuhr sprechen."
+                },
+                {
+                  "title": "Sprechernotizen anpassen",
+                  "text": "Kernaussagen und Übergänge an das neue Deck angleichen."
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Ein Teleprompter oder ein Sprechertext mit Regieanweisungen hilft beim Üben. In der Prüfung sprichst du trotzdem frei und nutzt die Slides als Anker."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Abschnitt 04",
+          "title": "Das Fachgespräch vorbereiten",
+          "pill": "04 · Das Fachgespräch vorbereiten",
+          "blocks": [
+            {
+              "t": "lead",
+              "text": "Nach dem Pitch folgen etwa fünf Minuten Fachgespräch. Die Fragen beziehen sich auf deinen Pitch und auf Kernbegriffe der gesamten Weiterbildung. Es geht um sicheres Verständnis, nicht um Detailwissen."
+            },
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Inbound und Outbound",
+                  "text": "Wie unterscheiden sie sich und wofür eignen sich welche Kanäle?"
+                },
+                {
+                  "title": "KPIs",
+                  "text": "Was bedeuten Conversion Rate, CAC und CLV, und wie interpretierst du sie?"
+                },
+                {
+                  "title": "Sales Funnel",
+                  "text": "Wie sieht ein klassischer Funnel aus und wo greifen welche Maßnahmen?"
+                },
+                {
+                  "title": "CRM und Automation",
+                  "text": "Welche Rolle spielen CRM, Marketing Automation und Lead Scoring?"
+                }
+              ]
+            },
+            {
+              "t": "note",
+              "text": "Begründe jede Entscheidung im Pitch nachvollziehbar und antworte strukturiert statt defensiv: Definition, Beispiel, Bezug zu deinem Produkt. Wiederhole vorher Glossar und Skripte aus allen Modulen."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Zusammenfassung",
+          "title": "Recap & Aufgabe",
+          "pill": "Recap & Aufgabe",
+          "blocks": [
+            {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "title": "Pitch-Tag",
+                  "text": "Zehn Minuten vor der Gruppe, Lernen vor Perfektion."
+                },
+                {
+                  "title": "Feedback",
+                  "text": "Sechs feste Kriterien von Klarheit bis Umsetzung und KPIs."
+                },
+                {
+                  "title": "Überarbeiten",
+                  "text": "Bündeln, priorisieren, gezielt ändern und neu takten."
+                },
+                {
+                  "title": "Fachgespräch",
+                  "text": "Kernbegriffe sicher erklären und Entscheidungen begründen."
+                }
+              ]
+            },
+            {
+              "t": "task",
+              "label": "Deine Lernübung",
+              "title": "Generalprobe mit Fachgespräch",
+              "goals": [
+                "Halte deinen Pitch vollständig vor mindestens einer Person und stoppe die Zeit.",
+                "Lass dir Feedback zu allen sechs Kriterien geben und priorisiere die drei wichtigsten Änderungen.",
+                "Überarbeite Deck und Sprechernotizen und sprich den Pitch erneut mit Stoppuhr.",
+                "Beantworte fünf typische Fachfragen laut in je zwei bis drei Sätzen: Definition, Beispiel, Bezug zum Produkt."
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "title": "Wissenscheck",
+        "intro": "Vier Fragen zu den vier Abschnitten dieser Lektion.",
+        "questions": [
+          {
+            "question": "Wie läuft das Feedback am Pitch-Tag ab?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Nur der Dozent bewertet mit einer Note."
+              },
+              {
+                "id": "B",
+                "text": "Zuerst gibt die Gruppe Feedback, danach ergänzt der Dozent."
+              },
+              {
+                "id": "C",
+                "text": "Es gibt kein Feedback, nur eine Zeitmessung."
+              },
+              {
+                "id": "D",
+                "text": "Jede Person bewertet sich ausschließlich selbst."
+              }
+            ],
+            "correctAnswer": "B",
+            "hint": "Feedback in zwei Schritten."
+          },
+          {
+            "question": "Worauf bezieht sich gutes Feedback als Zuhörer?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Auf feste Kriterien wie Klarheit, Struktur, Zeit, Storytelling, Problem–Lösung–Nutzen sowie Umsetzung und KPIs"
+              },
+              {
+                "id": "B",
+                "text": "Auf persönliche Vorlieben bei Farben und Schriften"
+              },
+              {
+                "id": "C",
+                "text": "Auf die Persönlichkeit des Vortragenden"
+              },
+              {
+                "id": "D",
+                "text": "Ausschließlich auf Rechtschreibfehler in den Folien"
+              }
+            ],
+            "correctAnswer": "A",
+            "hint": "Kriterien statt Vorlieben."
+          },
+          {
+            "question": "Was ist nach der Pitch-Probe der sinnvollste nächste Schritt?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Den Pitch unverändert lassen, weil die Probe vorbei ist"
+              },
+              {
+                "id": "B",
+                "text": "Alle Folien neu gestalten, unabhängig vom Feedback"
+              },
+              {
+                "id": "C",
+                "text": "Rückmeldungen bündeln, gezielt Inhalte, Reihenfolge oder Betonung anpassen und erneut mit Stoppuhr üben"
+              },
+              {
+                "id": "D",
+                "text": "Den Pitch auf fünf Minuten kürzen"
+              }
+            ],
+            "correctAnswer": "C",
+            "hint": "Ziel ist ein klarerer, runderer und sicherer Pitch."
+          },
+          {
+            "question": "Wie beantwortest du eine Fachfrage im IHK-Fachgespräch am besten?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Möglichst ausführlich mit allen Details aus dem Skript"
+              },
+              {
+                "id": "B",
+                "text": "Defensiv, um keine Angriffsfläche zu bieten"
+              },
+              {
+                "id": "C",
+                "text": "Mit einem Verweis auf die Folien"
+              },
+              {
+                "id": "D",
+                "text": "Strukturiert mit Definition, Beispiel und Bezug zu deinem Produkt"
+              }
+            ],
+            "correctAnswer": "D",
+            "hint": "Sicheres Verständnis zählt, nicht Detailwissen."
+          }
+        ]
+      }
+    }
+  ],
+  "compact": [
+    {
+      "title": "IHK-Zertifizierung & Unternehmenspitch",
+      "blocks": [
+        {
+          "t": "heading",
+          "text": "Prüfungsformat"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Baustein",
+            "Inhalt"
+          ],
+          "rows": [
+            [
+              "Pitch",
+              "Zehn Minuten Präsentation der eigenen B2B-Geschäftsidee, ohne Überziehen."
+            ],
+            [
+              "Fachgespräch",
+              "Etwa fünf Minuten Fragen zum Pitch und zu Kernbegriffen der Weiterbildung."
+            ],
+            [
+              "Bewertung",
+              "Klarheit, Struktur, Zeit, Storytelling und Auftreten."
+            ]
+          ]
+        },
+        {
+          "t": "golink",
+          "to": "3.2.1",
+          "label": "3.2.1 · Produktvision & Wertversprechen",
+          "sub": "Prüfungskriterien, Golden Circle und Wertversprechen"
+        },
+        {
+          "t": "heading",
+          "text": "Vom Produkt zum Pitch"
+        },
+        {
+          "t": "flow",
+          "cols": 2,
+          "steps": [
+            {
+              "num": "01",
+              "title": "Zielkunde",
+              "text": "ICP, Buyer Persona und negatives ICP."
+            },
+            {
+              "num": "02",
+              "title": "Problem und Nutzen",
+              "text": "Pain → Feature → Benefit, rational und emotional."
+            },
+            {
+              "num": "03",
+              "title": "Abgrenzung",
+              "text": "Wettbewerbsvergleich und USP in zwei Sätzen."
+            },
+            {
+              "num": "04",
+              "title": "Vertrieb",
+              "text": "Inbound und Outbound, Kanäle, Funnel und KPIs wie CAC und CLV."
+            }
+          ]
+        },
+        {
+          "t": "golink",
+          "to": "3.2.8",
+          "label": "3.2.8 · Vertriebsprozesse & Tools",
+          "sub": "Funnel, KPIs, Social Selling und Q&A-Vorbereitung"
+        },
+        {
+          "t": "heading",
+          "text": "Pitch-Struktur und Auftritt"
+        },
+        {
+          "t": "checklist",
+          "items": [
+            {
+              "title": "Struktur",
+              "text": "Hook → Problem → Lösung und Nutzen → USP → Umsetzung → KPIs → Call-to-Action."
+            },
+            {
+              "title": "Story",
+              "text": "Der Kunde ist der Held, das Produkt ist das Werkzeug."
+            },
+            {
+              "title": "Auftritt",
+              "text": "Ruhiges Tempo, Pausen, Blickkontakt und Slides als Anker statt Skript."
+            }
+          ]
+        },
+        {
+          "t": "golink",
+          "to": "3.2.9",
+          "label": "3.2.9 · Pitch-Struktur & Storytelling",
+          "sub": "IHK-Struktur, Story-Modell und Strawman"
+        },
+        {
+          "t": "golink",
+          "to": "3.2.13",
+          "label": "3.2.13 · Pitch-Proben & Feedback",
+          "sub": "Feedback-Kriterien und Vorbereitung aufs Fachgespräch"
+        }
+      ]
+    }
+  ]
+}
