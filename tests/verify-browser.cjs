@@ -7,7 +7,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 const root = resolve(__dirname, '..');
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = createServer(async (req, res) => {
   try {
     let path = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
@@ -91,12 +91,23 @@ async function checkPortal(browser, base) {
   }
   const appToggle = name => overview.locator('.kc-app', { has: b.getByRole('heading', { name, exact: true }) }).locator('.kc-toggle');
   await appToggle('IHK-Zertifizierungstrainer').click();
-  await appToggle('Salesforce-Zertifizierungstrainer').click();
   assert.equal(await appToggle('IHK-Zertifizierungstrainer').getAttribute('aria-expanded'), 'true');
-  assert.equal(await overview.getByText('folgt', { exact: true }).count(), 2);
   await overview.getByRole('link', { name: '7-Tage-Sprint' }).click();
   assert.match(b.url(), /\/zertifizierungstrainer\/index\.html$/);
   await b.goBack();
+  await start.waitFor();
+  await appToggle('Salesforce-Zertifizierungstrainer').click();
+  const salesforceLink = overview.getByRole('link', { name: 'Salesforce-Trainer öffnen' });
+  const salesforceSidebar = b.getByRole('link', { name: /Salesforce-Zertifizierungstrainer Foundations und Administrator/ });
+  assert.equal(await salesforceSidebar.getAttribute('href'), await salesforceLink.getAttribute('href'));
+  await salesforceLink.click();
+  await b.getByRole('heading', { name: 'Wähle deinen Lernpfad' }).waitFor();
+  assert.match(new URL(b.url()).pathname, /\/salesforce-zertifizierungstrainer\/index\.html$/);
+  await b.getByRole('button', { name: 'Foundations wählen' }).click();
+  await b.locator('.active-path-banner', { hasText: 'Foundations' }).waitFor();
+  await b.getByRole('link', { name: 'Lernen', exact: true }).click();
+  await b.locator('.item-card').first().waitFor();
+  await b.getByRole('link', { name: 'Zum Lernportal' }).click();
   await start.waitFor();
   await a.goto(base + '/#lektion=1.1.2');
   const search = b.getByRole('textbox', { name: 'Alle Inhalte durchsuchen' });
@@ -258,6 +269,8 @@ async function checkOffline(browser) {
   await open('Lernportal-offline.html');
   await page.locator('.portal-start-nav[aria-current=page]').waitFor();
   await page.getByRole('heading', { name: 'Startübersicht' }).waitFor();
+  assert.equal(await page.getByRole('link', { name: /Salesforce-Zertifizierungstrainer Foundations und Administrator/ }).getAttribute('href'),
+    'salesforce-zertifizierungstrainer/index.html');
   await openFirstLesson(page);
   assert.match(page.url(), /#lektion=1\.1\.1$/);
   await page.getByRole('link', { name: /Digital Sales Academy Batch 8/ }).click();

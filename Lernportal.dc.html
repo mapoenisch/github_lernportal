@@ -122,7 +122,7 @@
     --tone:#F4A58F;--tone-bg:rgba(255,255,255,.08);--tone-line:rgba(255,255,255,.16);--k-ink:#fff}
   .kc-app[data-live="false"]{background:var(--c-sand);color:#4E2316;--tone:var(--c-coral-ink);--tone-bg:#EBD6C8;--tone-line:#E2C6B5;--k-ink:#4E2316}
   .kc-app-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;align-items:center}
-  .kc-app[data-live="false"] .kc-app-grid{grid-template-columns:minmax(0,1fr)}
+  .kc-app[data-show-deck="false"] .kc-app-grid{grid-template-columns:minmax(0,1fr)}
   .kc-app-main{display:grid;gap:10px;align-content:start;min-width:0}
   .kc-app-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
   .kc-app h3{margin:0;font:800 clamp(17px,1.4vw,19px)/1.2 'Archivo',sans-serif;text-wrap:balance}
@@ -413,11 +413,13 @@
       <!-- END GLOSSAR-NAV -->
       <!-- BEGIN TRAINER-NAV -->
       <div style="margin:20px 10px 12px;height:1px;background:rgba(255,255,255,.09)"></div>
-      <a href="zertifizierungstrainer/index.html" style="display:flex;align-items:center;gap:9px;width:100%;text-decoration:none;padding:9px 10px;border-radius:8px;background:rgba(255,212,0,.08)" style-hover="background:rgba(255,212,0,.16)">
+      <sc-for list="{{ trainerLinks }}" as="trainer">
+      <a href="{{ trainer.href }}" style="display:flex;align-items:center;gap:9px;width:100%;text-decoration:none;padding:9px 10px;margin-bottom:4px;border-radius:8px;background:rgba(255,212,0,.08)" style-hover="background:rgba(255,212,0,.16)">
         <span style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--dba-trainer-yellow);display:flex;flex-direction:column;justify-content:center;gap:3px;padding:0 6px"><span style="display:block;height:2px;background:var(--dba-trainer-ink)"></span><span style="display:block;height:2px;background:var(--dba-trainer-ink)"></span><span style="display:block;height:2px;width:60%;background:var(--dba-trainer-ink)"></span></span>
-        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font:700 13px/1.3 'Public Sans',sans-serif;color:var(--dba-side-strong)">Zertifizierungstrainer</span><span style="font:500 12px/1.3 'Public Sans',sans-serif;color:var(--dba-side-subtle)">139 Begriffe · Sprint oder 3 Wochen</span></span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font:700 13px/1.3 'Public Sans',sans-serif;color:var(--dba-side-strong)">{{ trainer.label }}</span><span style="font:500 12px/1.3 'Public Sans',sans-serif;color:var(--dba-side-subtle)">{{ trainer.description }}</span></span>
         <span style="color:var(--dba-trainer-yellow);font:700 13px 'Archivo',sans-serif;flex:0 0 auto">›</span>
       </a>
+      </sc-for>
       <!-- END TRAINER-NAV -->
       <details class="portal-backup" style="margin:12px;color:var(--dba-side-strong)">
         <summary>Lernstand sichern</summary>
@@ -614,7 +616,7 @@
             <div class="kc-sec-head"><h2 id="kc-apps-h">Apps</h2><p class="kc-note">Trainieren für die Zertifizierung</p></div>
             <ul class="kc-apps">
               <sc-for list="{{ startApps }}" as="app">
-                <li class="kc-app" data-live="{{ app.live }}">
+                <li class="kc-app" data-live="{{ app.live }}" data-show-deck="{{ app.showDeck }}">
                   <div class="kc-app-grid">
                     <div class="kc-app-main">
                       <div class="kc-app-top"><h3>{{ app.label }}</h3><span class="kc-status">{{ app.statusLabel }}</span></div>
@@ -622,7 +624,7 @@
                       <dl class="kc-facts"><sc-for list="{{ app.facts }}" as="f"><div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div></sc-for></dl>
                       <button type="button" class="kc-toggle" aria-expanded="{{ app.open }}" aria-controls="{{ app.bodyId }}" onClick="{{ app.onToggle }}">{{ app.toggleLabel }}<span class="portal-start-chevron" aria-hidden="true"></span></button>
                     </div>
-                    <sc-if value="{{ app.live }}">
+                    <sc-if value="{{ app.showDeck }}">
                       <div class="kc-deck" aria-hidden="true">
                         <div class="kc-card"><span class="kc-card-k">3-Wochen-Kurs</span><span class="kc-card-t">Plan folgt deinem Lernstand</span><span class="kc-card-f"><span>21 Tage</span><span>2 Lernfenster</span></span></div>
                         <div class="kc-card"><span class="kc-card-k">7-Tage-Sprint</span><span class="kc-card-t">14 feste Lektionen</span><span class="kc-card-f"><span>7 Tage</span><span>Zweitcheck</span></span></div>
@@ -632,7 +634,6 @@
                   </div>
                   <div class="portal-start-body kc-app-body" id="{{ app.bodyId }}"><sc-if value="{{ app.open }}"><ul class="kc-modes">
                     <sc-for list="{{ app.modes }}" as="m"><li><a class="kc-mode" href="{{ m.href }}"><strong>{{ m.title }}</strong><span class="kc-mode-text">{{ m.text }}</span><span class="kc-mode-go">Öffnen</span></a></li></sc-for>
-                    <sc-for list="{{ app.kids }}" as="kid"><sc-if value="{{ kid.isPending }}"><li><div class="kc-mode"><strong>{{ kid.title }}</strong><span class="kc-tag">folgt</span></div></li></sc-if></sc-for>
                   </ul></sc-if></div>
                 </li>
               </sc-for>
@@ -1928,8 +1929,6 @@ class Component extends DCLogic {
       event.preventDefault();
       this.selectCompactSection(sectionId, si, true, true);
     } });
-    const appLeaf = title => ({ isLink:true, code:'', title, href:'zertifizierungstrainer/index.html' });
-    const pendingLeaf = title => ({ isPending:true, title });
     const asLeaf = leaf => ({ ...leaf, isLeaf:true });
     const disclosure = key => ({ key, open: !!startOpen[key], bodyId: 'start-' + key, onToggle: () => toggleStart(key) });
     const startTopic = (key, code, title, leaves) => ({ ...disclosure(key), isTopic:true, code, title, leaves });
@@ -1988,11 +1987,16 @@ class Component extends DCLogic {
       withCount(startSection('glossar', 'list', 'Glossar', 'Begriffe nachschlagen', (glossarySection ? glossarySection.subs : []).map((t, si) => asLeaf(compactLeaf(glossarySection.id, si, t)))), 'A\u2060–\u2060Z', 8),
     ];
     const trainerHref = 'zertifizierungstrainer/index.html';
+    const salesforceTrainerHref = 'salesforce-zertifizierungstrainer/index.html';
+    const trainerLinks = [
+      { href: trainerHref, label: 'Zertifizierungstrainer', description: '139 Begriffe · Sprint oder 3 Wochen' },
+      { href: salesforceTrainerHref, label: 'Salesforce-Zertifizierungstrainer', description: 'Foundations und Administrator' },
+    ];
     const cells = (n, lit) => Array.from({ length: n }, (_, i) => ({ style: { '--i': String(i) }, lit: i < lit }));
     const days = (n, per) => Array.from({ length: n }, (_, i) => ({ slots: Array.from({ length: per }, () => ({})), weekStart: i % 7 === 0 && i > 0 }));
     const startApps = [
-      { ...startSection('ihk-trainer', 'mind', 'IHK-Zertifizierungstrainer', 'Prüfungstraining für die Zertifizierung', [asLeaf(appLeaf('7-Tage-Sprint')), asLeaf(appLeaf('3-Wochen-Kurs'))]),
-        live: true, statusLabel: 'Bereit', href: trainerHref, toggleLabel: 'Lernwege',
+      { ...disclosure('ihk-trainer'), label: 'IHK-Zertifizierungstrainer',
+        live: true, showDeck: true, statusLabel: 'Bereit', toggleLabel: 'Lernwege',
         hero: '139', heroDigits: ['1', '3', '9'], heroLabel: 'Pflichtbegriffe',
         facts: [{ value: '141', label: 'Glossarfragen' }, { value: '2', label: 'Lernwege' }],
         modes: [
@@ -2000,12 +2004,13 @@ class Component extends DCLogic {
           { title: '3-Wochen-Kurs', text: 'Der Plan folgt deinem Lernstand, zwei Lernfenster pro Tag', href: trainerHref, days: days(21, 2), dayLabel: '21 Tage · 2 Lernfenster pro Tag' },
         ],
         cells: cells(139, 139) },
-      { ...startSection('sf-trainer', 'cloud', 'Salesforce-Zertifizierungstrainer', 'In Vorbereitung', [asLeaf(pendingLeaf('Salesforce-Platform-Foundation')), asLeaf(pendingLeaf('Salesforce-Platform-Administrator'))]),
-        live: false, statusLabel: 'In Vorbereitung', toggleLabel: 'Geplante Zertifikate',
-        hero: '2', heroDigits: ['2'], heroLabel: 'Zertifikate geplant',
-        facts: [{ value: 'Foundation', label: 'Platform-Zertifikat' }, { value: 'Administrator', label: 'Platform-Zertifikat' }],
-        modes: [],
-        cells: cells(48, 0) },
+      { ...disclosure('sf-trainer'), label: 'Salesforce-Zertifizierungstrainer',
+        live: true, showDeck: false, statusLabel: 'Bereit', toggleLabel: 'Lernwege',
+        hero: '12', heroLabel: 'Wochen Lernplan',
+        facts: [{ value: 'Foundations', label: 'Platform-Zertifikat' }, { value: 'Administrator', label: 'Platform-Zertifikat' }],
+        modes: [
+          { title: 'Salesforce-Trainer öffnen', text: 'Wähle Foundations, Administrator oder den Kombi-Pfad.', href: salesforceTrainerHref },
+        ] },
     ];
     const q = (this.state.query || '').trim().toLowerCase();
     const searchHits = q.length >= 2 ? this.searchHits(q) : [];
@@ -2108,7 +2113,7 @@ class Component extends DCLogic {
 
     return {
       modules, hubLessons, showProgress,
-      isStart, isNotStart: !isStart, startMods, startModsGrid, startSummary, startPraxis, startPraxisFlat, startOverview, startApps,
+      isStart, isNotStart: !isStart, startMods, startModsGrid, startSummary, startPraxis, startPraxisFlat, startOverview, startApps, trainerLinks,
       startCurrent: isStart ? 'page' : undefined,
       onStart: event => this.followPortalLink(event, 'start'),
       menuOpen: this.state.menuOpen,
