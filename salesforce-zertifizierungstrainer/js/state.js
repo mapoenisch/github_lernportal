@@ -63,33 +63,23 @@ function notify() {
   for (const fn of listeners) fn(state);
 }
 
-let initPromise = null;
+let initialProgress;
 
-/** Initialisiert den App-State: lädt Content-JSONs und Fortschritt aus IndexedDB (dedupliziert). */
-export async function init() {
-  if (state.ready) return state;
-  if (!initPromise) {
-    initPromise = Promise.all([
-      contentLoader.loadAll(),
-      db.readLearningData()
-    ]).then(([content, [progressList, activity]]) => {
-      state.content = content;
-      state.progressByContentId = new Map(progressList.map((p) => [p.contentId, p]));
-      state.activity = activity;
-      state.ready = true;
-      notify();
-      return state;
-    }).catch((err) => {
-      initPromise = null;
-      throw err;
-    });
-  }
-  return initPromise;
-}
-
-/** Lädt Lerninhalte im Hintergrund vor, ohne auf Fehler zu werfen. */
-export function preload() {
-  return init().catch(() => {});
+/** Lädt beim Einstieg den Lernstand und die Daten der angeforderten Ansicht. */
+export async function init({ full } = { full: true }) {
+  if (full ? state.ready : state.content) return state;
+  initialProgress ??= refreshLearningData().catch((error) => {
+    initialProgress = undefined;
+    throw error;
+  });
+  const [content] = await Promise.all([
+    full ? contentLoader.loadAll() : contentLoader.loadOverview(),
+    initialProgress
+  ]);
+  if (full || !state.content) state.content = content;
+  if (full) state.ready = true;
+  notify();
+  return state;
 }
 
 export async function refreshLearningData() {

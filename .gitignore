@@ -1,6 +1,7 @@
 .DS_Store
 work/
 outputs/
+/IHK-certification-drilling/Glossar_Digital_Sales_Management_mit_Pruefungsfragen.xlsx
 
 # Lokale Analyse- und Review-Berichte (REA, Impeccable) bleiben auf dem Rechner
 docs/*[Aa]udit*.md

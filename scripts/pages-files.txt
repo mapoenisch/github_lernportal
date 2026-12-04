@@ -76,6 +76,7 @@ salesforce-zertifizierungstrainer/assets/logo.png
 salesforce-zertifizierungstrainer/data/definitions.json
 salesforce-zertifizierungstrainer/data/exam-domains.json
 salesforce-zertifizierungstrainer/data/exams.json
+salesforce-zertifizierungstrainer/data/learning-index.json
 salesforce-zertifizierungstrainer/data/manifest.json
 salesforce-zertifizierungstrainer/data/practice-tasks.json
 salesforce-zertifizierungstrainer/data/questions.json

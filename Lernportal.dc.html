@@ -1987,10 +1987,12 @@ class Component extends DCLogic {
       withCount(startSection('glossar', 'list', 'Glossar', 'Begriffe nachschlagen', (glossarySection ? glossarySection.subs : []).map((t, si) => asLeaf(compactLeaf(glossarySection.id, si, t)))), 'A\u2060–\u2060Z', 8),
     ];
     const trainerHref = 'zertifizierungstrainer/index.html';
-    const salesforceTrainerHref = 'salesforce-zertifizierungstrainer/index.html';
+    const salesforceLocalStart = typeof location !== 'undefined' && location.protocol === 'file:';
+    const salesforceTrainerHref = (salesforceLocalStart ? 'http://127.0.0.1:8000/' : '') + 'salesforce-zertifizierungstrainer/index.html';
     const trainerLinks = [
       { href: trainerHref, label: 'Zertifizierungstrainer', description: '139 Begriffe · Sprint oder 3 Wochen' },
-      { href: salesforceTrainerHref, label: 'Salesforce-Zertifizierungstrainer', description: 'Foundations und Administrator' },
+      { href: salesforceTrainerHref, label: 'Salesforce-Zertifizierungstrainer',
+        description: salesforceLocalStart ? 'Öffnet über den lokalen Server' : 'Foundations und Administrator' },
     ];
     const cells = (n, lit) => Array.from({ length: n }, (_, i) => ({ style: { '--i': String(i) }, lit: i < lit }));
     const days = (n, per) => Array.from({ length: n }, (_, i) => ({ slots: Array.from({ length: per }, () => ({})), weekStart: i % 7 === 0 && i > 0 }));
@@ -2005,11 +2007,15 @@ class Component extends DCLogic {
         ],
         cells: cells(139, 139) },
       { ...disclosure('sf-trainer'), label: 'Salesforce-Zertifizierungstrainer',
-        live: true, showDeck: false, statusLabel: 'Bereit', toggleLabel: 'Lernwege',
+        live: true, showDeck: false, statusLabel: salesforceLocalStart ? 'Lokaler Server' : 'Bereit', toggleLabel: 'Lernwege',
         hero: '12', heroLabel: 'Wochen Lernplan',
         facts: [{ value: 'Foundations', label: 'Platform-Zertifikat' }, { value: 'Administrator', label: 'Platform-Zertifikat' }],
         modes: [
-          { title: 'Salesforce-Trainer öffnen', text: 'Wähle Foundations, Administrator oder den Kombi-Pfad.', href: salesforceTrainerHref },
+          { title: 'Salesforce-Trainer öffnen',
+            text: salesforceLocalStart
+              ? 'Starte im Lernportal-Ordner den lokalen Server mit python3 -m http.server 8000 --bind 127.0.0.1. Öffne dann den Trainer.'
+              : 'Wähle Foundations, Administrator oder den Kombi-Pfad.',
+            href: salesforceTrainerHref },
         ] },
     ];
     const q = (this.state.query || '').trim().toLowerCase();

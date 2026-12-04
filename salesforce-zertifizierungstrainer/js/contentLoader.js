@@ -9,18 +9,24 @@ const files = {
   examDomains: "data/exam-domains.json",
   weeklyPlan: "data/weekly-plan.json",
   exams: "data/exams.json",
+  learningIndex: "data/learning-index.json",
   manifest: "data/manifest.json"
 };
 
-const cache = {};
+const cache = new Map();
+const learningKeys = ["vocabulary", "definitions", "readingPassages", "questions"];
 
-async function loadFile(key) {
-  if (cache[key]) return cache[key];
-  const res = await fetch(files[key], { cache: "no-store" });
-  if (!res.ok) throw new Error(`Konnte ${files[key]} nicht laden (Status ${res.status})`);
-  const data = await res.json();
-  cache[key] = data;
-  return data;
+function loadFile(key) {
+  if (!cache.has(key)) {
+    cache.set(key, fetch(files[key], { cache: "no-cache" }).then((res) => {
+      if (!res.ok) throw new Error(`Konnte ${files[key]} nicht laden (Status ${res.status})`);
+      return res.json();
+    }).catch((error) => {
+      cache.delete(key);
+      throw error;
+    }));
+  }
+  return cache.get(key);
 }
 
 export const getVocabulary = () => loadFile("vocabulary");
@@ -33,7 +39,22 @@ export const getWeeklyPlan = () => loadFile("weeklyPlan");
 export const getExams = () => loadFile("exams");
 export const getManifest = () => loadFile("manifest");
 
-/** Lädt alle Content-Dateien parallel vor (für den App-Start). */
+/** Lädt die Plan- und Fortschrittsübersicht ohne Aufgabentexte oder Antworten. */
+export async function loadOverview() {
+  const [index, examDomains, weeklyPlan] = await Promise.all([
+    loadFile("learningIndex"), getExamDomains(), getWeeklyPlan()
+  ]);
+  if (!index || !Array.isArray(examDomains) || !Array.isArray(weeklyPlan)) {
+    throw new Error("Die Daten für die Lernübersicht sind unvollständig.");
+  }
+  for (const key of learningKeys) {
+    if (!Array.isArray(index[key])) throw new Error(`Lernindex: Array für „${key}“ erwartet.`);
+    requireFields(index[key], key, ["id", "certification", "examDomainId", "cefr"]);
+  }
+  return { ...index, examDomains, weeklyPlan };
+}
+
+/** Lädt Aufgaben, Prüfungsdaten und Einstellungen beim ersten Aufruf einer Detailansicht. */
 export async function loadAll() {
   const [vocabulary, definitions, readingPassages, questions, practiceTasks, examDomains, weeklyPlan, exams, manifest] =
     await Promise.all([

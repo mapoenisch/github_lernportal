@@ -1,6 +1,6 @@
 // app.js — Einstiegspunkt: initialisiert State, Theme und den Hash-Router.
 
-import { state, init, preload } from "./js/state.js";
+import { state, init } from "./js/state.js";
 import { focusContent, icon } from "./js/utils.js";
 import * as onboarding from "./js/views/onboarding.js";
 import * as dashboard from "./js/views/dashboard.js";
@@ -201,6 +201,7 @@ if (settingsLink) {
 }
 
 const CONTENT_FREE_ROUTES = new Set(["#/onboarding", "#/exam-english"]);
+const OVERVIEW_VIEWS = new Set([dashboard, progress]);
 
 function showBootError(error) {
   const message = document.createElement("p");
@@ -224,7 +225,9 @@ async function renderRoute() {
 
   const hash = location.hash || "#/dashboard";
   const routeKey = hash.split("?")[0];
-  if (!state.ready && !CONTENT_FREE_ROUTES.has(routeKey)) {
+  const view = routes[routeKey] || dashboard;
+  const full = !OVERVIEW_VIEWS.has(view);
+  if (!CONTENT_FREE_ROUTES.has(routeKey) && (full ? !state.ready : !state.content)) {
     const loading = document.createElement("div");
     loading.className = "loading-state";
     loading.setAttribute("role", "status");
@@ -237,14 +240,14 @@ async function renderRoute() {
     loading.append(spinner, label);
     appRoot.replaceChildren(loading);
     try {
-      await init();
+      await init({ full });
     } catch (error) {
-      showBootError(error);
+      if ((location.hash || "#/dashboard") === hash) showBootError(error);
       return;
     }
+    if ((location.hash || "#/dashboard") !== hash) return;
   }
 
-  const view = routes[routeKey] || dashboard;
   viewController?.abort();
   currentView?.leave?.();
   const controller = new AbortController();
@@ -286,7 +289,6 @@ async function boot() {
     writeHistory("replaceState", "#/dashboard", historyIndex() ?? 0);
   }
   await renderRoute();
-  if (!state.ready) preload();
 }
 
 document.querySelector(".skip-link").addEventListener("click", (event) => {
