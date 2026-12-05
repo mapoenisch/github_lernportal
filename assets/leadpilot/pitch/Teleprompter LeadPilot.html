@@ -187,8 +187,20 @@ PATRICK:  [langsam, betonen] Messekontakt rein. Nächster Schritt klar. [Pause, 
 
 <script>
 (function () {
-  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const fmt = s => esc(s).replace(/\[([^\]]+)\]/g, '<span class="dir">[$1]</span>');
+  const appendFormatted = (parent, s) => {
+    const parts = s.split(/(\[[^\]]+\])/g);
+    for (const part of parts) {
+      if (!part) continue;
+      if (part.startsWith("[") && part.endsWith("]") && part.length > 2) {
+        const span = document.createElement("span");
+        span.className = "dir";
+        span.textContent = part;
+        parent.appendChild(span);
+      } else {
+        parent.appendChild(document.createTextNode(part));
+      }
+    }
+  };
   const speakerClass = n => {
     const k = n.toLowerCase().replace("é", "e");
     return k.startsWith("patrick") ? "patrick" : k.startsWith("andre") ? "andre" : k.startsWith("marc") ? "marc" : "";
@@ -199,30 +211,57 @@ PATRICK:  [langsam, betonen] Messekontakt rein. Nächster Schritt klar. [Pause, 
   const DEFAULT_TEXT = document.getElementById("script").textContent.trim();
   let words = 0;
   function build(text) {
-  let html = '<div class="pad-top"></div>', slide = null;
+  const frag = document.createDocumentFragment();
+  const padTop = document.createElement("div");
+  padTop.className = "pad-top";
+  frag.appendChild(padTop);
+  let slide = null;
   words = 0;
   text.trim().split("\n").forEach(raw => {
     const line = raw.trim();
     if (!line) return;
+    const target = slide || frag;
     let m;
     if ((m = line.match(/^Folie\s+(\d+):\s*(.*)$/))) {
-      if (slide) html += "</section>";
-      html += `<section class="slide" data-slide="${m[1]}"><h2>Folie ${m[1]} · ${esc(m[2])}</h2>`;
-      slide = m[1];
+      slide = document.createElement("section");
+      slide.className = "slide";
+      slide.dataset.slide = m[1];
+      const h2 = document.createElement("h2");
+      h2.textContent = `Folie ${m[1]} · ${m[2]}`;
+      slide.appendChild(h2);
+      frag.appendChild(slide);
     } else if (/^[SCR]2?\s+–|^CTA\s+–/.test(line)) {
-      html += `<div class="phase">${esc(line)}</div>`;
+      const div = document.createElement("div");
+      div.className = "phase";
+      div.textContent = line;
+      target.appendChild(div);
     } else if ((m = line.match(/^Übergabe:\s*(.*)$/))) {
-      html += `<div class="handover">↪ Übergabe: ${fmt(m[1])}</div>`;
+      const div = document.createElement("div");
+      div.className = "handover";
+      div.appendChild(document.createTextNode("↪ Übergabe: "));
+      appendFormatted(div, m[1]);
+      target.appendChild(div);
     } else if ((m = line.match(/^(PATRICK|ANDRÉ|ANDRE|MARC)\s*:\s*(.*)$/i))) {
       const cls = speakerClass(m[1]);
       words += m[2].replace(/\[[^\]]*\]/g, "").split(/\s+/).filter(Boolean).length;
-      html += `<div class="say ${cls}"><span class="who">${esc(m[1].toUpperCase().replace("ANDRE", "ANDRÉ"))}</span>${fmt(m[2])}</div>`;
+      const div = document.createElement("div");
+      div.className = `say ${cls}`;
+      const who = document.createElement("span");
+      who.className = "who";
+      who.textContent = m[1].toUpperCase().replace("ANDRE", "ANDRÉ");
+      div.appendChild(who);
+      appendFormatted(div, m[2]);
+      target.appendChild(div);
     } else {
-      html += `<p>${fmt(line)}</p>`;
+      const p = document.createElement("p");
+      appendFormatted(p, line);
+      target.appendChild(p);
     }
   });
-  html += (slide ? "</section>" : "") + '<div class="pad-bottom"></div>';
-  content.innerHTML = html;
+  const padBottom = document.createElement("div");
+  padBottom.className = "pad-bottom";
+  frag.appendChild(padBottom);
+  content.replaceChildren(frag);
   refreshSlidePositions();
   }
 
