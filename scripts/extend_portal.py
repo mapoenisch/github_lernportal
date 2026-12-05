@@ -9,6 +9,7 @@ import base64
 import gzip
 import io
 import json
+import unicodedata
 import os
 import tempfile
 import uuid
@@ -126,7 +127,8 @@ def build():
     lesson_links = {'2.8.6': customer_links, '2.9.5': team_links}
     lessons_dir = leadpilot / 'lektionen'
     for code in content:
-        paths = sorted(p.relative_to(ROOT) for p in (ROOT / lessons_dir / code).iterdir()
+        # NFC, damit macOS (NFD-Dateinamen) und Linux in der CI dieselbe Ausgabe erzeugen
+        paths = sorted(Path(unicodedata.normalize('NFC', str(p.relative_to(ROOT)))) for p in (ROOT / lessons_dir / code).iterdir()
                        if p.is_file() and not p.name.startswith('.')) if (ROOT / lessons_dir / code).is_dir() else []
         blocks = lesson_links.get(code, []) + [link(path, path.stem) for path in paths]
         if blocks:

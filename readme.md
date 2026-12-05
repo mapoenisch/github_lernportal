@@ -4,7 +4,7 @@ Das Lernportal begleitet die Weiterbildung zum Digital Sales Manager im DBA Batc
 
 [Zum Lernportal](https://mapoenisch.github.io/github_lernportal/) · [Direkt zum Zertifizierungstrainer](https://mapoenisch.github.io/github_lernportal/zertifizierungstrainer/)
 
-Im Portal findest du den **Zertifizierungstrainer** unten in der Seitenleiste. Auf schmalen Bildschirmen öffnest du die Navigation über **Lektionen**. Die Online-Links führen zum jeweils veröffentlichten Stand.
+Auf der Startseite unter **Apps** und unten in der Seitenleiste findest du den **IHK-Zertifizierungstrainer** und den **Salesforce-Zertifizierungstrainer**. Auf schmalen Bildschirmen öffnest du die Seitenleiste über **Lektionen**. Die Online-Links führen zum jeweils veröffentlichten Stand.
 
 ## Lernportal
 
@@ -43,6 +43,14 @@ Portal und Trainer speichern den Lernstand im jeweiligen Browserprofil. Die beid
 
 Beendete Durchläufe kannst du auf der Startseite wieder aufnehmen oder nach Bestätigung aus dem Browser entfernen. Sichere sie bei Bedarf vorher als JSON. Bei Änderungen in einem anderen Tab lädt der Trainer den neueren Stand. Stichworte und Lückentextentwürfe überstehen einen Reload im selben Tab. Synchronisierte Schreibzugriffe nutzen Web Locks, wenn der Browser die API für die aktuelle Adresse bereitstellt. Verwende für Mehrtab-Nutzung GitHub Pages über HTTPS oder lokal die Loopback-Adresse.
 
+## Salesforce-Zertifizierungstrainer
+
+Der Trainer bietet einen Zwölf-Wochen-Lernplan für Salesforce Certified Platform Foundations, Platform Administrator oder beide Zertifikate im Kombi-Pfad. Er enthält Wiederholungen, ein Glossar, Mini-Prüfungen und Übungen zum englischen Leseverständnis. Deinen Salesforce-Lernstand kannst du in den **Einstellungen** als JSON exportieren und importieren.
+
+Wenn du von der eigenständigen App zum Lernportal wechselst, exportiere den Lernstand an der bisherigen Adresse. Öffne den Salesforce-Trainer im Lernportal, wähle deinen Lernpfad und importiere dort die JSON-Datei unter **Einstellungen**. Dein Lernstand ist an die Browseradresse gebunden.
+
+Die Portalkopie stammt aus dem eigenständigen [Salesforce-Repository](https://github.com/mapoenisch/salesforce-zertifizierungs-app) vom Commit `3c0d070de448138e6b821c53d8990e4a55e23b08`. Sie ergänzt einen Rücklink zum Portal. Dashboard und Fortschritt verwenden einen kompakten Lernindex. Die vollständigen Aufgaben lädt der Trainer beim Aufruf einer Detailansicht.
+
 ## Lokal starten
 
 Entpacke oder klone das Repository und öffne `index.html`. Die Seite lädt die Laufzeit und Schriften aus `assets/` und Zusatzmaterialien beim Öffnen. Alternativ bündelt `Lernportal-offline.html` die Kernanwendung, Quizdaten, Schriften und ausgewählte Projektdateien in einer Datei. Für weitere Projektanhänge und den Trainer brauchst du daneben die Ordner `assets/` und `zertifizierungstrainer/`. Die alten HTML-Einstiege leiten weiter.
@@ -53,7 +61,7 @@ Für eine feste lokale Adresse, unter der dein Browser den Lernstand wiederfinde
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Öffne [das lokale Lernportal](http://127.0.0.1:8000/) oder [den lokalen Trainer](http://127.0.0.1:8000/zertifizierungstrainer/). Beide Apps kommen ohne Anmeldung und ohne Backend aus. Die DBA-Originalunterlagen liegen außerhalb des Repositorys.
+Öffne [das lokale Lernportal](http://127.0.0.1:8000/), [den IHK-Trainer](http://127.0.0.1:8000/zertifizierungstrainer/) oder [den Salesforce-Trainer](http://127.0.0.1:8000/salesforce-zertifizierungstrainer/). Der Salesforce-Trainer benötigt den lokalen HTTP-Start, damit der Browser seine Module und JSON-Daten laden kann. Alle drei Anwendungen laufen lokal ohne Internetverbindung, Anmeldung oder Backend. Die DBA-Originalunterlagen liegen außerhalb des Repositorys.
 
 ## Inhalte pflegen und prüfen
 
@@ -63,9 +71,12 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | `index.html` | Webstart mit lokal geladenen Ressourcen |
 | `Lernportal-offline.html` | Gebündelter Offline-Einstieg |
 | `zertifizierungstrainer/` | Eigenständige App mit Lernlogik, Datenbestand und lokalen Schriften |
+| `salesforce-zertifizierungstrainer/` | Lokale Kopie der Salesforce-App mit Lernlogik und Datenbestand |
 | `assets/leadpilot/` | Eigene Dateien zum LeadPilot-Projekt |
 
 Nach Änderungen an der Portalquelle, den Inhaltsdaten oder der Runtime erzeugst du Webstart und Offline-Datei gemeinsam. Die Browserprüfung startet einen temporären Loopback-Server und prüft auch die fünf gebauten Designvorschauen.
+
+Nach Änderungen an den Salesforce-Aufgaben aktualisierst du den Lernindex mit `node scripts/build-salesforce-index.mjs`. `npm test` prüft die Aktualität des Index und führt die Salesforce-Logiktests gegen die Portalkopie aus. Die Browserprüfung speichert eine Mini-Prüfung und vergleicht den importierten Lernstand in einem frischen Browserprofil nach dem Neuladen.
 
 ```sh
 python3 scripts/extend_portal.py
