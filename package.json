@@ -2,7 +2,7 @@
   "name": "dba-lernportal",
   "private": true,
   "scripts": {
-    "test": "node tests/verify-portal.cjs && node tests/verify-trainer.cjs",
+    "test": "node tests/verify-portal.cjs && node tests/verify-trainer.cjs && node scripts/build-salesforce-index.mjs --check && node --test tests/salesforce-content.test.mjs tests/salesforce-trainer.test.mjs",
     "test:browser": "node tests/verify-browser.cjs",
     "build:design": "node scripts/build-design-previews.cjs"
   },

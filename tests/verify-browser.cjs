@@ -1,13 +1,13 @@
 const assert = require('node:assert/strict');
 const { createServer } = require('node:http');
 const { createReadStream } = require('node:fs');
-const { stat } = require('node:fs/promises');
+const { stat, readFile } = require('node:fs/promises');
 const { resolve, sep, extname } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 const root = resolve(__dirname, '..');
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = createServer(async (req, res) => {
   try {
     let path = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
@@ -43,6 +43,59 @@ async function openFirstLesson(page) {
     if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
   }
   await overview.getByRole('link', { name: /^1\.1\.1 / }).click();
+}
+
+async function exportSalesforceBackup(page) {
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Lernstand exportieren' }).click(),
+  ]);
+  return readFile(await download.path());
+}
+
+async function checkSalesforceBackup(browser, page, base) {
+  const settings = p => p.locator('#settings-link');
+  await page.getByRole('link', { name: 'Üben & Testen' }).click();
+  await page.getByRole('button', { name: 'Mini-Prüfung starten' }).click();
+  const question = page.locator('.exam-question');
+  const next = page.locator('.quiz-nav').getByRole('button', { name: 'Weiter' });
+  await question.waitFor();
+  const total = Number((await page.locator('.exam-stat-current').textContent()).split('/').at(-1));
+  assert.ok(total > 0);
+  for (let index = 0; index < total; index++) {
+    await question.locator('.fall-option').first().click();
+    if (index + 1 < total) await next.click();
+  }
+  await page.getByRole('button', { name: 'Abgeben', exact: true }).click();
+  await page.getByRole('heading', { name: /ausgewertet/ }).waitFor();
+  await settings(page).click();
+  const source = await exportSalesforceBackup(page);
+  const original = JSON.parse(source);
+  assert.equal(original.exportVersion, 1);
+  assert.ok(original.learningProgress.length > 0 && original.activityLog.length > 0);
+
+  const clean = await browser.newContext({ acceptDownloads: true });
+  try {
+    const restored = await clean.newPage();
+    await restored.goto(base + '/salesforce-zertifizierungstrainer/');
+    await restored.getByRole('button', { name: 'Foundations wählen' }).click();
+    await restored.locator('.active-path-banner').waitFor();
+    await settings(restored).click();
+    const before = JSON.parse(await exportSalesforceBackup(restored));
+    assert.deepEqual(before.learningProgress, []);
+    assert.deepEqual(before.activityLog, []);
+    await restored.locator('input[type=file]').setInputFiles({
+      name: 'salesforce-lernstand.json', mimeType: 'application/json', buffer: source,
+    });
+    await restored.getByRole('button', { name: 'Lernstand ersetzen' }).click();
+    await restored.getByText('Lernstand importiert.', { exact: true }).waitFor();
+    await restored.reload();
+    const after = JSON.parse(await exportSalesforceBackup(restored));
+    assert.deepEqual(after.learningProgress, original.learningProgress);
+    assert.deepEqual(after.activityLog, original.activityLog);
+  } finally {
+    await clean.close();
+  }
 }
 
 async function checkPortal(browser, base) {
@@ -91,12 +144,31 @@ async function checkPortal(browser, base) {
   }
   const appToggle = name => overview.locator('.kc-app', { has: b.getByRole('heading', { name, exact: true }) }).locator('.kc-toggle');
   await appToggle('IHK-Zertifizierungstrainer').click();
-  await appToggle('Salesforce-Zertifizierungstrainer').click();
   assert.equal(await appToggle('IHK-Zertifizierungstrainer').getAttribute('aria-expanded'), 'true');
-  assert.equal(await overview.getByText('folgt', { exact: true }).count(), 2);
   await overview.getByRole('link', { name: '7-Tage-Sprint' }).click();
   assert.match(b.url(), /\/zertifizierungstrainer\/index\.html$/);
   await b.goBack();
+  await start.waitFor();
+  await appToggle('Salesforce-Zertifizierungstrainer').click();
+  const salesforceLink = overview.getByRole('link', { name: 'Salesforce-Trainer öffnen' });
+  const salesforceSidebar = b.getByRole('link', { name: /Salesforce-Zertifizierungstrainer Foundations und Administrator/ });
+  assert.equal(await salesforceSidebar.getAttribute('href'), await salesforceLink.getAttribute('href'));
+  const requestedData = new Set();
+  b.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (path.includes('/salesforce-zertifizierungstrainer/data/')) requestedData.add(path.split('/').at(-1));
+  });
+  await salesforceLink.click();
+  await b.getByRole('heading', { name: 'Wähle deinen Lernpfad' }).waitFor();
+  assert.match(new URL(b.url()).pathname, /\/salesforce-zertifizierungstrainer\/index\.html$/);
+  await b.getByRole('button', { name: 'Foundations wählen' }).click();
+  await b.locator('.active-path-banner', { hasText: 'Foundations' }).waitFor();
+  assert.deepEqual([...requestedData].sort(), ['exam-domains.json', 'exams.json', 'learning-index.json', 'weekly-plan.json']);
+  await b.getByRole('link', { name: 'Lernen', exact: true }).click();
+  await b.locator('.item-card').first().waitFor();
+  assert.ok(requestedData.has('questions.json') && requestedData.has('reading-passages.json'));
+  await checkSalesforceBackup(browser, b, base);
+  await b.getByRole('link', { name: 'Zum Lernportal' }).click();
   await start.waitFor();
   await a.goto(base + '/#lektion=1.1.2');
   const search = b.getByRole('textbox', { name: 'Alle Inhalte durchsuchen' });
@@ -258,6 +330,13 @@ async function checkOffline(browser) {
   await open('Lernportal-offline.html');
   await page.locator('.portal-start-nav[aria-current=page]').waitFor();
   await page.getByRole('heading', { name: 'Startübersicht' }).waitFor();
+  const salesforceLocalUrl = 'http://127.0.0.1:8000/salesforce-zertifizierungstrainer/index.html';
+  const salesforceSidebar = page.getByRole('link', { name: /Salesforce-Zertifizierungstrainer.*lokalen Server/ });
+  assert.equal(await salesforceSidebar.getAttribute('href'), salesforceLocalUrl);
+  const salesforceCard = page.locator('.kc-app', { has: page.getByRole('heading', { name: 'Salesforce-Zertifizierungstrainer' }) });
+  await salesforceCard.getByRole('button', { name: 'Lernwege' }).click();
+  assert.equal(await salesforceCard.getByRole('link', { name: 'Salesforce-Trainer öffnen' }).getAttribute('href'), salesforceLocalUrl);
+  await salesforceCard.getByText(/python3 -m http\.server 8000/).waitFor();
   await openFirstLesson(page);
   assert.match(page.url(), /#lektion=1\.1\.1$/);
   await page.getByRole('link', { name: /Digital Sales Academy Batch 8/ }).click();
