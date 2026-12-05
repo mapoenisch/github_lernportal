@@ -111,6 +111,15 @@
 
   /* ---------- Hilfen ---------- */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const secureRandomBool = () => {
+    const c = window.crypto || globalThis.crypto;
+    if (c?.getRandomValues) {
+      const buf = new Uint32Array(1);
+      c.getRandomValues(buf);
+      return (buf[0] & 1) === 0;
+    }
+    return Date.now() % 2 === 0;
+  };
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
   function shuffle(a, seed) {
     const x = a.slice(); let s = seed || 1;
@@ -738,7 +747,7 @@
 <div class="tabs" role="tablist" aria-label="Bereiche">
   ${tabs.map(([k, l]) => `<button class="tab${view.tab === k ? ' is-on' : ''}" id="tab-${k}" role="tab" aria-controls="main" aria-selected="${view.tab === k}" tabindex="${view.tab === k ? '0' : '-1'}" data-action="tab" data-tab="${k}">${l}</button>`).join('')}
 </div>
-<main id="main" class="wrap" role="tabpanel" aria-labelledby="tab-${view.tab}">
+<main id="main" class="wrap" role="tabpanel" aria-labelledby="tab-${esc(view.tab)}">
   ${view.tab === 'fahrplan' || view.tab === 'bilanz' ? storageControls() : ''}
   ${view.tab === 'fahrplan' ? (r.mode === 'sprint' ? sprintBoard(r, A) : adaptiveBoard(r, A)) : ''}
   ${view.tab === 'begriffe' ? termsBoard(r, A) : ''}
@@ -1402,7 +1411,7 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
   }
   function makeFix(nr, pt) {
     const term = TERM.get(nr);
-    if (pt.conf) return { nr, type: 'tf', other: Math.random() < 0.5 ? nr : pt.conf };
+    if (pt.conf) return { nr, type: 'tf', other: secureRandomBool() ? nr : pt.conf };
     if (pt.res === 'teil' && pt.miss.length) return { nr, type: 'cloze', i: pt.miss[0] };
     const pool = term.conf.length ? term.conf.slice(0, 2) : TERMS.filter(x => x.cat === term.cat && x.nr !== nr).slice(0, 2).map(x => x.nr);
     while (pool.length < 2) pool.push(TERMS[(nr + pool.length * 17) % TERMS.length].nr);
@@ -1529,6 +1538,7 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
       return;
     }
     if (a === 'start') {
+      if (!MODES[b.dataset.mode]) return;
       const id = 'r' + (window.crypto?.randomUUID?.() || (() => {
         const c = window.crypto;
         if (c?.getRandomValues) {
@@ -1583,11 +1593,13 @@ ${canRetry ? '<p class="fine-ink">Die erneute Erklärung zählt als Übung. Den 
       return;
     }
     if (a === 'tab') {
-      if (view.tab !== b.dataset.tab) {
+      const nextTab = b.dataset.tab;
+      if (!['fahrplan', 'begriffe', 'luecken', 'bilanz'].includes(nextTab)) return;
+      if (view.tab !== nextTab) {
         view.confirm = null;
         pendingImport = null;
       }
-      view.tab = b.dataset.tab;
+      view.tab = nextTab;
       render();
       document.querySelector('.tab.is-on')?.focus();
       return;

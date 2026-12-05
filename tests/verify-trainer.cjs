@@ -182,9 +182,9 @@ assert.equal(local[key], undefined);
 assert.ok(local[key + '.zeitreise']);
 
 // Beide Wahr/Falsch-Varianten und die strengere Lückentextwertung.
-vm.runInContext('Math.random = () => 0.1', ctx);
+vm.runInContext('window.crypto = { getRandomValues: buf => { buf[0] = 0; return buf; } }', ctx);
 assert.equal(ZT.makeFix(39, { conf: 41 }).other, 39);
-vm.runInContext('Math.random = () => 0.9', ctx);
+vm.runInContext('window.crypto = { getRandomValues: buf => { buf[0] = 1; return buf; } }', ctx);
 assert.equal(ZT.makeFix(39, { conf: 41 }).other, 41);
 assert.equal(ZT.clozeMatches('Kundenbindung', 'kund'), false);
 assert.equal(ZT.clozeMatches('Management', 'ment'), false);
