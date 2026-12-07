@@ -114,6 +114,7 @@ smarketing-pipeline-infografik.html
 support.js
 zertifizierungstrainer/app.css
 zertifizierungstrainer/app.js
+zertifizierungstrainer/assets/ihk-logo.png
 zertifizierungstrainer/data.js
 zertifizierungstrainer/fonts.css
 zertifizierungstrainer/fonts/OFL.txt

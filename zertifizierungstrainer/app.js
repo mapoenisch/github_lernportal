@@ -714,6 +714,7 @@
   }
   function brand() {
     return `<a class="portal-link" href="../index.html"><span>Zum Lernportal</span>${ICON.go}</a>
+<img class="brand__logo" src="assets/ihk-logo.png" alt="IHK Akademie München und Oberbayern" width="80" height="80">
 <p class="brand__name">Zertifizierungstrainer</p>
 <p class="brand__sub">Digital Sales Management · ${TERMS.length} Begriffe</p>`;
   }
