@@ -3,6 +3,8 @@ DBA Lernportal (offline).html
 Lernportal-offline.html
 Lernportal-standalone.dc.html
 Lernportal.dc.html
+assets/apps/ihk-trainer-logo.png
+assets/apps/salesforce-trainer-logo.jpg
 assets/buyer-persona-canvas.webp
 assets/crm-icon.png
 assets/leadpilot-ad.webp
