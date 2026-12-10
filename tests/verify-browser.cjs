@@ -105,13 +105,25 @@ async function checkPortal(browser, base) {
   const a = await context.newPage();
   const b = await context.newPage();
   await Promise.all([a.goto(base), b.goto(base)]);
-  const start = b.getByRole('heading', { name: 'Startübersicht' });
+  const start = b.locator('.portal-start').getByRole('heading', { level: 1, name: 'Digital Sales Management', exact: true });
   const brand = b.getByRole('link', { name: /Digital Sales Academy Batch 8/ });
   await start.waitFor();
   const overview = b.locator('.portal-start');
+  assert.equal(await b.getByRole('textbox', { name: 'Alle Inhalte durchsuchen' }).getAttribute('placeholder'), 'Lerninhalte suchen');
   assert.deepEqual(await overview.locator('section').first().locator('strong').allTextContents(), ['Einführung Digital Sales', 'Spezialisierung digitale Sales Tools', 'IHK-Zertifizierung', 'Arbeitsmarktvorbereitung', 'Salesforce-Zertifizierung']);
-  assert.deepEqual(await overview.locator('h2').allTextContents(), ['Lernmodule', 'Praxis', 'Übersicht', 'Apps']);
+  assert.deepEqual(await overview.locator('h2').allTextContents(), ['Lernmodule', 'Praxis', 'Nachschlagen', 'Zertifizierungstraining']);
   assert.equal(await overview.getByText('Inhalte folgen', { exact: true }).count(), 1);
+  const progressPanel = overview.locator('.kc-progress');
+  assert.equal(await progressPanel.locator('p').textContent(), '0 von 124 Lektionen erledigt');
+  assert.equal(await progressPanel.locator('.kc-progress-track span').count(), 4);
+  const startHash = new URL(b.url()).hash;
+  const shortcuts = progressPanel.getByRole('navigation', { name: 'Bereiche der Startseite' });
+  for (const name of ['Praxis', 'Nachschlagen', 'Zertifizierungstraining']) {
+    await shortcuts.getByRole('link', { name, exact: true }).press('Enter');
+    const heading = overview.getByRole('heading', { name, exact: true });
+    assert.equal(await heading.evaluate(el => el === document.activeElement), true);
+    assert.equal(new URL(b.url()).hash, startHash);
+  }
   const row = name => overview.locator('.portal-start-row', { hasText: name }).first();
   const topic = name => overview.locator('.portal-start-topic', { hasText: name }).first();
   await row('Modul 1').click();
@@ -189,6 +201,7 @@ async function checkPortal(browser, base) {
   await b.getByRole('button', { name: /Als erledigt markiert$/ }).waitFor();
   await b.goBack();
   await start.waitFor();
+  assert.equal(await progressPanel.locator('p').textContent(), '2 von 124 Lektionen erledigt');
 
   await a.getByText('Lernstand sichern', { exact: true }).click();
   const [download] = await Promise.all([
@@ -329,7 +342,7 @@ async function checkOffline(browser) {
   const open = file => page.goto(pathToFileURL(resolve(root, file)).href);
   await open('Lernportal-offline.html');
   await page.locator('.portal-start-nav[aria-current=page]').waitFor();
-  await page.getByRole('heading', { name: 'Startübersicht' }).waitFor();
+  await page.locator('.portal-start').getByRole('heading', { level: 1, name: 'Digital Sales Management', exact: true }).waitFor();
   const salesforceLocalUrl = 'http://127.0.0.1:8000/salesforce-zertifizierungstrainer/index.html';
   const salesforceSidebar = page.getByRole('link', { name: /Salesforce-Zertifizierungstrainer.*lokalen Server/ });
   assert.equal(await salesforceSidebar.getAttribute('href'), salesforceLocalUrl);

@@ -147,7 +147,7 @@ function check(doc, quiz, label) {
     if(/\.(pptx|docx|xlsx|md)$/.test(b.href))assert.equal(portal.styleBlock(b,'#E4694B').onOpen,undefined,'Office must not open in iframe');
   }
   // Volltextsuche über Lektionen, HubSpot, Kompakt und Glossar.
-  assert.match(doc, /placeholder="Alle Inhalte durchsuchen …"/);
+  assert.match(doc, /aria-label="Alle Inhalte durchsuchen"/);
   assert.match(doc, /(onKeyDown|sc-camel-on-key-down)="\{\{ onSearchKey \}\}"/);
   assert.match(doc, /(onClick|sc-camel-on-click)="\{\{ r\.onClick \}\}"/);
   if (doc.includes('sc-camel-on-change="{{ onSearch }}"')) assert.ok(!doc.includes(' onClick="{{ onSearchClear }}"'), label + ': Bundle braucht sc-camel-Attribute');
