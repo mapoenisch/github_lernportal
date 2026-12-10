@@ -90,7 +90,6 @@
   .portal-start-body ul{list-style:none;margin:0;padding:0}
   .portal-start-topic{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--k-ink,var(--dba-ink-2));font:600 14px/1.35 'Public Sans',sans-serif;text-align:left;cursor:pointer}
   .portal-start-topic:hover{background:var(--tone-bg)}
-  .portal-start-topic .portal-start-chevron{width:18px;height:18px}
   .portal-start-code{flex:0 0 auto;min-width:34px;font:800 12px/1.35 'Archivo',sans-serif;color:var(--tone);font-variant-numeric:tabular-nums}
   .portal-start-code:empty{display:none}
   .portal-start-label{flex:1;min-width:0}
@@ -101,122 +100,123 @@
   .portal-start-leaf--pending{color:var(--dba-ink-muted)}
   .portal-start-badge{flex:0 0 auto;padding:5px 9px;border:1px solid var(--dba-line);border-radius:99px;background:var(--dba-white);font:700 12px/1 'Public Sans',sans-serif;color:var(--dba-ink-soft);white-space:nowrap}
   .portal-start-done{flex:0 0 auto;width:16px;height:16px;background:var(--tone);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
-  .portal-start-chevron{flex:0 0 auto;width:20px;height:20px;background:var(--tone);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
-  [aria-expanded="true"]>.portal-start-chevron{transform:rotate(180deg)}
-  .portal-start-icon{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:8px;color:var(--tone)}
-  .portal-start-icon::before{content:'';width:20px;height:20px;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
   .portal-start ::selection{background:var(--tone,var(--dba-coral-ink));color:#fff}
   @media (prefers-reduced-motion:reduce){.portal-start *,.portal-start *::before,.portal-start *::after{animation:none!important;transition:none!important}}
-  .portal-start.kc{--c-ground:#F6F4EE;--c-ink:#16181D;--c-soft:#585E6A;--c-green:#145C3E;--c-green-2:#1C7350;--c-green-pale:#DCEBE1;--c-blue:#234A7C;--c-blue-2:#2D5C98;--c-blue-pale:#DFE7F2;--c-plum:#6A456E;--c-plum-2:#7E5683;--c-coral:#E4694B;--c-coral-ink:#B4472D;--c-sand:#F4E6DC;
-    --tone:var(--c-green);--tone-bg:var(--c-green-pale);--tone-line:#BFDCC9;
-    min-height:100%;background:var(--c-ground);color:var(--c-ink)}
-  .kc-inner{max-width:1180px;margin:0 auto;padding:clamp(16px,2vw,24px) clamp(18px,4vw,40px) 32px}
-  .kc-intro{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
-  .kc h1{margin:0;font:900 clamp(28px,2.6vw,36px)/1 'Archivo',sans-serif;letter-spacing:-.03em}
-  .kc-lead{margin:0;max-width:72ch;font:500 14px/1.45 'Public Sans',sans-serif;color:var(--c-soft)}
-  .kc-sec{margin-top:12px}
-  .kc-sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin:0 2px 8px}
-  .kc h2{margin:0;font:800 17px/1.2 'Archivo',sans-serif;color:var(--c-ink)}
-  .kc-note{margin:0;font:600 13px/1.3 'Public Sans',sans-serif;color:var(--c-soft)}
-
-  .kc-apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-  .kc-app{position:relative;display:grid;gap:16px;min-width:0;padding:20px 22px;border-radius:20px;background:var(--c-ink);color:#fff;overflow:hidden;
-    --tone:#F4A58F;--tone-bg:rgba(255,255,255,.08);--tone-line:rgba(255,255,255,.16);--k-ink:#fff}
-  .kc-app[data-live="false"]{background:var(--c-sand);color:#4E2316;--tone:var(--c-coral-ink);--tone-bg:#EBD6C8;--tone-line:#E2C6B5;--k-ink:#4E2316}
-  .kc-app-main{display:grid;gap:16px;align-content:start;min-width:0}
-  .kc-app-head{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
-  .kc-app-logo{display:block;width:96px;height:96px;padding:8px;box-sizing:border-box;border-radius:18px;background:#FBF7F1;object-fit:contain}
-  .kc-app[data-app="sf"] .kc-app-logo{padding:0;border-radius:50%;object-fit:cover;background:none}
-  .kc-app-title{display:grid;gap:8px;min-width:0}
-  .kc-app h3{margin:0;font:800 clamp(17px,1.4vw,19px)/1.2 'Archivo',sans-serif;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
-  .kc-hero{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
-  .kc-hero-num{font:900 36px/.9 'Archivo',sans-serif;letter-spacing:-.04em;color:var(--c-coral);font-variant-numeric:tabular-nums}
-  .kc-app[data-live="false"] .kc-hero-num{color:var(--c-coral-ink)}
-  .kc-hero-label{font:700 15px/1.3 'Public Sans',sans-serif}
-  .kc-facts{display:grid;gap:4px;margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
-  .kc-facts>div{display:flex;align-items:baseline;gap:8px;min-width:0}
-  .kc-facts dd{margin:0;font:800 15px/1.35 'Archivo',sans-serif}
-  .kc-facts dt{font:500 14px/1.35 'Public Sans',sans-serif;opacity:.75}
-  .kc-toggle{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px 0 18px;border:0;border-radius:99px;background:var(--c-coral);color:var(--c-ink);font:800 14px/1 'Archivo',sans-serif;cursor:pointer;transition:background-color .15s ease,transform .15s ease;--tone:var(--c-ink)}
-  .kc-toggle:hover{background:#EE8268}
-  .kc-app[data-live="false"] .kc-toggle{background:#fff;color:#4E2316;--tone:#4E2316}
-  .kc-app[data-live="false"] .kc-toggle:hover{background:#FBF4EF}
-
-  .kc-app-body:empty{display:none}
-  .kc-modes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-  .kc-mode{display:grid;gap:6px;height:100%;box-sizing:border-box;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.08);color:inherit;text-decoration:none;transition:background-color .15s ease}
-  a.kc-mode:hover{background:rgba(255,255,255,.14)}
-  .kc-mode>strong{font:800 16px/1.25 'Archivo',sans-serif}
-  .kc-mode-text{font:500 13px/1.45 'Public Sans',sans-serif;opacity:.85}
-  .kc-mode-go{font:800 13px/1 'Archivo',sans-serif;color:#F4A58F}
-  .kc-app[data-live="false"] .kc-mode{background:#fff}
-  .kc-tag{justify-self:start;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.08);font:700 12px/1 'Public Sans',sans-serif}
-
-  .kc-strip{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .kc-strip>li{display:contents}
-  .kc-tile{order:0;position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;min-width:0;min-height:118px;box-sizing:border-box;padding:12px 14px 14px;border:0;border-radius:16px;
-    background:var(--f);color:#fff;font:inherit;text-align:left;cursor:pointer;hyphens:auto;-webkit-hyphens:auto;transition:background-color .18s ease,transform .18s ease}
-  button.kc-tile:hover{background:var(--f2)}
-  .kc-tile[aria-expanded="true"]{box-shadow:0 0 0 3px var(--c-ground),0 0 0 5px var(--f)}
-  .kc-tile .portal-start-chevron{position:absolute;top:12px;right:12px;background:#fff}
-  .kc-num{font:900 clamp(36px,3vw,44px)/.8 'Archivo',sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-  .kc-tile-text{display:grid;gap:4px;min-width:0}
-  .kc-tile-text>strong,.kc-title2{font:800 clamp(15px,1.25vw,17px)/1.18 'Archivo',sans-serif;overflow-wrap:break-word}
-  .kc-title2>span{display:block}
-  .kc-meta{font:500 13px/1.35 'Public Sans',sans-serif;color:rgba(255,255,255,.86);hyphens:manual;-webkit-hyphens:manual}
-  .kc-tile--s .kc-meta{min-height:2.7em}
-  .kc-tile--s .kc-meta>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .kc-bar{display:block;margin-top:auto;height:4px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
-  .kc-bar::after{content:'';display:block;height:100%;width:var(--p,0%);background:#fff;border-radius:inherit}
-  .kc-tile--pending{cursor:default;background:var(--fp);color:var(--fi)}
-  .kc-tile--pending .kc-num{color:transparent;-webkit-text-stroke:1.5px var(--fi);opacity:.55}
-  .kc-tile--pending .kc-meta{color:var(--fi)}
-  .kc-strip .portal-start-body{order:1;grid-column:1/-1}
-  .kc-strip .portal-start-body:empty{display:none}
-  .kc-strip .portal-start-body:not(:empty){padding:18px 18px 16px;border-radius:18px;background:var(--fp)}
-  .kc-drawer-title{margin:0 0 10px 10px;font:800 15px/1.3 'Archivo',sans-serif;color:var(--fi)}
-  .kc-strip .portal-start-body>ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 18px;align-items:start}
-  .kc-strip .portal-start-topic:hover,.kc-strip a.portal-start-leaf:hover{background:rgba(255,255,255,.7)}
-  .kc-strip .portal-start-leaves:not(:empty){border-left-color:rgba(0,0,0,.12)}
-  .kc-strip .portal-start-code{color:var(--fi)}
-  .kc-strip .portal-start-topic .portal-start-chevron,.kc-strip .portal-start-done{background:var(--fi)}
-
-  [data-field="green"]{--f:var(--c-green);--f2:var(--c-green-2);--fp:var(--c-green-pale);--fi:#0F4A31}
-  [data-field="blue"]{--f:var(--c-blue);--f2:var(--c-blue-2);--fp:var(--c-blue-pale);--fi:#1B3B63}
-  [data-field="plum"]{--f:var(--c-plum);--f2:var(--c-plum-2);--fp:#EDE2EC;--fi:#55355A}
-  .kc-pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
-  .kc-pair .kc-strip{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
-  .kc-tile--s{min-height:104px}
-  .kc-tile--s .portal-start-icon{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff}
-  .kc-tile--s.kc-tile--pending .portal-start-icon{background:rgba(255,255,255,.6);color:var(--fi)}
-  .kc-sub{margin:-4px 2px 8px;font:600 13px/1.3 'Public Sans',sans-serif;color:var(--c-soft)}
-
-  @media (max-width:860px){.kc-apps{grid-template-columns:minmax(0,1fr)}}
-  @media (max-width:1080px){.kc-pair{grid-template-columns:minmax(0,1fr)}}
-  @media (max-width:760px){
-    .kc-tile--s .kc-meta{min-height:0}
-    .kc-app-head{grid-template-columns:72px minmax(0,1fr);gap:14px}
-    .kc-app-logo{width:72px;height:72px;padding:6px}
-    .kc-strip,.kc-pair .kc-strip{grid-template-columns:minmax(0,1fr)!important}
-    .kc-strip>li{display:grid;gap:8px}
-    .kc-tile,.kc-tile--s{min-height:0;flex-direction:row;align-items:center;gap:14px;padding:14px 48px 14px 14px;justify-content:flex-start}
-    .kc-tile .portal-start-chevron{top:50%;margin-top:-10px}
-    .kc-num{font-size:44px;flex:0 0 44px}
-    .kc-bar{display:none}
-    .kc-strip .portal-start-body>ul{grid-template-columns:minmax(0,1fr)}
+  /* Startseite: Lernpfad */
+  .portal-header[data-start="true"]{background:#fcfdfc!important;border-color:#cad7d2!important;backdrop-filter:none!important}
+  .portal-header[data-start="true"] .portal-search input{background:#f4f7f5!important;border-color:#cad7d2!important;border-radius:8px!important}
+  .kc-brand{display:inline-flex;align-items:center;gap:12px;color:#1d2c2a}
+  .kc-brand-mark{display:none;place-items:center;width:40px;height:32px;border:1px solid #cad7d2;border-radius:8px;background:#e1efea;color:#1a5d56;font:600 13px 'Archivo',sans-serif}
+  .portal-start.kc{
+    --kc-ground:#f4f7f5;--kc-sheet:#fcfdfc;--kc-ink:#1d2c2a;--kc-body:#425552;
+    --kc-muted:#526361;--kc-line:#cad7d2;--kc-rule:#9fafaa;
+    --tone:#1a5d56;--tone-bg:#eaf3ef;--tone-line:var(--kc-line);
+    --k-ink:var(--kc-ink);--kc-tint:#e1efea;
+    min-height:100%;background:var(--kc-ground);color:var(--kc-ink);
+    font:400 15px/1.5 'Public Sans',sans-serif;font-variant-numeric:tabular-nums;
   }
-  .portal-start-icon[data-icon="cart"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.59,21.41Q5,20.83 5,20t0.59-1.41T7,18q0.83,0 1.41,0.59Q9,19.18 9,20T8.41,21.41Q7.83,22 7,22T5.59,21.41Zm10,0Q15,20.83 15,20t0.59-1.41T17,18t1.41,0.59Q19,19.18 19,20t-0.59,1.41T17,22t-1.41-0.59ZM6.15,6l2.4,5h7L18.3,6H6.15ZM5.2,4H19.95q0.57,0 0.88,0.51t0.02,1.04l-3.55,6.4q-0.27,0.5-0.74,0.78T15.55,13H8.1L7,15H19v2H7q-1.13,0-1.7-0.99q-0.58-0.99-0.05-1.96L6.6,11.6L3,4H1V2H4.25L5.2,4Zm3.35,7h7h-7Z'/%3E%3C/svg%3E")}
-  .portal-start-icon[data-icon="tools"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.48,21.91q-0.18-0.06-0.32-0.21l-5.1-5.1q-0.15-0.15-0.21-0.33T12.78,15.9t0.06-0.38t0.21-0.33l2.13-2.13q0.15-0.15 0.32-0.21t0.38-0.06t0.38,0.06t0.32,0.21l5.1,5.1q0.15,0.15 0.21,0.32t0.06,0.38t-0.06,0.38t-0.21,0.32L19.55,21.7q-0.15,0.15-0.32,0.21t-0.38,0.06t-0.38-0.06Zm0.38-2.31l0.73-0.73L15.9,15.2l-0.72,0.72l3.68,3.68ZM4.74,21.93Q4.55,21.85 4.4,21.7L2.3,19.6q-0.15-0.15-0.23-0.34T2,18.88T2.08,18.5T2.3,18.18l5.3-5.3H9.73l0.85-0.85L6.45,7.9H5.03L2,4.88L4.83,2.05L7.85,5.07V6.5l4.13,4.13l2.9-2.9L13.8,6.65l1.4-1.4H12.38l-0.7-0.7L15.23,1l0.7,0.7V4.52l1.4-1.4l3.55,3.55Q21.3,7.1 21.53,7.64q0.22,0.54 0.22,1.14q0,0.6-0.22,1.15q-0.23,0.55-0.65,0.97L18.75,8.77l-1.4,1.4L16.3,9.13L11.13,14.3v2.1l-5.3,5.3Q5.68,21.85 5.5,21.93Q5.33,22 5.13,22T4.74,21.93ZM5.13,19.6l4.25-4.25V14.63H8.65L4.4,18.88L5.13,19.6Zm0,0L4.4,18.88l0.38,0.35L5.13,19.6Zm13.73,0l0.73-0.73L18.85,19.6Z'/%3E%3C/svg%3E")}
-  .portal-start-icon[data-icon="license"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.88,12.13Q9,11.25 9,10T9.88,7.88T12,7t2.13,0.88T15,10t-0.88,2.13T12,13T9.88,12.13ZM6,23V15.28q-0.95-1.05-1.47-2.4Q4,11.52 4,10Q4,6.65 6.33,4.32T12,2t5.68,2.32T20,10q0,1.52-0.52,2.88T18,15.28V23l-6-2L6,23Zm10.25-8.75Q18,12.5 18,10T16.25,5.75T12,4T7.75,5.75T6,10t1.75,4.25T12,16t4.25-1.75ZM8,20.02L12,19l4,1.02v-3.1q-0.88,0.5-1.89,0.79T12,18T9.89,17.71Q8.88,17.43 8,16.93v3.1Zm4-1.55Z'/%3E%3C/svg%3E")}
-  .portal-start-icon[data-icon="cases"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3,22q-0.82,0-1.41-0.59T1,20V9H3V20H20v2H3Zm4-4q-0.82,0-1.41-0.59T5,16V5h5V3q0-0.83 0.59-1.41T12,1h4q0.82,0 1.41,0.59T18,3V5h5V16q0,0.82-0.59,1.41T21,18H7Zm0-2H21V7H7v9ZM12,5h4V3H12V5ZM7,16V7v9Z'/%3E%3C/svg%3E")}
-  .portal-start-icon[data-icon="school"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12,21L5,17.2v-6L1,9L12,3L23,9v8H21V10.1l-2,1.1v6L12,21Zm0-8.3L18.85,9L12,5.3L5.15,9L12,12.7Zm0,6.03l5-2.7V12.25L12,15L7,12.25v3.77l5,2.7Zm0-6.03Zm0,2.25Zm0,0Z'/%3E%3C/svg%3E")}
-  .portal-start-icon[data-icon="slides"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5,16.5l7-4.5l-7-4.5v9ZM5,21q-0.83,0-1.41-0.59T3,19V5Q3,4.17 3.59,3.59T5,3H19q0.83,0 1.41,0.59T21,5V19q0,0.82-0.59,1.41T19,21H5Zm0-2H19V5H5V19ZM5,5V19V5Z'/%3E%3C/svg%3E")}
-  .portal-start-icon[data-icon="cloud"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5,20q-2.27,0-3.89-1.57T1,14.58q0-1.95 1.18-3.47T5.25,9.15q0.63-2.3 2.5-3.72T12,4q2.93,0 4.96,2.04T19,11q1.73,0.2 2.86,1.49T23,15.5q0,1.88-1.31,3.19T18.5,20H6.5Zm0-2h12q1.05,0 1.78-0.73T21,15.5t-0.72-1.78T18.5,13H17V11q0-2.08-1.46-3.54T12,6Q9.93,6 8.46,7.46T7,11H6.5q-1.45,0-2.47,1.02T3,14.5t1.03,2.48T6.5,18ZM12,12Z'/%3E%3C/svg%3E")}
-  .portal-start-icon[data-icon="hub"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1.88,20.13Q1,19.25 1,18t0.88-2.13T4,15q0.23,0 0.44,0.04t0.41,0.09L8.9,9.55Q8.48,9.02 8.24,8.38Q8,7.72 8,7Q8,5.35 9.18,4.17T12,3t2.83,1.17T16,7q0,0.72-0.25,1.38Q15.5,9.02 15.08,9.55l4.08,5.58q0.2-0.05 0.41-0.09Q19.78,15 20,15q1.25,0 2.13,0.88T23,18t-0.88,2.13T20,21t-2.13-0.88T17,18q0-0.48 0.14-0.91q0.14-0.44 0.39-0.79l-4.05-5.58q-0.13,0.05-0.24,0.07T13,10.88v4.3q0.88,0.3 1.44,1.08T15,18q0,1.25-0.88,2.13T12,21T9.88,20.13T9,18q0-0.98 0.56-1.74T11,15.18v-4.3q-0.13-0.05-0.24-0.08t-0.24-0.07L6.48,16.3q0.25,0.35 0.39,0.79T7,18q0,1.25-0.88,2.13T4,21T1.88,20.13Zm2.84-1.41Q5,18.43 5,18T4.71,17.29T4,17T3.29,17.29T3,18t0.29,0.71T4,19t0.71-0.29ZM12,7Zm0.71,11.71Q13,18.43 13,18t-0.29-0.71T12,17t-0.71,0.29T11,18t0.29,0.71T12,19t0.71-0.29Zm8,0Q21,18.43 21,18t-0.29-0.71T20,17t-0.71,0.29T19,18t0.29,0.71T20,19q0.43,0 0.71-0.29ZM4,18Zm8,0Zm8,0ZM13.41,8.41Q14,7.82 14,7T13.41,5.59T12,5T10.59,5.59Q10,6.18 10,7t0.59,1.41T12,9t1.41-0.59Z'/%3E%3C/svg%3E")}
-  .portal-start-icon[data-icon="compress"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4,14V12H20v2H4Zm0-3V9H20v2H4Zm7,11V18.8L9.4,20.4L8,19l4-4l4,4l-1.4,1.4L13,18.85V22H11ZM12,8L8,4L9.4,2.6L11,4.2V1h2V4.2l1.6-1.6L16,4L12,8Z'/%3E%3C/svg%3E")}
-  .portal-start-icon[data-icon="list"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9,19V17H21v2H9Zm0-6V11H21v2H9ZM9,7V5H21V7H9ZM5,20q-0.83,0-1.41-0.59T3,18t0.59-1.41T5,16t1.41,0.59Q7,17.18 7,18T6.41,19.41T5,20Zm0-6q-0.83,0-1.41-0.59T3,12t0.59-1.41T5,10t1.41,0.59Q7,11.18 7,12T6.41,13.41T5,14ZM3.59,7.41Q3,6.82 3,6T3.59,4.59T5,4T6.41,4.59Q7,5.18 7,6T6.41,7.41T5,8T3.59,7.41Z'/%3E%3C/svg%3E")}
-  .portal-start-icon[data-icon="mind"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6,22V17.7q-1.42-1.3-2.21-3.04T3,11Q3,7.25 5.63,4.63T12,2q3.13,0 5.54,1.84q2.41,1.84 3.14,4.79l1.3,5.13q0.13,0.47-0.18,0.86T21,15H19v3q0,0.82-0.59,1.41T17,20H15v2H13V18h4V13h2.7L18.75,9.13q-0.57-2.28-2.45-3.7T12,4Q9.1,4 7.05,6.02T5,10.95q0,1.5 0.61,2.85t1.74,2.4L8,16.8V22H6Zm6.35-9ZM12,16q0.43,0 0.71-0.29T13,15t-0.29-0.71T12,14t-0.71,0.29T11,15t0.29,0.71T12,16Zm-0.75-3.2h1.53q0-0.63 0.16-1.01t0.66-0.94q0.45-0.5 0.88-1.01T14.9,8.5q0-1.05-0.81-1.78T12.08,6q-1,0-1.81,0.57T9.13,8.07L10.5,8.65q0.18-0.55 0.61-0.89q0.44-0.34 0.96-0.34q0.55,0 0.91,0.3T13.35,8.5q0,0.52-0.31,0.94T12.3,10.27q-0.5,0.53-0.78,1.05T11.25,12.8Z'/%3E%3C/svg%3E")}
-  .portal-start-chevron{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 15.4 6 9.4 7.4 8l4.6 4.6L16.6 8 18 9.4z'/%3E%3C/svg%3E")}
+  .kc-inner{max-width:1180px;margin:0 auto;padding:40px clamp(16px,4vw,48px) 48px}
+  .kc-intro{margin-bottom:28px}
+  .kc h1,.kc h2,.kc h3{margin:0;font:600 22px/1.15 'Archivo',sans-serif;color:var(--kc-ink)}
+  .kc h1{font-size:46px;letter-spacing:-.035em;text-wrap:balance}
+  .kc h2{letter-spacing:-.018em;scroll-margin-top:16px}
+  .kc h3{font-size:17px;overflow-wrap:anywhere;hyphens:auto}
+  .kc-lead{margin:8px 0 0;color:var(--kc-body)}
+  .kc-sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:12px}
+  .kc-note{margin:0;color:var(--kc-muted);font-size:13px}
+  .kc-module-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(186px,.8fr);gap:24px;align-items:start}
+  .kc-track,.kc-resources,.kc-apps,.kc-facts,.kc-modes{list-style:none;margin:0;padding:0}
+  .kc-track{position:relative;grid-column:1;grid-row:1}
+  .kc-track::before{content:'';position:absolute;top:24px;bottom:28px;left:15px;width:1px;background:var(--kc-rule)}
+  .kc-module-row,.kc-resource-row{
+    display:grid;align-items:center;width:100%;border:0;background:transparent;
+    color:var(--kc-ink);font:inherit;text-align:left;overflow-wrap:anywhere;
+  }
+  button.kc-module-row,button.kc-resource-row,.kc-toggle{cursor:pointer;transition:background-color 140ms ease-out}
+  button.kc-module-row:hover,button.kc-resource-row:hover,.kc-toggle:hover,.kc-mode:hover{background:var(--tone-bg)}
+  .kc-module-row{position:relative;grid-template-columns:32px minmax(0,1fr) max-content 12px;gap:12px;min-height:60px;padding:12px 8px 12px 0;border-radius:8px}
+  .kc .portal-start-chevron{
+    width:8px;height:8px;margin:0 2px 4px 0;border:solid var(--tone);border-width:0 1.5px 1.5px 0;
+    transform:rotate(45deg);justify-self:end;flex:none;transition:transform 140ms ease-out;
+  }
+  .kc [aria-expanded="true"]>.portal-start-chevron{transform:rotate(225deg);margin-bottom:-4px}
+  .kc-num{
+    display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--kc-rule);
+    border-radius:8px;background:var(--kc-sheet);color:var(--tone);font-size:13px;font-weight:600;
+  }
+  .kc-module-row[aria-current="step"] .kc-num{background:var(--tone);border-color:var(--tone);color:#fff}
+  .kc-module-row--pending .kc-num{border-style:dashed;background:var(--kc-ground);color:var(--kc-muted)}
+  .kc-module-row--pending .kc-name,.kc-resource-row--pending .kc-name{color:var(--kc-body)}
+  .kc-name{display:block;font:600 16px/1.25 'Archivo',sans-serif;hyphens:auto}
+  .kc-desc,.kc-meta{display:block;color:var(--kc-muted);font-size:13px}
+  .kc-desc{margin-top:4px;color:var(--kc-body)}
+  .kc-meta{white-space:nowrap}
+  .kc-progress{grid-column:2;grid-row:1;padding:16px;border:1px solid var(--kc-line);border-radius:12px;background:var(--kc-tint)}
+  .kc-progress h3{font:600 14px/1.35 'Public Sans',sans-serif}
+  .kc-progress p{margin:4px 0 8px;color:var(--kc-muted);font-size:13px}
+  .kc-progress-track{display:flex;gap:4px}
+  .kc-progress-track span{height:4px;min-width:4px;flex-basis:0;background:#a5bdb4;border-radius:2px;overflow:hidden}
+  .kc-progress-track span::after{content:'';display:block;height:100%;width:var(--p);background:var(--tone)}
+  .kc-shortcuts{display:grid;margin-top:16px;border-top:1px solid #a5bdb4}
+  .kc-shortcuts a{display:flex;align-items:center;min-height:40px;padding:4px 0;color:var(--tone);font-size:13px;text-underline-offset:.2em;overflow-wrap:anywhere}
+  .kc-shortcuts a+a{border-top:1px solid #a5bdb4}
+  .kc-pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin:28px 0}
+  .kc-resources{border-block:1px solid var(--kc-line)}
+  .kc-resources>li+li{border-top:1px solid var(--kc-line)}
+  .kc-resource-row{grid-template-columns:minmax(0,1fr) auto 12px;gap:8px;min-height:52px;padding:8px 12px}
+  .kc-resource-row .kc-desc{margin-top:2px}
+  .kc .portal-start-body:not(:empty){padding:8px 12px 12px;background:var(--kc-sheet);border-top:1px solid var(--kc-line)}
+  .kc .kc-track .portal-start-body:not(:empty){margin-left:44px}
+  .kc .portal-start-topic,.kc .portal-start-leaf{font-weight:500;overflow-wrap:anywhere}
+  .kc .portal-start-code{font-weight:600}
+  .kc-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .kc-app{min-width:0;padding:16px;border:1px solid var(--kc-line);border-radius:12px;background:var(--kc-sheet)}
+  .kc-app-head{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center}
+  .kc-app-logo{display:block;width:48px;height:48px;border-radius:8px;object-fit:contain}
+  .kc-app[data-app="sf"] .kc-app-logo{border-radius:50%}
+  .kc-hero{margin:4px 0 0;color:var(--kc-body);font-size:13px}
+  .kc-facts{display:flex;flex-wrap:wrap;gap:4px 12px;margin:12px 0;color:var(--kc-muted);font-size:13px}
+  .kc-toggle{
+    display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;
+    padding:4px 12px;border:1px solid var(--kc-line);border-radius:8px;background:transparent;
+    color:var(--tone);font:600 13px 'Public Sans',sans-serif;
+  }
+  .kc .kc-app-body:not(:empty){margin-top:12px;padding:4px 0 0}
+  .kc-modes>li+li{border-top:1px solid var(--kc-line)}
+  .kc-mode{display:block;min-height:44px;padding:8px 4px;color:var(--tone);overflow-wrap:anywhere;text-underline-offset:.2em;transition:background-color 140ms ease-out}
+  .kc-mode>strong{font-weight:600}
+  .kc-mode-text{display:block;margin-top:4px;color:var(--kc-body);font-size:13px}
+  .kc a.kc-mode{text-decoration:none}
+  .kc a.kc-mode:hover>strong{text-decoration:underline}
+  .kc :focus-visible{outline:2px solid var(--tone);outline-offset:2px}
+  @media (max-width:900px){
+    .portal-header[data-start="true"] .portal-crumb{display:flex!important;flex:0 0 auto!important}
+    .portal-header[data-start="true"] .kc-brand-mark{display:grid}
+    .portal-header[data-start="true"] .kc-brand-label{display:none}
+  }
+  @media (max-width:650px){
+    .kc-inner{padding-top:24px}
+    .kc h1{font-size:36px}
+    .kc-intro{margin-bottom:20px}
+    .kc-module-layout{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+    .kc-module-row{min-height:64px}
+    .kc-progress{padding:12px}
+    .kc-shortcuts{display:flex;flex-wrap:wrap;column-gap:12px;margin-top:12px}
+    .kc-shortcuts a+a{border-top:0}
+    .kc-pair,.kc-apps{grid-template-columns:minmax(0,1fr)}
+    .kc-pair{gap:20px}
+    .kc-apps{gap:12px}
+  }
+  @media (max-width:500px){
+    .portal-header[data-start="true"] .portal-crumb{display:none!important}
+    .kc h1{font-size:32px}
+    .kc-module-row{grid-template-columns:32px minmax(0,1fr) 12px;grid-template-rows:auto auto;gap:4px 8px}
+    .kc-num{grid-row:1 / 3}
+    .kc-module-row .kc-meta{grid-column:2}
+    .kc-module-row .portal-start-chevron{grid-column:3;grid-row:1 / 3}
+    .kc .kc-track .portal-start-body:not(:empty){margin-left:0}
+    .kc-resource-row{padding-inline:8px}
+  }
   .portal-start-done{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m9.55 18-5.7-5.7 1.43-1.42 4.27 4.27 9.17-9.17 1.43 1.42z'/%3E%3C/svg%3E")}
   .portal-section-toggle{width:100%;text-align:left}
   .portal-overlay{position:fixed;inset:0;z-index:100;background:rgba(15,17,22,.72);display:flex;align-items:center;justify-content:center;padding:28px}
@@ -442,10 +442,10 @@
           <sc-if value="{{ hasStorageNotice }}" hint-placeholder-val="{{ false }}">
             <p role="alert" style="margin:14px 0 0;padding:12px 14px;border:1px solid var(--dba-red-line);border-radius:12px;background:var(--dba-red-wash);color:var(--dba-red-ink);font:600 13px/1.5 'Public Sans',sans-serif">{{ storageNotice }}</p>
           </sc-if>
-    <header class="portal-header" style="flex:0 0 auto;display:flex;align-items:center;gap:18px;padding:0 34px;height:68px;background:rgba(245,244,240,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--dba-line);z-index:5">
+    <header class="portal-header" data-start="{{ isStart }}" style="flex:0 0 auto;display:flex;align-items:center;gap:18px;padding:0 34px;height:68px;background:rgba(245,244,240,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--dba-line);z-index:5">
       <button type="button" class="portal-menu" aria-expanded="{{ menuOpen }}" aria-controls="portal-nav" onClick="{{ onOpenMenu }}">Lektionen</button>
       <nav class="portal-crumb" aria-label="Aktueller Abschnitt" style="display:flex;align-items:center;gap:8px;font:600 13px/1 'Public Sans',sans-serif;color:var(--dba-ink-muted);min-width:0;flex:1">
-        <sc-if value="{{ isStart }}"><span aria-current="page" style="color:var(--dba-ink-2)">Startseite</span></sc-if>
+        <sc-if value="{{ isStart }}"><span class="kc-brand" aria-current="page"><span class="portal-sr-only">Startseite</span><span class="kc-brand-mark" aria-hidden="true">DBA</span><span class="kc-brand-label" aria-hidden="true">Startseite</span></span></sc-if>
         <sc-if value="{{ isNotStart }}" hint-placeholder-val="{{ true }}">
         <span style="flex:0 0 auto">{{ crumbModule }}</span>
         <span style="color:var(--dba-line-strong);flex:0 0 auto">/</span>
@@ -455,7 +455,7 @@
         </sc-if>
       </nav>
       <div class="portal-search" onKeyDown="{{ onSearchKey }}" style="position:relative;width:300px;max-width:40vw;flex:0 0 auto">
-        <input aria-label="Alle Inhalte durchsuchen" value="{{ query }}" onChange="{{ onSearch }}" placeholder="Alle Inhalte durchsuchen …" style="width:100%;height:40px;padding:0 36px 0 38px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);font:400 14px 'Public Sans',sans-serif;color:var(--dba-ink-2)" style-focus="border-color:var(--dba-teal)"/>
+        <input aria-label="Alle Inhalte durchsuchen" value="{{ query }}" onChange="{{ onSearch }}" placeholder="{{ searchPlaceholder }}" style="width:100%;height:40px;padding:0 36px 0 38px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);font:400 14px 'Public Sans',sans-serif;color:var(--dba-ink-2)" style-focus="border-color:var(--dba-teal)"/>
         <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dba-ink-muted);font-size:16px;pointer-events:none">⌕</span>
         <span class="portal-sr-only" role="status">{{ searchAnnouncement }}</span>
         <!-- BEGIN SUCHE -->
@@ -482,20 +482,35 @@
 
       <sc-if value="{{ isStart }}" hint-placeholder-val="{{ false }}">
         <div class="portal-start kc"><div class="kc-inner">
-          <div class="kc-intro"><h1>Startübersicht</h1>
-          <p class="kc-lead">{{ startSummary.lead }}</p></div>
+          <div class="kc-intro">
+            <h1>Digital Sales Management</h1>
+            <p class="kc-lead">Lernen, anwenden und für die Zertifizierung trainieren</p>
+          </div>
 
-          <section class="kc-sec" aria-labelledby="kc-mod-h">
-            <div class="kc-sec-head"><h2 id="kc-mod-h">Lernmodule</h2><p class="kc-note">{{ startSummary.doneLabel }}</p></div>
-            <ul class="kc-strip" data-field="green" style="{{ startModsGrid }}">
-              <sc-for list="{{ startMods }}" as="item"><li>
-                <sc-if value="{{ item.expandable }}">
-                  <button type="button" class="portal-start-row kc-tile" aria-expanded="{{ item.open }}" aria-controls="{{ item.bodyId }}" onClick="{{ item.onToggle }}">
-                    <span class="kc-num" aria-hidden="true">{{ item.num }}</span>
-                    <span class="kc-tile-text"><strong class="portal-sr-only">{{ item.title }}</strong><span class="kc-title2" aria-hidden="true"><span>{{ item.line1 }}</span><span>{{ item.line2 }}</span></span><span class="kc-meta">{{ item.label }} · {{ item.countLabel }}</span></span><span class="kc-bar" style="{{ item.meterStyle }}" aria-hidden="true"></span>
-                    <span class="portal-start-chevron" aria-hidden="true"></span>
-                  </button>
-                  <div class="portal-start-body" id="{{ item.bodyId }}"><sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}"><p class="kc-drawer-title">{{ item.label }} · {{ item.title }}</p><ul>
+          <section aria-labelledby="kc-mod-h">
+            <div class="kc-sec-head"><h2 id="kc-mod-h">Lernmodule</h2><p class="kc-note">{{ startSummary.availableLabel }}</p></div>
+            <div class="kc-module-layout">
+              <div class="kc-progress">
+                <h3>Lernfortschritt</h3>
+                <p>{{ startSummary.doneLabel }}</p>
+                <div class="kc-progress-track" aria-hidden="true">
+                  <sc-for list="{{ startProgressSegments }}" as="segment"><span style="{{ segment }}"></span></sc-for>
+                </div>
+                <nav class="kc-shortcuts" aria-label="Bereiche der Startseite">
+                  <a href="#kc-praxis-h" onClick="{{ onStartJump }}">Praxis</a>
+                  <a href="#kc-overview-h" onClick="{{ onStartJump }}">Nachschlagen</a>
+                  <a href="#kc-apps-h" onClick="{{ onStartJump }}">Zertifizierungstraining</a>
+                </nav>
+              </div>
+              <ol class="kc-track" role="list">
+                <sc-for list="{{ startMods }}" as="item"><li>
+                  <sc-if value="{{ item.expandable }}">
+                    <button type="button" class="portal-start-row kc-module-row" aria-current="{{ item.step }}" aria-expanded="{{ item.open }}" aria-controls="{{ item.bodyId }}" onClick="{{ item.onToggle }}">
+                      <span class="kc-num"><span class="portal-sr-only">Modul </span>{{ item.num }}</span>
+                      <span><strong class="kc-name">{{ item.title }}</strong><span class="kc-desc">{{ item.description }}</span></span>
+                      <span class="kc-meta">{{ item.countLabel }}</span><span class="portal-start-chevron" aria-hidden="true"></span>
+                    </button>
+                  <div class="portal-start-body" id="{{ item.bodyId }}"><sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}"><ul>
   <sc-for list="{{ item.kids }}" as="kid" hint-placeholder-count="3">
     <li>
       <sc-if value="{{ kid.isTopic }}" hint-placeholder-val="{{ true }}">
@@ -517,26 +532,27 @@
   </sc-for>
 </ul></sc-if></div>
                 </sc-if>
-                <sc-if value="{{ item.pending }}">
-                  <div class="portal-start-row kc-tile kc-tile--pending">
-                    <span class="kc-num" aria-hidden="true">{{ item.num }}</span>
-                    <span class="kc-tile-text"><strong class="portal-sr-only">{{ item.title }}</strong><span class="kc-title2" aria-hidden="true"><span>{{ item.line1 }}</span><span>{{ item.line2 }}</span></span><span class="kc-meta">{{ item.label }} · folgt</span></span>
-                  </div>
-                </sc-if>
-              </li></sc-for>
-            </ul>
+                  <sc-if value="{{ item.pending }}">
+                    <div class="portal-start-row kc-module-row kc-module-row--pending">
+                      <span class="kc-num"><span class="portal-sr-only">Modul </span>{{ item.num }}</span>
+                      <strong class="kc-name">{{ item.title }}</strong>
+                      <span class="kc-meta">Folgt</span>
+                    </div>
+                  </sc-if>
+                </li></sc-for>
+              </ol>
+            </div>
           </section>
 
-          <div class="kc-sec kc-pair">
+          <div class="kc-pair">
             <section aria-labelledby="kc-praxis-h">
-              <div class="kc-sec-head"><h2 id="kc-praxis-h">Praxis</h2></div>
-              <ul class="kc-strip" data-field="blue" style="--n:3"><sc-for list="{{ startPraxisFlat }}" as="item"><li><sc-if value="{{ item.expandable }}">
-  <button type="button" class="portal-start-row kc-tile kc-tile--s" aria-expanded="{{ item.open }}" aria-controls="{{ item.bodyId }}" onClick="{{ item.onToggle }}">
-    <span class="portal-start-icon" data-icon="{{ item.icon }}" aria-hidden="true"></span>
-    <span class="kc-tile-text"><strong>{{ item.label }}</strong><span class="kc-meta"><span>{{ item.title }}</span><span>{{ item.countLabel }}</span></span></span>
-    <span class="portal-start-chevron" aria-hidden="true"></span>
+              <div class="kc-sec-head"><h2 id="kc-praxis-h" tabindex="-1">Praxis</h2></div>
+              <ul class="kc-resources" role="list"><sc-for list="{{ startPraxis }}" as="item"><li><sc-if value="{{ item.expandable }}">
+  <button type="button" class="portal-start-row kc-resource-row" aria-expanded="{{ item.open }}" aria-controls="{{ item.bodyId }}" onClick="{{ item.onToggle }}">
+    <span><strong class="kc-name">{{ item.label }}</strong><span class="kc-desc">{{ item.title }}</span></span>
+    <span class="kc-meta">{{ item.countLabel }}</span><span class="portal-start-chevron" aria-hidden="true"></span>
   </button>
-  <div class="portal-start-body" id="{{ item.bodyId }}"><sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}"><p class="kc-drawer-title">{{ item.label }} · {{ item.title }}</p><ul>
+  <div class="portal-start-body" id="{{ item.bodyId }}"><sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}"><ul>
   <sc-for list="{{ item.kids }}" as="kid" hint-placeholder-count="3">
     <li>
       <sc-if value="{{ kid.isTopic }}" hint-placeholder-val="{{ true }}">
@@ -559,21 +575,19 @@
 </ul></sc-if></div>
 </sc-if>
 <sc-if value="{{ item.pending }}">
-  <div class="portal-start-row kc-tile kc-tile--s kc-tile--pending">
-    <span class="portal-start-icon" data-icon="{{ item.icon }}" aria-hidden="true"></span>
-    <span class="kc-tile-text"><strong>{{ item.label }}</strong><span class="kc-meta">Inhalte folgen</span></span>
+  <div class="portal-start-row kc-resource-row kc-resource-row--pending">
+    <span><strong class="kc-name">{{ item.label }}</strong><span class="kc-desc">{{ item.title }}</span></span>
   </div>
 </sc-if></li></sc-for></ul>
             </section>
             <section aria-labelledby="kc-overview-h">
-              <div class="kc-sec-head"><h2 id="kc-overview-h">Übersicht</h2></div>
-              <ul class="kc-strip" data-field="plum" style="--n:2"><sc-for list="{{ startOverview }}" as="item"><li><sc-if value="{{ item.expandable }}">
-  <button type="button" class="portal-start-row kc-tile kc-tile--s" aria-expanded="{{ item.open }}" aria-controls="{{ item.bodyId }}" onClick="{{ item.onToggle }}">
-    <span class="portal-start-icon" data-icon="{{ item.icon }}" aria-hidden="true"></span>
-    <span class="kc-tile-text"><strong>{{ item.label }}</strong><span class="kc-meta"><span>{{ item.title }}</span><span>{{ item.countLabel }}</span></span></span>
-    <span class="portal-start-chevron" aria-hidden="true"></span>
+              <div class="kc-sec-head"><h2 id="kc-overview-h" tabindex="-1">Nachschlagen</h2></div>
+              <ul class="kc-resources" role="list"><sc-for list="{{ startOverview }}" as="item"><li><sc-if value="{{ item.expandable }}">
+  <button type="button" class="portal-start-row kc-resource-row" aria-expanded="{{ item.open }}" aria-controls="{{ item.bodyId }}" onClick="{{ item.onToggle }}">
+    <span><strong class="kc-name">{{ item.label }}</strong><span class="kc-desc">{{ item.title }}</span></span>
+    <span class="kc-meta">{{ item.countLabel }}</span><span class="portal-start-chevron" aria-hidden="true"></span>
   </button>
-  <div class="portal-start-body" id="{{ item.bodyId }}"><sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}"><p class="kc-drawer-title">{{ item.label }} · {{ item.title }}</p><ul>
+  <div class="portal-start-body" id="{{ item.bodyId }}"><sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}"><ul>
   <sc-for list="{{ item.kids }}" as="kid" hint-placeholder-count="3">
     <li>
       <sc-if value="{{ kid.isTopic }}" hint-placeholder-val="{{ true }}">
@@ -596,32 +610,29 @@
 </ul></sc-if></div>
 </sc-if>
 <sc-if value="{{ item.pending }}">
-  <div class="portal-start-row kc-tile kc-tile--s kc-tile--pending">
-    <span class="portal-start-icon" data-icon="{{ item.icon }}" aria-hidden="true"></span>
-    <span class="kc-tile-text"><strong>{{ item.label }}</strong><span class="kc-meta">Inhalte folgen</span></span>
+  <div class="portal-start-row kc-resource-row kc-resource-row--pending">
+    <span><strong class="kc-name">{{ item.label }}</strong><span class="kc-desc">{{ item.title }}</span></span>
   </div>
 </sc-if></li></sc-for></ul>
             </section>
           </div>
 
-          <section class="kc-sec" aria-labelledby="kc-apps-h">
-            <div class="kc-sec-head"><h2 id="kc-apps-h">Apps</h2><p class="kc-note">Trainieren für die Zertifizierung</p></div>
-            <ul class="kc-apps">
+          <section aria-labelledby="kc-apps-h">
+            <div class="kc-sec-head"><h2 id="kc-apps-h" tabindex="-1">Zertifizierungstraining</h2></div>
+            <ul class="kc-apps" role="list">
               <sc-for list="{{ startApps }}" as="app">
-                <li class="kc-app" data-live="{{ app.live }}" data-app="{{ app.key }}">
-                  <div class="kc-app-main">
-                    <div class="kc-app-head">
-                      <img class="kc-app-logo" src="{{ app.logo }}" alt="" width="88" height="88" decoding="async">
-                      <div class="kc-app-title">
-                        <h3>{{ app.label }}</h3>
-                        <p class="kc-hero"><span class="kc-hero-num">{{ app.hero }}</span> <span class="kc-hero-label">{{ app.heroLabel }}</span></p>
-                      </div>
+                <li class="kc-app" data-app="{{ app.key }}">
+                  <div class="kc-app-head">
+                    <img class="kc-app-logo" src="{{ app.logo }}" alt="" width="48" height="48" decoding="async">
+                    <div>
+                      <h3>{{ app.label }}</h3>
+                      <p class="kc-hero">{{ app.description }}</p>
                     </div>
-                    <dl class="kc-facts"><sc-for list="{{ app.facts }}" as="f"><div><dd>{{ f.value }}</dd><dt>{{ f.label }}</dt></div></sc-for></dl>
-                    <button type="button" class="kc-toggle" aria-expanded="{{ app.open }}" aria-controls="{{ app.bodyId }}" onClick="{{ app.onToggle }}">{{ app.toggleLabel }}<span class="portal-start-chevron" aria-hidden="true"></span></button>
                   </div>
+                  <ul class="kc-facts" role="list"><sc-for list="{{ app.facts }}" as="fact"><li>{{ fact }}</li></sc-for></ul>
+                  <button type="button" class="kc-toggle" aria-label="{{ app.toggleLabel }}" aria-expanded="{{ app.open }}" aria-controls="{{ app.bodyId }}" onClick="{{ app.onToggle }}">Lernwege<span class="portal-start-chevron" aria-hidden="true"></span></button>
                   <div class="portal-start-body kc-app-body" id="{{ app.bodyId }}"><sc-if value="{{ app.open }}"><ul class="kc-modes">
-                    <sc-for list="{{ app.modes }}" as="m"><li><a class="kc-mode" href="{{ m.href }}"><strong>{{ m.title }}</strong><span class="kc-mode-text">{{ m.text }}</span><span class="kc-mode-go">Öffnen</span></a></li></sc-for>
+                    <sc-for list="{{ app.modes }}" as="m"><li><a class="kc-mode" href="{{ m.href }}"><strong>{{ m.title }}</strong><span class="kc-mode-text">{{ m.text }}</span></a></li></sc-for>
                   </ul></sc-if></div>
                 </li>
               </sc-for>
@@ -1920,71 +1931,53 @@ class Component extends DCLogic {
     const asLeaf = leaf => ({ ...leaf, isLeaf:true });
     const disclosure = key => ({ key, open: !!startOpen[key], bodyId: 'start-' + key, onToggle: () => toggleStart(key) });
     const startTopic = (key, code, title, leaves) => ({ ...disclosure(key), isTopic:true, code, title, leaves });
-    const startSection = (key, icon, label, title, kids) => ({ ...disclosure(key), expandable:true, icon, label, title, kids });
-    const pendingSection = (icon, label, title) => ({ pending:true, icon, label, title });
-    const modSection = (id, icon) => {
-      const mod = this.CURR.find(m => m.id === id);
-      return startSection(mod.id, icon, mod.label, mod.title, mod.groups.map(g =>
-        startTopic(mod.id + '-' + g.code, g.code, g.title, g.lessons.map(l => lessonLeaf(l.id, l.id, l.title)))));
-    };
+    const startSection = (key, label, title, kids, countLabel) => ({ ...disclosure(key), expandable:true, label, title, kids, countLabel });
     const glossarySection = this.COMPACT.find(g => g.glossary);
-    const startGroup = (tone, title, blocks) => ({ tone, title, headingId: 'portal-start-' + tone, blocks: blocks.map(b => ({ ...b, hasLabel: !!b.label })) });
-    const startMod = (id, icon) => {
+    const startMod = (id, num, description) => {
       const mod = this.CURR.find(m => m.id === id);
-      let total = 0, done = 0;
-      mod.groups.forEach(g => g.lessons.forEach(l => { total++; if (startDone[l.id]) done++; }));
-      const pct = total ? Math.round(done / total * 100) : 0;
-      return { ...modSection(id, icon), num: (mod.label.match(/\d+/) || [''])[0], weeks: mod.weeks || '–',
-        total, done, pct, topics: mod.groups.length,
-        countLabel: total + ' Lektionen', topicLabel: mod.groups.length + ' Themen', metaLabel: [mod.label, mod.weeks, mod.groups.length + ' Themen'].filter(Boolean).join(' · '), doneLabel: done + ' von ' + total,
-        statusLabel: total && done === total ? 'abgeschlossen' : (done ? 'läuft' : 'offen'),
-        meterStyle: { '--p': pct + '%' }, weightStyle: { '--w': String(total) } };
+      const lessons = mod.groups.flatMap(group => group.lessons);
+      const done = lessons.filter(lesson => startDone[lesson.id]).length;
+      const kids = mod.groups.map(group => startTopic(mod.id + '-' + group.code, group.code, group.title,
+        group.lessons.map(lesson => lessonLeaf(lesson.id, lesson.id, lesson.title))));
+      return { ...startSection(id, mod.label, mod.title, kids, lessons.length + ' Lektionen'), num, description, total: lessons.length, done };
     };
-    const pendingMod = (num, icon, title) => ({ ...pendingSection(icon, 'Modul ' + num, title), num, weeks: '–',
-      countLabel: 'Inhalte folgen', topicLabel: 'Inhalte folgen', metaLabel: 'Modul ' + num + ' · Inhalte folgen', doneLabel: '–', statusLabel: 'folgt', weightStyle: { '--w': '9' } });
+    const pendingMod = (num, title) => ({ pending:true, num, title });
     const startMods = [
-      startMod('m1', 'cart'), startMod('m2', 'tools'), this.CURR.some(m => m.id === 'm3') ? startMod('m3', 'license') : pendingMod('3', 'license', 'IHK-Zertifizierung'),
-      startMod('m4', 'cases'), pendingMod('5', 'school', 'Salesforce-Zertifizierung'),
+      startMod('m1', '1', 'Orientierung, Verkaufspsychologie und digitale Tools'),
+      startMod('m2', '2', 'Ansprache, Leadmanagement und Kunden-Pitch'),
+      this.CURR.some(m => m.id === 'm3') ? startMod('m3', '3', 'Produkt, Zielgruppe und Präsentation') : pendingMod('3', 'IHK-Zertifizierung'),
+      startMod('m4', '4', 'Lebenslauf, Sales-Karriere und Interview'),
+      pendingMod('5', 'Salesforce-Zertifizierung'),
     ];
-    // Kacheltitel immer zweizeilig: an Leerzeichen oder Bindestrich möglichst mittig umbrechen
-    const titleBreaks = { 'Arbeitsmarktvorbereitung': ['Arbeitsmarkt-', 'vorbereitung'] };
-    const twoLines = (t) => {
-      if (titleBreaks[t]) return titleBreaks[t];
-      let best = [t, ' '], score = Infinity;
-      for (let i = 1; i < t.length; i++) {
-        const split = t[i] === ' ' ? [t.slice(0, i), t.slice(i + 1)] : (t[i - 1] === '-' ? [t.slice(0, i), t.slice(i)] : null);
-        if (split && Math.max(split[0].length, split[1].length) < score) { score = Math.max(split[0].length, split[1].length); best = split; }
-      }
-      return best;
-    };
-    startMods.forEach(m => { [m.line1, m.line2] = twoLines(m.title); });
-    const startModsGrid = { gridTemplateColumns: 'repeat(' + startMods.length + ',minmax(0,1fr))' };
     const liveMods = startMods.filter(m => m.expandable);
+    const nextModule = liveMods.find(m => m.done < m.total);
+    if (nextModule) nextModule.step = 'step';
     const sumTotal = liveMods.reduce((n, m) => n + m.total, 0);
     const sumDone = liveMods.reduce((n, m) => n + m.done, 0);
-    const startSummary = { total: sumTotal, done: sumDone, doneLabel: sumDone + ' von ' + sumTotal + ' Lektionen erledigt',
-      lead: liveMods.length + ' Module mit ' + sumTotal + ' Lektionen, dazu Praxisprojekt, HubSpot, Kompaktwissen und Glossar.',
-      meterStyle: { '--p': (sumTotal ? Math.round(sumDone / sumTotal * 100) : 0) + '%' } };
-    const withCount = (item, count, weight) => ({ ...item, countLabel: count, weightStyle: { '--w': String(weight) } });
+    const startSummary = { availableLabel: liveMods.length + ' verfügbar', doneLabel: sumDone + ' von ' + sumTotal + ' Lektionen erledigt' };
+    const startProgressSegments = liveMods.map(m => ({ flexGrow: m.total, '--p': (m.total ? m.done / m.total * 100 : 0) + '%' }));
+    const onStartJump = event => {
+      if (!plainClick(event)) return;
+      const heading = document.getElementById(event.currentTarget.hash.slice(1));
+      if (!heading) return;
+      event.preventDefault();
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
     const startPraxis = [
-      { label: 'Unternehmensprojekt', items: [
-        withCount(startSection('projekt', 'slides', 'Praxisprojekt', 'Ein fiktives Unternehmen', [
-          asLeaf(lessonLeaf('projekt', '', 'Meine Geschäftsidee - Entwicklung')),
-          asLeaf(lessonLeaf('dashboard', '', 'Unternehmensdashboard')),
-          asLeaf(lessonLeaf('landingpage', '', 'Landingpage')),
-        ]), '3 Bausteine', 8),
-      ] },
-      { label: 'Arbeiten im CRM', items: [
-        withCount(startSection('hubspot', 'hub', 'HubSpot', 'TaskSheets & Lösungen', this.HUB.map(h => asLeaf(lessonLeaf(h.id, h.code, h.title)))), this.HUB.length + ' TaskSheets', 15),
-        withCount(pendingSection('cloud', 'Salesforce', 'Inhalte folgen'), 'folgt', 7),
-      ] },
+      startSection('projekt', 'Praxisprojekt', 'Ein fiktives Unternehmen', [
+        asLeaf(lessonLeaf('projekt', '', 'Meine Geschäftsidee - Entwicklung')),
+        asLeaf(lessonLeaf('dashboard', '', 'Unternehmensdashboard')),
+        asLeaf(lessonLeaf('landingpage', '', 'Landingpage')),
+      ], '3 Bausteine'),
+      startSection('hubspot', 'HubSpot', 'TaskSheets & Lösungen', this.HUB.map(h => asLeaf(lessonLeaf(h.id, h.code, h.title))), this.HUB.length + ' TaskSheets'),
+      { pending:true, label:'Salesforce', title:'Inhalte folgen' },
     ];
-    const startPraxisFlat = startPraxis.flatMap(b => b.items);
     const compactTopics = this.COMPACT.filter(g => !g.glossary);
     const startOverview = [
-      withCount(startSection('kompakt', 'compress', 'Kompakt', 'Inhalte in der Übersicht', compactTopics.map(g =>
-        startTopic('kompakt-' + g.id, g.code, g.title, g.subs.map((t, si) => compactLeaf(g.id, si, t))))), compactTopics.length + ' Themen', 17),
-      withCount(startSection('glossar', 'list', 'Glossar', 'Begriffe nachschlagen', (glossarySection ? glossarySection.subs : []).map((t, si) => asLeaf(compactLeaf(glossarySection.id, si, t)))), 'A\u2060–\u2060Z', 8),
+      startSection('kompakt', 'Kompakt', 'Kursinhalte im Überblick', compactTopics.map(g =>
+        startTopic('kompakt-' + g.id, g.code, g.title, g.subs.map((t, si) => compactLeaf(g.id, si, t)))), compactTopics.length + ' Themen'),
+      startSection('glossar', 'Glossar', 'Begriffe nachschlagen', (glossarySection ? glossarySection.subs : []).map((t, si) => asLeaf(compactLeaf(glossarySection.id, si, t))), 'A\u2060–\u2060Z'),
     ];
     const trainerHref = 'zertifizierungstrainer/index.html';
     const salesforceLocalStart = typeof location !== 'undefined' && location.protocol === 'file:';
@@ -1994,24 +1987,20 @@ class Component extends DCLogic {
       { href: salesforceTrainerHref, label: 'Salesforce-Zertifizierungstrainer',
         description: salesforceLocalStart ? 'Öffnet über den lokalen Server' : 'Foundations und Administrator' },
     ];
-    const cells = (n, lit) => Array.from({ length: n }, (_, i) => ({ style: { '--i': String(i) }, lit: i < lit }));
-    const days = (n, per) => Array.from({ length: n }, (_, i) => ({ slots: Array.from({ length: per }, () => ({})), weekStart: i % 7 === 0 && i > 0 }));
     const startApps = [
       { ...disclosure('ihk-trainer'), key: 'ihk', label: 'IHK-Zertifizierungstrainer',
         logo: this.resolveAsset('assets/apps/ihk-trainer-logo.png'),
-        live: true, toggleLabel: 'Lernwege',
-        hero: '139', heroLabel: 'Pflichtbegriffe',
-        facts: [{ value: '141', label: 'Glossarfragen' }, { value: '2', label: 'Lernwege' }],
+        toggleLabel: 'Lernwege für den IHK-Zertifizierungstrainer',
+        description: '139 Pflichtbegriffe', facts: ['141 Glossarfragen', '2 Lernwege'],
         modes: [
-          { title: '7-Tage-Sprint', text: '14 feste Lektionen, Zweitcheck zwei Tage nach dem ersten Abruf', href: trainerHref, days: days(7, 2), dayLabel: '7 Tage · 2 Lektionen pro Tag' },
-          { title: '3-Wochen-Kurs', text: 'Der Plan folgt deinem Lernstand, zwei Lernfenster pro Tag', href: trainerHref, days: days(21, 2), dayLabel: '21 Tage · 2 Lernfenster pro Tag' },
+          { title: '7-Tage-Sprint', text: '14 feste Lektionen, Zweitcheck zwei Tage nach dem ersten Abruf', href: trainerHref },
+          { title: '3-Wochen-Kurs', text: 'Der Plan folgt deinem Lernstand, zwei Lernfenster pro Tag', href: trainerHref },
         ],
       },
       { ...disclosure('sf-trainer'), key: 'sf', label: 'Salesforce-Zertifizierungstrainer',
         logo: this.resolveAsset('assets/apps/salesforce-trainer-logo.jpg'),
-        live: true, toggleLabel: 'Lernwege',
-        hero: '12', heroLabel: 'Wochen Lernplan',
-        facts: [{ value: 'Foundations', label: 'Platform-Zertifikat' }, { value: 'Administrator', label: 'Platform-Zertifikat' }],
+        toggleLabel: 'Lernwege für den Salesforce-Zertifizierungstrainer',
+        description: '12 Wochen Lernplan', facts: ['Platform Foundations', 'Platform Administrator'],
         modes: [
           { title: 'Salesforce-Trainer öffnen',
             text: salesforceLocalStart
@@ -2121,7 +2110,8 @@ class Component extends DCLogic {
 
     return {
       modules, hubLessons, showProgress,
-      isStart, isNotStart: !isStart, startMods, startModsGrid, startSummary, startPraxis, startPraxisFlat, startOverview, startApps, trainerLinks,
+      isStart, isNotStart: !isStart, startMods, startSummary, startProgressSegments, onStartJump, startPraxis, startOverview, startApps, trainerLinks,
+      searchPlaceholder: isStart ? 'Lerninhalte suchen' : 'Alle Inhalte durchsuchen …',
       startCurrent: isStart ? 'page' : undefined,
       onStart: event => this.followPortalLink(event, 'start'),
       menuOpen: this.state.menuOpen,
