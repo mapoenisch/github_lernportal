@@ -196,6 +196,7 @@ Radien nur aus der Skala: 4 px (Icons, Treffer-Markierung), 6 px (Häkchen, klei
 ## Do's and Don'ts
 
 - **Do:** Farben über `var(--dba-…)` setzen; neue Kombinationen vorher auf 4,5:1 prüfen.
-- **Do:** `prefers-reduced-motion` respektieren (Übergänge aus, Zustandswechsel bleiben sichtbar).
+- **Do:** `prefers-reduced-motion` respektieren: Bewegungs-Übergänge aus, Farb- und Zustandswechsel bleiben sichtbar.
+- **Do:** Kicker/Eyebrow-Labels über Überschriften sind ein bewusstes Editoral-Muster des Portals – der Detector-Hinweis „kicker above heading“ ist hier erwartet.
 - **Don't:** `coral` oder Grautöne heller als `ink-muted` als Text auf Papier.
 - **Don't:** Gestaltung des Zertifizierungstrainers ins Portal übernehmen oder umgekehrt.

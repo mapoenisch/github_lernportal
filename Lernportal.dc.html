@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>DBA Lernportal</title>
+<meta name="description" content="Lernportal für Digital Sales Management – Lektionen, Glossar und Zertifizierungstraining für DBA Batch 8.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2322707B%27/%3E%3Ctext x=%2716%27 y=%2720%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27700%27 font-size=%2711%27 fill=%27white%27%3EDBA%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./assets/vendor/react-18.3.1.min.js"></script>
@@ -53,13 +54,13 @@
     --dba-rose:#963F51;--dba-rose-wash:#F7EDEF;--dba-rose-tint:#F1DEE2;--dba-rose-line:#EAD3D8;
     --dba-slate:#33415C;--dba-slate-deep:#2A374E;--dba-slate-light:#A9B6D4;--dba-slate-pale:#C3CBDD;--dba-slate-wash:#EEF1F6;--dba-slate-line:#D7DEE9;
     --dba-crm:#FF5C35;--dba-trainer-yellow:#FFD400;--dba-trainer-ink:#111111;
+    --ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
   }
   *{box-sizing:border-box}
   .portal-search input::placeholder{color:var(--dba-ink-muted);opacity:1}
   .portal-search input:focus-visible{outline:2px solid var(--dba-teal);outline-offset:2px;border-color:var(--dba-teal)}
   .portal-backup summary{cursor:pointer;min-height:32px;display:flex;align-items:center;font:600 13px/1.3 'Public Sans',sans-serif;color:var(--dba-side-strong)}
   .portal-backup button{min-height:32px;padding:6px 14px;margin-top:6px;border:1px solid rgba(255,255,255,.22);border-radius:8px;background:transparent;color:var(--dba-side-strong);font:600 13px/1 'Public Sans',sans-serif;cursor:pointer}
-  .portal-backup button:hover{background:rgba(255,255,255,.08)}
   .portal-backup label{font:500 13px/1.4 'Public Sans',sans-serif;color:var(--dba-side-text)}
   .portal-backup input[type=file]{margin-top:6px;min-height:32px;font:500 13px/1.4 'Public Sans',sans-serif;color:var(--dba-side-text)}
   .portal-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -86,41 +87,39 @@
   .portal-sidebar :focus-visible,.portal-overlay :focus-visible{outline-color:var(--dba-teal-light)}
   .portal-brand{display:flex;align-items:center;gap:12px;text-decoration:none;border-radius:8px}
   .portal-start-nav{display:block;padding:10px;border-radius:8px;color:var(--dba-side-strong);font-size:13px;font-weight:700;text-decoration:none}
-  .portal-start-nav:hover,.portal-start-nav[aria-current="page"]{background:rgba(255,255,255,.08)}
+  .portal-start-nav[aria-current="page"]{background:rgba(255,255,255,.08)}
   .portal-start-body ul{list-style:none;margin:0;padding:0}
   .portal-start-topic{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--k-ink,var(--dba-ink-2));font:600 14px/1.35 'Public Sans',sans-serif;text-align:left;cursor:pointer}
-  .portal-start-topic:hover{background:var(--tone-bg)}
   .portal-start-code{flex:0 0 auto;min-width:34px;font:800 12px/1.35 'Archivo',sans-serif;color:var(--tone);font-variant-numeric:tabular-nums}
   .portal-start-code:empty{display:none}
   .portal-start-label{flex:1;min-width:0}
   .portal-start-leaves:not(:empty){margin:2px 0 6px 21px;padding-left:8px;border-left:1px solid var(--tone-line)}
   .portal-start-leaf{display:flex;align-items:center;gap:10px;min-height:40px;padding:7px 10px;border-radius:8px;color:var(--k-ink,var(--dba-ink-2));text-decoration:none;font:500 13px/1.4 'Public Sans',sans-serif}
-  a.portal-start-leaf:hover{background:var(--tone-bg)}
   .portal-start-leaf .portal-start-code{min-width:44px;font-size:11px}
   .portal-start-leaf--pending{color:var(--dba-ink-muted)}
   .portal-start-badge{flex:0 0 auto;padding:5px 9px;border:1px solid var(--dba-line);border-radius:99px;background:var(--dba-white);font:700 12px/1 'Public Sans',sans-serif;color:var(--dba-ink-soft);white-space:nowrap}
   .portal-start-done{flex:0 0 auto;width:16px;height:16px;background:var(--tone);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
   .portal-start ::selection{background:var(--tone,var(--dba-coral-ink));color:#fff}
-  @media (prefers-reduced-motion:reduce){.portal-start *,.portal-start *::before,.portal-start *::after{animation:none!important;transition:none!important}}
+  @media (prefers-reduced-motion:reduce){.portal-start *,.portal-start *::before,.portal-start *::after{animation:none!important;transition-property:color,background-color,border-color,opacity!important}}
   /* Startseite: Lernpfad */
-  .portal-header[data-start="true"]{background:#fcfdfc!important;border-color:#cad7d2!important;backdrop-filter:none!important}
-  .portal-header[data-start="true"] .portal-search input{background:#f4f7f5!important;border-color:#cad7d2!important;border-radius:8px!important}
-  .kc-brand{display:inline-flex;align-items:center;gap:12px;color:#1d2c2a}
-  .kc-brand-mark{display:none;place-items:center;width:40px;height:32px;border:1px solid #cad7d2;border-radius:8px;background:#e1efea;color:#1a5d56;font:600 13px 'Archivo',sans-serif}
+  .portal-header[data-start="true"]{background:var(--dba-paper-2)!important;border-color:var(--dba-line)!important;backdrop-filter:none!important}
+  .portal-header[data-start="true"] .portal-search input{background:var(--dba-paper)!important;border-color:var(--dba-line)!important;border-radius:12px!important}
+  .kc-brand{display:inline-flex;align-items:center;gap:12px;color:var(--dba-ink)}
+  .kc-brand-mark{display:none;place-items:center;width:40px;height:32px;border:1px solid var(--dba-line);border-radius:8px;background:var(--dba-teal-tint);color:var(--dba-teal);font:600 13px 'Archivo',sans-serif}
   .portal-start.kc{
-    --kc-ground:#f4f7f5;--kc-sheet:#fcfdfc;--kc-ink:#1d2c2a;--kc-body:#425552;
-    --kc-muted:#526361;--kc-line:#cad7d2;--kc-rule:#9fafaa;
-    --tone:#1a5d56;--tone-bg:#eaf3ef;--tone-line:var(--kc-line);
-    --k-ink:var(--kc-ink);--kc-tint:#e1efea;
+    --kc-ground:var(--dba-paper);--kc-sheet:var(--dba-paper-2);--kc-ink:var(--dba-ink);--kc-body:var(--dba-ink-soft);
+    --kc-muted:var(--dba-ink-muted);--kc-line:var(--dba-line);--kc-rule:var(--dba-line-strong);
+    --tone:var(--dba-teal);--tone-bg:var(--dba-teal-tint);--tone-line:var(--kc-line);
+    --k-ink:var(--kc-ink);--kc-tint:var(--dba-teal-tint);
     min-height:100%;background:var(--kc-ground);color:var(--kc-ink);
     font:400 15px/1.5 'Public Sans',sans-serif;font-variant-numeric:tabular-nums;
   }
   .kc-inner{max-width:1180px;margin:0 auto;padding:40px clamp(16px,4vw,48px) 48px}
   .kc-intro{margin-bottom:28px}
   .kc h1,.kc h2,.kc h3{margin:0;font:600 22px/1.15 'Archivo',sans-serif;color:var(--kc-ink)}
-  .kc h1{font-size:46px;letter-spacing:-.035em;text-wrap:balance}
+  .kc h1{font-size:42px;font-weight:900;letter-spacing:-.025em;text-wrap:balance}
   .kc h2{letter-spacing:-.018em;scroll-margin-top:16px}
-  .kc h3{font-size:17px;overflow-wrap:anywhere;hyphens:auto}
+  .kc h3{font-size:16px;overflow-wrap:anywhere;hyphens:auto}
   .kc-lead{margin:8px 0 0;color:var(--kc-body)}
   .kc-sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:12px}
   .kc-note{margin:0;color:var(--kc-muted);font-size:13px}
@@ -132,8 +131,8 @@
     display:grid;align-items:center;width:100%;border:0;background:transparent;
     color:var(--kc-ink);font:inherit;text-align:left;overflow-wrap:anywhere;
   }
-  button.kc-module-row,button.kc-resource-row,.kc-toggle{cursor:pointer;transition:background-color 140ms ease-out}
-  button.kc-module-row:hover,button.kc-resource-row:hover,.kc-toggle:hover,.kc-mode:hover{background:var(--tone-bg)}
+  button.kc-module-row,button.kc-resource-row,.kc-toggle{cursor:pointer;transition:background-color 140ms ease-out,transform 120ms var(--ease-out)}
+  .kc-toggle:active,button.kc-module-row:active,button.kc-resource-row:active,.portal-start-topic:active,.portal-start-leaf:active,.portal-start-nav:active,.portal-previous-next button:active,.portal-quiz button:active{transform:scale(.98)}
   .kc-module-row{position:relative;grid-template-columns:32px minmax(0,1fr) max-content 12px;gap:12px;min-height:60px;padding:12px 8px 12px 0;border-radius:8px}
   .kc .portal-start-chevron{
     width:8px;height:8px;margin:0 2px 4px 0;border:solid var(--tone);border-width:0 1.5px 1.5px 0;
@@ -155,11 +154,11 @@
   .kc-progress h3{font:600 14px/1.35 'Public Sans',sans-serif}
   .kc-progress p{margin:4px 0 8px;color:var(--kc-muted);font-size:13px}
   .kc-progress-track{display:flex;gap:4px}
-  .kc-progress-track span{height:4px;min-width:4px;flex-basis:0;background:#a5bdb4;border-radius:2px;overflow:hidden}
+  .kc-progress-track span{height:4px;min-width:4px;flex-basis:0;background:var(--dba-line);border-radius:4px;overflow:hidden}
   .kc-progress-track span::after{content:'';display:block;height:100%;width:var(--p);background:var(--tone)}
-  .kc-shortcuts{display:grid;margin-top:16px;border-top:1px solid #a5bdb4}
+  .kc-shortcuts{display:grid;margin-top:16px;border-top:1px solid var(--dba-line)}
   .kc-shortcuts a{display:flex;align-items:center;min-height:40px;padding:4px 0;color:var(--tone);font-size:13px;text-underline-offset:.2em;overflow-wrap:anywhere}
-  .kc-shortcuts a+a{border-top:1px solid #a5bdb4}
+  .kc-shortcuts a+a{border-top:1px solid var(--dba-line)}
   .kc-pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin:28px 0}
   .kc-resources{border-block:1px solid var(--kc-line)}
   .kc-resources>li+li{border-top:1px solid var(--kc-line)}
@@ -187,7 +186,6 @@
   .kc-mode>strong{font-weight:600}
   .kc-mode-text{display:block;margin-top:4px;color:var(--kc-body);font-size:13px}
   .kc a.kc-mode{text-decoration:none}
-  .kc a.kc-mode:hover>strong{text-decoration:underline}
   .kc :focus-visible{outline:2px solid var(--tone);outline-offset:2px}
   @media (max-width:900px){
     .portal-header[data-start="true"] .portal-crumb{display:flex!important;flex:0 0 auto!important}
@@ -196,7 +194,7 @@
   }
   @media (max-width:650px){
     .kc-inner{padding-top:24px}
-    .kc h1{font-size:36px}
+    .kc h1{font-size:30px}
     .kc-intro{margin-bottom:20px}
     .kc-module-layout{display:flex;flex-direction:column;gap:8px;align-items:stretch}
     .kc-module-row{min-height:64px}
@@ -209,7 +207,7 @@
   }
   @media (max-width:500px){
     .portal-header[data-start="true"] .portal-crumb{display:none!important}
-    .kc h1{font-size:32px}
+    .kc h1{font-size:24px}
     .kc-module-row{grid-template-columns:32px minmax(0,1fr) 12px;grid-template-rows:auto auto;gap:4px 8px}
     .kc-num{grid-row:1 / 3}
     .kc-module-row .kc-meta{grid-column:2}
@@ -224,8 +222,8 @@
   .portal-overlay-bar{display:flex;align-items:center;gap:16px;margin-bottom:16px}
   @media (max-width:900px){
     .portal-sidebar{display:none;position:fixed;inset:0 auto 0 0;z-index:30;width:min(320px,calc(100vw - 48px))}
-    .portal-sidebar[data-open="true"]{display:flex}
-    .portal-drawer-scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(15,17,22,.66)}
+    .portal-sidebar[data-open="true"]{display:flex;animation:portal-drawer-in 240ms var(--ease-drawer)}
+    .portal-drawer-scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(15,17,22,.66);animation:portal-fade-in 180ms var(--ease-out)}
     .portal-menu,.portal-drawer-close{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid;border-radius:12px;font:700 13px 'Archivo',sans-serif;cursor:pointer;white-space:nowrap}
     .portal-menu{color:var(--dba-teal-deep);background:var(--dba-white);border-color:var(--dba-line)}
     .portal-drawer-close{margin:8px 12px;color:var(--dba-side-strong);background:transparent;border-color:rgba(255,255,255,.22)}
@@ -256,9 +254,49 @@
     .portal-quiz{padding:18px!important}
   }
   @media (prefers-reduced-motion:reduce){
-    .portal-shell *{scroll-behavior:auto!important;transition:none!important}
+    .portal-shell *{scroll-behavior:auto!important;transition-property:color,background-color,border-color,opacity!important;animation:none!important}
   }
-
+  @keyframes portal-drawer-in{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+  @keyframes portal-fade-in{from{opacity:0}to{opacity:1}}
+  /* Weiterlernen, Hilfe, Sicherung */
+  .portal-lesson p{text-wrap:pretty}
+  .kc-resume{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border:1px solid var(--dba-teal-line);border-radius:12px;background:var(--dba-teal-wash)}
+  .kc-resume-text{flex:1;min-width:180px}
+  .kc-resume-label{display:block;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-teal)}
+  .kc-resume-title{display:block;margin-top:5px;font:700 15px/1.3 'Archivo',sans-serif;color:var(--dba-ink)}
+  .kc-resume button{min-height:40px;padding:8px 16px;border:0;border-radius:8px;background:var(--dba-teal);color:var(--dba-white);font:700 13px 'Archivo',sans-serif;cursor:pointer;transition:background-color 140ms ease-out,transform 120ms var(--ease-out)}
+  .kc-resume button:hover{background:var(--dba-teal-deep)}
+  .kc-resume button:active{transform:scale(.97)}
+  .kc-progress-note{margin:8px 0 0;color:var(--dba-ink-muted);font-size:12px;line-height:1.45}
+  .kc-progress-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .kc-progress-actions button{min-height:36px;padding:6px 12px;border:1px solid var(--dba-line);border-radius:8px;background:var(--dba-white);color:var(--dba-teal-deep);font:700 12px 'Archivo',sans-serif;cursor:pointer;transition:background-color 140ms ease-out,transform 120ms var(--ease-out)}
+  .kc-progress-actions button:hover{background:var(--dba-teal-wash)}
+  .kc-progress-actions button:active{transform:scale(.98)}
+  .portal-help-block p{margin:8px 0 0;font:400 12px/1.55 'Public Sans',sans-serif;color:var(--dba-side-subtle)}
+  .portal-help-block kbd{font:600 11px 'Public Sans',sans-serif;color:var(--dba-side-strong);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:1px 5px}
+  .portal-import-confirm{margin-top:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(255,255,255,.06)}
+  .portal-import-confirm p{margin:0 0 8px;font:600 12px/1.5 'Public Sans',sans-serif;color:var(--dba-side-strong)}
+  .portal-import-confirm button{min-height:32px;padding:5px 12px;margin:0 6px 0 0;border-radius:6px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--dba-side-strong);font:600 12px 'Public Sans',sans-serif;cursor:pointer}
+  .portal-import-confirm button[data-primary="true"]{background:var(--dba-coral);border-color:var(--dba-coral);color:var(--dba-white)}
+  .portal-storage-alert{display:flex;align-items:flex-start;gap:12px}
+  .portal-storage-alert button{margin-left:auto;flex:none;width:28px;height:28px;border:1px solid var(--dba-red-line);border-radius:6px;background:transparent;color:var(--dba-red-ink);font:700 14px/1 'Public Sans',sans-serif;cursor:pointer}
+  .portal-more-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--dba-side-label);font:700 13px 'Archivo',sans-serif;cursor:pointer}
+  .portal-more-toggle:hover{background:rgba(255,255,255,.05)}
+  .portal-resume-row{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:8px 10px;margin-top:2px;border:1px solid rgba(127,199,185,.35);border-radius:8px;background:rgba(127,199,185,.08);color:var(--dba-side-strong);font:600 13px/1.35 'Public Sans',sans-serif;text-align:left;cursor:pointer}
+  .portal-resume-row:hover{background:rgba(127,199,185,.16)}
+  .portal-resume-row span:last-child{color:var(--dba-teal-light);flex:none}
+  .portal-quiz-note{margin:12px 0 0;padding:10px 12px;border:1px solid var(--dba-red-line);border-radius:8px;background:var(--dba-red-wash);color:var(--dba-red-ink);font:600 13px/1.5 'Public Sans',sans-serif}
+  .portal-quiz-feedback{margin:0 0 14px;font:600 14px/1.5 'Public Sans',sans-serif}
+  .portal-quiz-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:26px}
+  .portal-quiz-retry-wrong{min-height:44px;padding:10px 18px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-paper-2);color:var(--dba-ink-soft);font:700 14px 'Archivo',sans-serif;cursor:pointer}
+  .portal-quiz-retry-wrong:hover{background:var(--dba-paper-3)}
+  @media (hover:hover) and (pointer:fine){
+    button.kc-module-row:hover,button.kc-resource-row:hover,.kc-toggle:hover,.kc-mode:hover{background:var(--tone-bg)}
+    .kc a.kc-mode:hover>strong{text-decoration:underline}
+    .portal-backup button:hover{background:rgba(255,255,255,.08)}
+    .portal-start-nav:hover{background:rgba(255,255,255,.08)}
+    .portal-start-topic:hover,a.portal-start-leaf:hover{background:var(--tone-bg)}
+  }
 </style>
 <script src="./quizData.js"></script>
 </helmet>
@@ -281,6 +319,9 @@
 
     <nav aria-label="Kursnavigation" style="flex:1;overflow-y:auto;padding:12px 12px 8px">
       <a class="portal-start-nav" href="#lektion=start" aria-current="{{ startCurrent }}" onClick="{{ onStart }}">Startseite</a>
+      <sc-if value="{{ hasResume }}">
+        <button type="button" class="portal-resume-row" onClick="{{ onResume }}"><span style="flex:1;min-width:0">Weiter: {{ resumeTitle }}</span><span aria-hidden="true">→</span></button>
+      </sc-if>
       <sc-for list="{{ modules }}" as="mod" hint-placeholder-count="2">
         <div style="padding:16px 10px 2px;display:flex;align-items:baseline;gap:8px">
           <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-coral)">{{ mod.label }}</span>
@@ -288,15 +329,15 @@
         </div>
         <div style="font:700 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label);padding:0 10px 6px">{{ mod.title }}</div>
         <sc-for list="{{ mod.groups }}" as="grp" hint-placeholder-count="2">
-          <button aria-expanded="{{ grp.open }}" onClick="{{ grp.onToggle }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:8px 10px;border-radius:8px;margin-top:5px" style-hover="background:rgba(255,255,255,0.04)">
+          <button aria-expanded="{{ grp.open }}" aria-controls="{{ grp.bodyId }}" onClick="{{ grp.onToggle }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:8px 10px;border-radius:8px;margin-top:5px" style-hover="background:rgba(255,255,255,0.04)">
             <span style="font:800 11px/1 'Archivo',sans-serif;color:var(--dba-teal-light);min-width:24px;flex:0 0 auto">{{ grp.code }}</span>
-            <span style="flex:1;font:600 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-subtle);min-width:0">{{ grp.title }}</span>
+            <span style="flex:1;font:600 14px/1.35 'Public Sans',sans-serif;color:var(--dba-side-subtle);min-width:0">{{ grp.title }}</span>
             <span style="color:var(--dba-side-muted);font-size:12px;flex:0 0 auto">{{ grp.caret }}</span>
           </button>
           <sc-if value="{{ grp.open }}" hint-placeholder-val="{{ true }}">
-            <div style="padding:2px 0 4px 0;margin:2px 0 4px 22px;border-left:1px solid rgba(255,255,255,.08)">
+            <div id="{{ grp.bodyId }}" style="padding:2px 0 4px 0;margin:2px 0 4px 22px;border-left:1px solid rgba(255,255,255,.08)">
               <sc-for list="{{ grp.lessons }}" as="les" hint-placeholder-count="3">
-                <button onClick="{{ les.onClick }}" style="{{ les.rowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
+                <button onClick="{{ les.onClick }}" aria-current="{{ les.ariaCurrent }}" style="{{ les.rowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
                   <span style="{{ les.markStyle }}">{{ les.mark }}</span>
                   <span style="{{ les.numStyle }}">{{ les.code }}</span>
                   <span style="flex:1;min-width:0">{{ les.title }}</span>
@@ -307,17 +348,24 @@
         </sc-for>
       </sc-for>
 
+      <div style="margin:16px 10px 0">
+        <button type="button" class="portal-more-toggle" aria-expanded="{{ moreNav.open }}" aria-controls="portal-more" onClick="{{ moreNav.onToggle }}">
+          <span>Weitere Bereiche</span><span aria-hidden="true" style="color:var(--dba-side-muted);font-size:12px">{{ moreNav.caret }}</span>
+        </button>
+      </div>
+      <div id="portal-more">
+      <sc-if value="{{ moreNav.open }}">
       <div style="margin:20px 10px 12px;height:1px;background:rgba(255,255,255,.09)"></div>
       <div style="padding:2px 10px 4px;display:flex;align-items:baseline;gap:8px">
         <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-coral)">HubSpot</span>
         <span style="font:600 11px/1 'Public Sans',sans-serif;color:var(--dba-side-muted)">· TaskSheets &amp; Musterlösungen</span>
       </div>
       <div style="padding:0 10px 6px;display:flex;align-items:center;gap:7px">
-        <span style="flex:0 0 auto;width:16px;height:16px;border-radius:4px;background:var(--dba-crm);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px"><img src="assets/crm-icon.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block"></span>
+        <span style="flex:0 0 auto;width:16px;height:16px;border-radius:4px;background:var(--dba-crm);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px"><img src="assets/crm-icon.png" alt="" width="16" height="16" style="width:100%;height:100%;object-fit:contain;display:block"></span>
         <span style="font:700 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label)">Arbeiten im CRM</span>
       </div>
       <sc-for list="{{ hubLessons }}" as="les" hint-placeholder-count="7">
-        <button onClick="{{ les.onClick }}" style="{{ les.rowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
+        <button onClick="{{ les.onClick }}" aria-current="{{ les.ariaCurrent }}" style="{{ les.rowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
           <span style="{{ les.markStyle }}">{{ les.mark }}</span>
           <span style="{{ les.numStyle }}">{{ les.code }}</span>
           <span style="flex:1;min-width:0">{{ les.title }}</span>
@@ -330,7 +378,7 @@
         <span style="font:600 11px/1 'Public Sans',sans-serif;color:var(--dba-side-muted)">· Praxisprojekt</span>
       </div>
       <button aria-expanded="{{ leadpilotNav.open }}" onClick="{{ leadpilotNav.onToggle }}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px 10px;border-radius:12px" style-hover="background:rgba(255,255,255,0.06)">
-        <span style="flex:0 0 auto;width:30px;height:26px;display:flex;align-items:center;justify-content:center"><img src="assets/leadpilot-logo-final.png" alt="LeadPilot" style="width:100%;height:100%;object-fit:contain;display:block"></span>
+        <span style="flex:0 0 auto;width:30px;height:26px;display:flex;align-items:center;justify-content:center"><img src="assets/leadpilot-logo-final.png" alt="LeadPilot" width="30" height="26" style="width:100%;height:100%;object-fit:contain;display:block"></span>
         <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
           <span style="font:700 13px/1.25 'Public Sans',sans-serif;color:var(--dba-side-label)">LeadPilot - Ein fiktives Unternehmen</span>
           <span style="font:500 11px/1.2 'Public Sans',sans-serif;color:var(--dba-side-muted)">Unternehmensprojekt</span>
@@ -339,13 +387,13 @@
       </button>
       <sc-if value="{{ leadpilotNav.open }}" hint-placeholder-val="{{ true }}">
         <div style="padding:2px 0 4px 0;margin:2px 0 4px 22px;border-left:1px solid rgba(255,255,255,.08)">
-          <button onClick="{{ onProject }}" style="{{ projectRowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
+          <button onClick="{{ onProject }}" aria-current="{{ projectCurrent }}" style="{{ projectRowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
             <span style="flex:1;min-width:0">Meine Geschäftsidee - Entwicklung</span>
           </button>
-          <button onClick="{{ onDashboard }}" style="{{ dashboardRowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
+          <button onClick="{{ onDashboard }}" aria-current="{{ dashboardCurrent }}" style="{{ dashboardRowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
             <span style="flex:1;min-width:0">Unternehmensdashboard</span>
           </button>
-          <button onClick="{{ onLandingpage }}" style="{{ landingpageRowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
+          <button onClick="{{ onLandingpage }}" aria-current="{{ landingpageCurrent }}" style="{{ landingpageRowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
             <span style="flex:1;min-width:0">Landingpage</span>
           </button>
         </div>
@@ -364,13 +412,13 @@
       <sc-if value="{{ compactNav.open }}" hint-placeholder-val="{{ false }}">
         <div style="padding:2px 0 4px 0;margin:2px 0 4px 22px;border-left:1px solid rgba(255,255,255,.08)">
           <sc-for list="{{ compactNav.groups }}" as="cg" hint-placeholder-count="4">
-            <button aria-expanded="{{ cg.open }}" onClick="{{ cg.onToggle }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:8px 10px;border-radius:8px;margin-top:3px" style-hover="background:rgba(255,255,255,0.04)">
+            <button aria-expanded="{{ cg.open }}" aria-controls="{{ cg.bodyId }}" onClick="{{ cg.onToggle }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:8px 10px;border-radius:8px;margin-top:3px" style-hover="background:rgba(255,255,255,0.04)">
               <span style="font:800 11px/1 'Archivo',sans-serif;color:var(--dba-teal-light);min-width:20px;flex:0 0 auto">{{ cg.code }}</span>
               <span style="flex:1;font:600 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-subtle);min-width:0">{{ cg.title }}</span>
               <span style="color:var(--dba-side-muted);font-size:12px;flex:0 0 auto">{{ cg.caret }}</span>
             </button>
             <sc-if value="{{ cg.open }}" hint-placeholder-val="{{ false }}">
-              <div style="padding:2px 0 4px 0;margin:2px 0 4px 20px;border-left:1px solid rgba(255,255,255,.08)">
+              <div id="{{ cg.bodyId }}" style="padding:2px 0 4px 0;margin:2px 0 4px 20px;border-left:1px solid rgba(255,255,255,.08)">
                 <sc-for list="{{ cg.subs }}" as="sub" hint-placeholder-count="3">
                   <button onClick="{{ sub.onClick }}" style="display:flex;align-items:center;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:7px 10px;border-radius:8px;margin-top:1px;font:500 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-text)" style-hover="background:rgba(255,255,255,0.05)">
                     <span style="flex:1;min-width:0">{{ sub.title }}</span>
@@ -413,23 +461,38 @@
       </a>
       </sc-for>
       <!-- END TRAINER-NAV -->
+      </sc-if>
+      </div>
       <details class="portal-backup" style="margin:12px;color:var(--dba-side-strong)">
         <summary>Lernstand sichern</summary>
         <button type="button" onClick="{{ onExportProgress }}">Exportieren</button>
         <label style="display:block;margin-top:8px">Sicherung importieren
           <input style="display:block;width:100%" type="file" accept=".json,application/json" onChange="{{ onImportProgress }}">
         </label>
+        <sc-if value="{{ hasPendingImport }}">
+          <div class="portal-import-confirm">
+            <p>Den Lernstand im Portal durch diese Sicherung ersetzen?</p>
+            <button type="button" data-primary="true" onClick="{{ onConfirmImport }}">Ersetzen</button>
+            <button type="button" onClick="{{ onCancelImport }}">Abbrechen</button>
+          </div>
+        </sc-if>
+      </details>
+      <details class="portal-backup portal-help-block" style="margin:12px;color:var(--dba-side-strong)">
+        <summary>Hilfe &amp; Speicherung</summary>
+        <p>Dein Lernstand liegt nur in diesem Browser. Sichere ihn regelmäßig über „Lernstand sichern“ – auf einem anderen Gerät importierst du die Datei dort.</p>
+        <p>Der Nachweis über die 139 Begriffe läuft im Zertifizierungstrainer, nicht hier.</p>
+        <p>Tastatur: <kbd>/</kbd> oder <kbd>⌘</kbd>+<kbd>K</kbd> springt in die Suche, <kbd>Esc</kbd> schließt Suche und Menü.</p>
       </details>
       <div style="height:12px"></div>
     </nav>
 
-    <sc-if value="{{ showProgress }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ showSidebarProgress }}" hint-placeholder-val="{{ true }}">
       <div style="flex:0 0 auto;padding:15px 18px 18px;border-top:1px solid rgba(255,255,255,.06)">
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px">
           <span style="font:700 12px/1 'Public Sans',sans-serif;color:var(--dba-side-subtle);letter-spacing:.02em">Dein Fortschritt</span>
           <span style="font:800 12px/1 'Archivo',sans-serif;color:var(--dba-white)">{{ pct }}%</span>
         </div>
-        <div style="height:7px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden">
+        <div role="progressbar" aria-label="Lernfortschritt" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100" style="height:7px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden">
           <div style="{{ progressFillStyle }}"></div>
         </div>
         <div style="margin-top:9px;font:500 12px/1.4 'Public Sans',sans-serif;color:var(--dba-side-muted)">{{ progressText }}</div>
@@ -440,7 +503,10 @@
   <sc-if value="{{ menuOpen }}"><div class="portal-drawer-scrim" aria-hidden="true" onClick="{{ onCloseMenu }}"></div></sc-if>
   <main id="portal-main" tabindex="-1" style="flex:1;display:flex;flex-direction:column;min-width:0;background:var(--dba-paper)">
           <sc-if value="{{ hasStorageNotice }}" hint-placeholder-val="{{ false }}">
-            <p role="alert" style="margin:14px 0 0;padding:12px 14px;border:1px solid var(--dba-red-line);border-radius:12px;background:var(--dba-red-wash);color:var(--dba-red-ink);font:600 13px/1.5 'Public Sans',sans-serif">{{ storageNotice }}</p>
+            <div class="portal-storage-alert" role="alert" style="margin:14px 0 0;padding:12px 14px;border:1px solid var(--dba-red-line);border-radius:12px;background:var(--dba-red-wash);color:var(--dba-red-ink);font:600 13px/1.5 'Public Sans',sans-serif">
+              <span>{{ storageNotice }}</span>
+              <button type="button" aria-label="Hinweis schließen" onClick="{{ onDismissStorage }}">✕</button>
+            </div>
           </sc-if>
     <header class="portal-header" data-start="{{ isStart }}" style="flex:0 0 auto;display:flex;align-items:center;gap:18px;padding:0 34px;height:68px;background:rgba(245,244,240,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--dba-line);z-index:5">
       <button type="button" class="portal-menu" aria-expanded="{{ menuOpen }}" aria-controls="portal-nav" onClick="{{ onOpenMenu }}">Lektionen</button>
@@ -455,17 +521,17 @@
         </sc-if>
       </nav>
       <div class="portal-search" onKeyDown="{{ onSearchKey }}" style="position:relative;width:300px;max-width:40vw;flex:0 0 auto">
-        <input aria-label="Alle Inhalte durchsuchen" value="{{ query }}" onChange="{{ onSearch }}" placeholder="{{ searchPlaceholder }}" style="width:100%;height:40px;padding:0 36px 0 38px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);font:400 14px 'Public Sans',sans-serif;color:var(--dba-ink-2)" style-focus="border-color:var(--dba-teal)"/>
+        <input role="combobox" aria-expanded="{{ searchHasQuery }}" aria-controls="portal-search-results" aria-autocomplete="list" aria-label="Alle Inhalte durchsuchen" value="{{ query }}" onChange="{{ onSearch }}" placeholder="{{ searchPlaceholder }}" style="width:100%;height:40px;padding:0 36px 0 38px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);font:400 14px 'Public Sans',sans-serif;color:var(--dba-ink-2)" style-focus="border-color:var(--dba-teal)"/>
         <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dba-ink-muted);font-size:16px;pointer-events:none">⌕</span>
         <span class="portal-sr-only" role="status">{{ searchAnnouncement }}</span>
         <!-- BEGIN SUCHE -->
         <sc-if value="{{ searchHasQuery }}" hint-placeholder-val="{{ false }}">
           <div>
-            <button onClick="{{ onSearchClear }}" title="Suche leeren" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:var(--dba-ink-muted);cursor:pointer;font:600 18px/1 'Public Sans',sans-serif" style-hover="background:var(--dba-paper-3);color:var(--dba-ink-2)">×</button>
-            <div style="position:absolute;top:48px;right:0;width:460px;max-width:calc(100vw - 32px);max-height:70vh;overflow-y:auto;background:var(--dba-white);border:1px solid var(--dba-line);border-radius:16px;box-shadow:0 18px 40px rgba(20,23,30,.14);padding:8px;z-index:40">
+            <button onClick="{{ onSearchClear }}" type="button" aria-label="Suche leeren" title="Suche leeren" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:var(--dba-ink-muted);cursor:pointer;font:600 18px/1 'Public Sans',sans-serif" style-hover="background:var(--dba-paper-3);color:var(--dba-ink-2)">×</button>
+            <div id="portal-search-results" role="listbox" aria-label="Suchergebnisse" style="position:absolute;top:48px;right:0;width:460px;max-width:calc(100vw - 32px);max-height:70vh;overflow-y:auto;background:var(--dba-white);border:1px solid var(--dba-line);border-radius:16px;box-shadow:0 18px 40px rgba(20,23,30,.14);padding:8px;z-index:40">
               <div style="padding:8px 10px 6px;font:800 11px/1.3 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-ink-muted)">{{ searchSummary }}</div>
               <sc-for list="{{ searchResults }}" as="r" hint-placeholder-count="3">
-                <button class="portal-search-result" onClick="{{ r.onClick }}" style="display:block;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px;border-radius:12px" style-hover="background:var(--dba-paper)">
+                <button class="portal-search-result" role="option" onClick="{{ r.onClick }}" style="display:block;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px;border-radius:12px" style-hover="background:var(--dba-paper)">
                   <span style="display:block;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-coral-ink);margin-bottom:6px">{{ r.label }}</span>
                   <span style="display:block;font:700 14px/1.35 'Archivo',sans-serif;color:var(--dba-ink)">{{ r.title }}</span>
                   <span style="display:block;margin-top:4px;font:400 13px/1.5 'Public Sans',sans-serif;color:var(--dba-ink-soft)">{{ r.pre }}<span style="background:var(--dba-coral-tint);color:var(--dba-ink);border-radius:4px;padding:0 2px">{{ r.hit }}</span>{{ r.post }}</span>
@@ -485,6 +551,15 @@
           <div class="kc-intro">
             <h1>Digital Sales Management</h1>
             <p class="kc-lead">Lernen, anwenden und für die Zertifizierung trainieren</p>
+            <sc-if value="{{ hasResume }}">
+              <div class="kc-resume">
+                <div class="kc-resume-text">
+                  <span class="kc-resume-label">Weiterlernen</span>
+                  <span class="kc-resume-title">{{ resumeTitle }}</span>
+                </div>
+                <button type="button" onClick="{{ onResume }}">Fortsetzen <span aria-hidden="true">→</span></button>
+              </div>
+            </sc-if>
           </div>
 
           <section aria-labelledby="kc-mod-h">
@@ -496,6 +571,11 @@
                 <div class="kc-progress-track" aria-hidden="true">
                   <sc-for list="{{ startProgressSegments }}" as="segment"><span style="{{ segment }}"></span></sc-for>
                 </div>
+                <p class="kc-progress-note">Dein Lernstand liegt nur in diesem Browser.</p>
+                <div class="kc-progress-actions">
+                  <button type="button" onClick="{{ onExportProgress }}">Lernstand sichern</button>
+                </div>
+                <p class="kc-progress-note">{{ quizProofLabel }}</p>
                 <nav class="kc-shortcuts" aria-label="Bereiche der Startseite">
                   <a href="#kc-praxis-h" onClick="{{ onStartJump }}">Praxis</a>
                   <a href="#kc-overview-h" onClick="{{ onStartJump }}">Nachschlagen</a>
@@ -651,6 +731,9 @@
             <sc-for list="{{ hero.chips }}" as="chip" hint-placeholder-count="3">
               <span style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid var(--dba-line);border-radius:99px;background:var(--dba-white);font:600 13px/1 'Public Sans',sans-serif;color:var(--dba-ink-soft)">{{ chip }}</span>
             </sc-for>
+            <sc-if value="{{ hasQuizScore }}">
+              <span style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid var(--dba-teal-line);border-radius:99px;background:var(--dba-teal-tint);font:600 13px/1 'Public Sans',sans-serif;color:var(--dba-teal-deep)">Quiz {{ quizScore }} von {{ quizTotal }} richtig</span>
+            </sc-if>
           </div>
           <button onClick="{{ onToggleComplete }}" style="{{ completeBtnStyle }}">{{ completeBtnLabel }}</button>
 
@@ -680,7 +763,7 @@
                 <sc-if value="{{ b.isLead }}"><p style="font:400 16px/1.6 'Public Sans',sans-serif;color:var(--dba-ink-soft);max-width:64ch;margin:16px 0 0">{{ b.text }}</p></sc-if>
                 <sc-if value="{{ b.isNote }}"><p style="{{ b.noteStyle }}">{{ b.text }}</p></sc-if>
                 <sc-if value="{{ b.isButton }}">
-                  <a class="portal-resource" href="{{ b.href }}" target="_blank" rel="noopener" onClick="{{ b.onOpen }}" style="display:flex;align-items:center;gap:15px;width:50%;margin-top:24px;margin-left:auto;text-decoration:none;background:var(--dba-slate);border-radius:20px;padding:20px 22px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease" style-hover="background:var(--dba-slate-deep);box-shadow:0 14px 32px rgba(51,65,92,.28);transform:translateY(-2px)">
+                  <a class="portal-resource" href="{{ b.href }}" target="_blank" rel="noopener" onClick="{{ b.onOpen }}" style="display:flex;align-items:center;gap:15px;width:50%;margin-top:24px;margin-left:auto;text-decoration:none;background:var(--dba-slate);border-radius:20px;padding:20px 22px;cursor:pointer;transition:transform 160ms var(--ease-out)" style-hover="background:var(--dba-slate-deep);box-shadow:0 14px 32px rgba(51,65,92,.28);transform:translateY(-2px)">
                     <div style="flex:none;width:46px;height:46px;border-radius:12px;background:var(--dba-slate-light);display:flex;align-items:center;justify-content:center;font:800 22px 'Archivo',sans-serif;color:var(--dba-slate)">↗</div>
                     <div style="flex:1;min-width:0">
                       <div style="font:700 11px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dba-slate-light);margin-bottom:7px">{{ b.resourceLabel }}</div>
@@ -696,7 +779,7 @@
                   </figure>
                 </sc-if>
                 <sc-if value="{{ b.isGoLink }}">
-                  <a href="#" onClick="{{ b.onGo }}" style="display:flex;align-items:center;gap:16px;width:100%;margin-top:24px;text-decoration:none;background:var(--dba-teal-deep);border-radius:20px;padding:22px 24px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease" style-hover="background:var(--dba-teal-night);box-shadow:0 14px 32px rgba(18,62,69,.3);transform:translateY(-2px)">
+                  <a href="#" onClick="{{ b.onGo }}" style="display:flex;align-items:center;gap:16px;width:100%;margin-top:24px;text-decoration:none;background:var(--dba-teal-deep);border-radius:20px;padding:22px 24px;cursor:pointer;transition:transform 160ms var(--ease-out)" style-hover="background:var(--dba-teal-night);box-shadow:0 14px 32px rgba(18,62,69,.3);transform:translateY(-2px)">
                     <div style="flex:none;width:48px;height:48px;border-radius:16px;background:var(--dba-teal-light);display:flex;align-items:center;justify-content:center;font:800 22px 'Archivo',sans-serif;color:var(--dba-teal-night)">→</div>
                     <div style="flex:1;min-width:0">
                       <div style="font:700 11px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dba-teal-light);margin-bottom:7px">{{ b.eyebrow }}</div>
@@ -888,19 +971,22 @@
             </section>
           </sc-for>
 
+          <sc-if value="{{ quizLoadError }}">
+            <p class="portal-quiz-note" role="alert">Der Wissenscheck konnte nicht geladen werden. Lade die Seite neu.</p>
+          </sc-if>
           <sc-if value="{{ hasQuiz }}">
           <div class="portal-quiz" style="background:var(--dba-white);border:1px solid var(--dba-line);border-radius:20px;padding:34px 36px;margin-top:28px;box-shadow:0 1px 3px rgba(20,23,30,.05)">
             <h2 style="font:800 22px/1.2 'Archivo',sans-serif;color:var(--dba-ink);margin:0 0 8px;letter-spacing:-.01em">{{ quiz.title }}</h2>
             <sc-if value="{{ quiz.hasIntro }}"><p style="font:400 15px/1.6 'Public Sans',sans-serif;color:var(--dba-ink-soft);margin:0">{{ quiz.intro }}</p></sc-if>
             <div style="font:700 12px/1 'Archivo',sans-serif;letter-spacing:.02em;color:var(--dba-ink-muted);margin-top:18px">{{ quiz.progressLabel }}</div>
-            <div style="{{ quiz.progressOuterStyle }}"><div style="{{ quiz.progressFillStyle }}"></div></div>
+            <div role="progressbar" aria-label="Quiz-Fortschritt" aria-valuenow="{{ quiz.answeredCount }}" aria-valuemin="0" aria-valuemax="{{ quiz.total }}" style="{{ quiz.progressOuterStyle }}"><div style="{{ quiz.progressFillStyle }}"></div></div>
 
             <div style="display:flex;flex-direction:column;gap:22px;margin-top:26px">
               <sc-for list="{{ quiz.questions }}" as="q" hint-placeholder-count="3">
-                <fieldset style="border:0;margin:0;padding:0;background:var(--dba-paper-2);border:1px solid var(--dba-line-soft);border-radius:16px;padding:22px 24px">
+                <fieldset style="margin:0;background:var(--dba-paper-2);border:0;border-radius:16px;padding:22px 24px">
                   <legend style="padding:0;width:100%;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-coral-ink);margin-bottom:10px">Frage {{ q.num }}</legend>
                   <div style="font:700 16px/1.4 'Archivo',sans-serif;color:var(--dba-ink);margin-bottom:16px">{{ q.question }}</div>
-                  <div role="radiogroup" aria-label="{{ q.question }}" style="display:flex;flex-direction:column;gap:10px">
+                  <div style="display:flex;flex-direction:column;gap:10px">
                     <sc-for list="{{ q.answers }}" as="a" hint-placeholder-count="4">
                       <label style="{{ a.buttonStyle }}">
                         <input type="radio" name="{{ q.groupName }}" checked="{{ a.checked }}" disabled="{{ a.disabled }}" onChange="{{ a.onChange }}">
@@ -909,22 +995,25 @@
                       </label>
                     </sc-for>
                   </div>
-                  <button type="button" aria-expanded="{{ q.hintOpen }}" onClick="{{ q.onToggleHint }}" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:12px;border:1px solid var(--dba-line);background:var(--dba-white);color:var(--dba-ink-soft);font:700 13px 'Archivo',sans-serif;cursor:pointer">
+                  <button type="button" aria-expanded="{{ q.hintOpen }}" aria-controls="{{ q.hintId }}" onClick="{{ q.onToggleHint }}" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:12px;border:1px solid var(--dba-line);background:var(--dba-white);color:var(--dba-ink-soft);font:700 13px 'Archivo',sans-serif;cursor:pointer">
                     <span style="flex:0 0 auto;width:18px;height:18px;border-radius:6px;background:var(--dba-teal-tint);color:var(--dba-teal);display:flex;align-items:center;justify-content:center;font:800 11px 'Archivo',sans-serif">?</span>
                     {{ q.hintBtnLabel }}
                   </button>
                   <sc-if value="{{ q.hintOpen }}">
-                    <p style="margin:10px 0 0;padding:12px 14px;background:var(--dba-paper-3);border-radius:12px;font:400 13px/1.55 'Public Sans',sans-serif;color:var(--dba-ink-soft)">{{ q.hintText }}</p>
+                    <p id="{{ q.hintId }}" style="margin:10px 0 0;padding:12px 14px;background:var(--dba-paper-3);border-radius:12px;font:400 13px/1.55 'Public Sans',sans-serif;color:var(--dba-ink-soft)">{{ q.hintText }}</p>
                   </sc-if>
                 </fieldset>
               </sc-for>
             </div>
 
-            <div style="display:flex;justify-content:flex-end;margin-top:26px">
+            <div class="portal-quiz-actions">
               <sc-if value="{{ quiz.showSubmit }}">
                 <button type="button" disabled="{{ quiz.submitDisabled }}" onClick="{{ quiz.onSubmit }}" style="{{ quiz.submitStyle }}">Antworten senden</button>
               </sc-if>
               <sc-if value="{{ quiz.resultVisible }}">
+                <sc-if value="{{ quiz.canRetryWrong }}">
+                  <button type="button" class="portal-quiz-retry-wrong" onClick="{{ quiz.onRetryWrong }}">Nur falsche wiederholen</button>
+                </sc-if>
                 <button type="button" class="portal-quiz-retry" onClick="{{ quiz.onRetry }}" style="min-height:44px;padding:10px 18px;border:1px solid var(--dba-teal-deep);border-radius:12px;background:var(--dba-white);color:var(--dba-teal-deep);font:700 14px 'Archivo',sans-serif;cursor:pointer">Quiz wiederholen</button>
               </sc-if>
             </div>
@@ -933,6 +1022,9 @@
               <div style="margin-top:26px;padding-top:24px;border-top:1px solid var(--dba-line)" role="status" aria-live="polite">
                 <h3 class="portal-quiz-result" tabindex="-1" style="font:800 18px/1.25 'Archivo',sans-serif;color:var(--dba-ink);margin:0 0 6px">Deine Auswertung</h3>
                 <p style="font:700 15px/1.4 'Archivo',sans-serif;color:var(--dba-ink);margin:0 0 14px">{{ quiz.resultScoreText }}</p>
+                <sc-if value="{{ quiz.resultFeedback }}">
+                  <p class="portal-quiz-feedback" style="color:{{ quiz.resultFeedbackColor }}">{{ quiz.resultFeedback }}</p>
+                </sc-if>
                 <div style="display:flex;flex-direction:column;gap:8px">
                   <sc-for list="{{ quiz.questions }}" as="rq" hint-placeholder-count="3">
                     <div style="display:flex;align-items:flex-start;gap:10px">
@@ -978,7 +1070,7 @@
           <h1 style="font:800 30px/1.2 'Archivo',sans-serif;color:var(--dba-ink);margin:0 0 8px;letter-spacing:-.02em">{{ activeTitle }}</h1>
           <div style="font:600 14px/1.4 'Public Sans',sans-serif;color:var(--dba-ink-muted);margin-bottom:22px">{{ activeGroupTitle }}</div>
           <p style="font:400 16px/1.6 'Public Sans',sans-serif;color:var(--dba-ink-soft);margin:0 auto 30px;max-width:46ch">Diese Lektion wird gerade für das Lernportal aufbereitet. Die vollständigen Folieninhalte findest du in Kürze an dieser Stelle.</p>
-          <button onClick="{{ goSample }}" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;border:0;background:var(--dba-coral-ink);color:var(--dba-white);font:700 14px 'Archivo',sans-serif;cursor:pointer">Zur Lektion 1.1.2 →</button>
+          <button onClick="{{ goSample }}" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;border:0;background:var(--dba-coral-ink);color:var(--dba-white);font:700 14px 'Archivo',sans-serif;cursor:pointer">{{ sampleLabel }}</button>
         </div>
       </sc-if>
 
@@ -1011,11 +1103,12 @@ class Component extends DCLogic {
     super(props);
     const stored = this.readProgress();
     const { completed, quizResults } = stored || { completed: {}, quizResults: {} };
-    this.state = { menuOpen: false, quizResults, activeLessonId: 'start', query: '', openGroups: {}, completed, overlaySrc: null, overlayTitle: '', compactOpen: {}, quizAnswers: {}, quizHints: {}, quizSubmitted: false, quizData: {}, storageError: stored ? null : this.progressReadError() };
+    this.state = { menuOpen: false, quizResults, activeLessonId: 'start', query: '', openGroups: {}, completed, overlaySrc: null, overlayTitle: '', compactOpen: {}, quizAnswers: {}, quizHints: {}, quizSubmitted: false, quizData: {}, storageError: stored ? null : this.progressReadError(), pendingImport: null, quizLoadError: false, lastLesson: this.readLastLesson() };
     this.onLocation = () => this.select(this.lessonFromLocation(), false);
     this.scrollRef = React.createRef();
     this.onEscape = this.onEscape.bind(this);
     this.onStorage = this.onStorage.bind(this);
+    this.onShortcut = this.onShortcut.bind(this);
 
     Object.assign(this, window.createPortalContent());
   }
@@ -1040,6 +1133,18 @@ class Component extends DCLogic {
   }
   isMap(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+  readLastLesson() {
+    try { return localStorage.getItem('dba_last_lesson_v1') || ''; } catch { return ''; }
+  }
+  saveLastLesson(id) {
+    try { if (id && id !== 'start') localStorage.setItem('dba_last_lesson_v1', id); } catch {}
+  }
+  readDrafts() {
+    try { const d = JSON.parse(localStorage.getItem('dba_quiz_drafts_v1') || '{}'); return this.isMap(d) ? d : {}; } catch { return {}; }
+  }
+  writeDrafts(drafts) {
+    try { localStorage.setItem('dba_quiz_drafts_v1', JSON.stringify(drafts)); } catch {}
   }
   withProgressLock(action, kind) {
     const locks = window.navigator?.locks;
@@ -1080,9 +1185,10 @@ class Component extends DCLogic {
     return saved?.version === 1 && this.isMap(saved.completed) && this.isMap(saved.quizResults) &&
       Object.entries(saved.completed).every(([id, done]) => Object.hasOwn(this.CONTENT, id) && done === true) &&
       Object.entries(saved.quizResults).every(([id, answers]) => {
+        if (!Array.isArray(answers) || !answers.every(a => typeof a === 'string')) return false;
         const quiz = this.state.quizData[id];
-        return !!quiz && Array.isArray(answers) && answers.length === quiz.questions.length &&
-          quiz.questions.every((q, i) => q.options.some(option => option.id === answers[i]));
+        return !quiz || (answers.length === quiz.questions.length &&
+          quiz.questions.every((q, i) => q.options.some(option => option.id === answers[i])));
       });
   }
   async importProgress(event) {
@@ -1090,7 +1196,6 @@ class Component extends DCLogic {
     const file = input.files?.[0];
     input.value = '';
     if (!file) return;
-    if (this.state.menuOpen) this.closeMenu();
     let saved;
     try {
       if (file.size > 1024 * 1024) throw new Error('Datei zu groß');
@@ -1100,10 +1205,18 @@ class Component extends DCLogic {
       this.setState({ storageError: 'Die Datei ist kein gültiger Lernportal-Lernstand oder größer als 1 MB.' });
       return;
     }
-    if (!window.confirm('Den Lernstand im Portal durch diese Sicherung ersetzen?')) return;
+    this.setState({ pendingImport: saved });
+  }
+  confirmImport() {
+    const saved = this.state.pendingImport;
+    if (!saved) return;
+    this.setState({ pendingImport: null });
     this.withProgressLock(() => {
       this.saveProgress(saved, 'progress', {}, () => this.setState(this.quizState(this.state.activeLessonId)));
     }, 'progress');
+  }
+  cancelImport() {
+    this.setState({ pendingImport: null });
   }
 
   storageErrorText(kind) {
@@ -1115,11 +1228,14 @@ class Component extends DCLogic {
   quizState(id, quizData = this.state.quizData) {
     const saved = this.state.quizResults[id];
     const quiz = quizData[id];
-    if (!quiz || !Array.isArray(saved) || saved.length !== quiz.questions.length ||
-        !quiz.questions.every((q, i) => q.options.some(option => option.id === saved[i]))) {
-      return { quizAnswers: {}, quizHints: {}, quizSubmitted: false };
+    if (!quiz) return { quizAnswers: {}, quizHints: {}, quizSubmitted: false };
+    if (Array.isArray(saved) && saved.length === quiz.questions.length &&
+        quiz.questions.every((q, i) => q.options.some(option => option.id === saved[i]))) {
+      return { quizAnswers: { ...saved }, quizHints: {}, quizSubmitted: true };
     }
-    return { quizAnswers: { ...saved }, quizHints: {}, quizSubmitted: true };
+    const draft = this.readDrafts()[id];
+    const draftOk = this.isMap(draft) && quiz.questions.every((q, i) => draft[i] == null || q.options.some(option => option.id === draft[i]));
+    return { quizAnswers: draftOk ? { ...draft } : {}, quizHints: {}, quizSubmitted: false };
   }
   // BEGIN SUCHE
   searchFold(text) {
@@ -1227,13 +1343,16 @@ class Component extends DCLogic {
       }
     }
     const closeDrawer = this.state.menuOpen;
-    this.setState({ activeLessonId: id, menuOpen: false, ...this.quizState(id) }, () => {
+    if (id !== 'start') this.saveLastLesson(id);
+    const lastLesson = id === 'start' ? this.state.lastLesson : id;
+    this.setState({ activeLessonId: id, menuOpen: false, lastLesson, ...this.quizState(id) }, () => {
       if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0;
       if (closeDrawer || focusContent) this.endMenuFocus('#portal-main');
     });
   }
   componentDidMount() {
     document.addEventListener('keydown', this.onEscape);
+    document.addEventListener('keydown', this.onShortcut);
     window.addEventListener?.('storage', this.onStorage);
     window.addEventListener?.('popstate', this.onLocation);
     window.addEventListener?.('hashchange', this.onLocation);
@@ -1243,16 +1362,17 @@ class Component extends DCLogic {
     this.drawerViewport.addEventListener('change', this.onDrawerViewport);
     const pickUpQuizData = (tries) => {
       if (window.QUIZ_DATA) {
-        this.setState({ quizData: window.QUIZ_DATA, ...this.quizState(this.state.activeLessonId, window.QUIZ_DATA) });
+        this.setState({ quizData: window.QUIZ_DATA, quizLoadError: false, ...this.quizState(this.state.activeLessonId, window.QUIZ_DATA) });
         return;
       }
-      if (tries <= 0) { console.error('quizData.js konnte nicht geladen werden – window.QUIZ_DATA fehlt.'); return; }
+      if (tries <= 0) { console.error('quizData.js konnte nicht geladen werden – window.QUIZ_DATA fehlt.'); this.setState({ quizLoadError: true }); return; }
       this.quizDataTimer = setTimeout(() => pickUpQuizData(tries - 1), 120);
     };
     pickUpQuizData(50);
   }
   componentWillUnmount() {
     document.removeEventListener('keydown', this.onEscape);
+    document.removeEventListener('keydown', this.onShortcut);
     window.removeEventListener?.('storage', this.onStorage);
     window.removeEventListener?.('popstate', this.onLocation);
     window.removeEventListener?.('hashchange', this.onLocation);
@@ -1265,6 +1385,15 @@ class Component extends DCLogic {
     else if (this.state.menuOpen) this.closeMenu();
     else return;
     e.preventDefault();
+  }
+  onShortcut(e) {
+    const target = e.target;
+    const tag = (target?.tagName || '').toLowerCase();
+    const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable;
+    if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K'))) {
+      e.preventDefault();
+      document.querySelector('.portal-search input')?.focus();
+    }
   }
   openMenu() {
     this.setState({ menuOpen: true }, () => {
@@ -1309,7 +1438,7 @@ class Component extends DCLogic {
     });
   }
   toggleGroup(id) {
-    this.setState(s => ({ openGroups: { ...s.openGroups, [id]: s.openGroups[id] === false ? true : false } }));
+    this.setState(s => ({ openGroups: { ...s.openGroups, [id]: !s.openGroups[id] } }));
   }
   toggleCompact(id) {
     this.setState(s => ({ compactOpen: { ...s.compactOpen, [id]: !s.compactOpen[id] } }));
@@ -1345,7 +1474,13 @@ class Component extends DCLogic {
   }
   selectQuizAnswer(qi, letter) {
     if (this.state.quizSubmitted) return;
-    this.setState(s => ({ quizAnswers: { ...s.quizAnswers, [qi]: letter } }));
+    this.setState(s => ({ quizAnswers: { ...s.quizAnswers, [qi]: letter } }), () => {
+      const id = this.state.activeLessonId;
+      if (id === 'start') return;
+      const drafts = this.readDrafts();
+      drafts[id] = this.state.quizAnswers;
+      this.writeDrafts(drafts);
+    });
   }
   toggleQuizHint(qi) {
     this.setState(s => ({ quizHints: { ...s.quizHints, [qi]: !s.quizHints[qi] } }));
@@ -1363,12 +1498,42 @@ class Component extends DCLogic {
       saved.quizResults[id] = answers;
       const active = this.state.activeLessonId === id;
       this.saveProgress(saved, 'quiz', active ? { quizSubmitted: true } : {}, () => {
+        const drafts = this.readDrafts();
+        delete drafts[id];
+        this.writeDrafts(drafts);
         if (active) document.querySelector('.portal-quiz-result')?.focus();
       });
     }, 'quiz');
   }
   retryQuiz() {
-    this.setState({ quizAnswers: {}, quizHints: {}, quizSubmitted: false }, () => {
+    const id = this.state.activeLessonId;
+    const drafts = this.readDrafts();
+    delete drafts[id];
+    this.writeDrafts(drafts);
+    const reset = { quizAnswers: {}, quizHints: {}, quizSubmitted: false };
+    const saved = this.readProgress();
+    if (saved && saved.quizResults && Object.hasOwn(saved.quizResults, id)) {
+      delete saved.quizResults[id];
+      this.saveProgress(saved, 'quiz', reset, () => document.querySelector('.portal-quiz input[type="radio"]')?.focus());
+      return;
+    }
+    this.setState(reset, () => document.querySelector('.portal-quiz input[type="radio"]')?.focus());
+  }
+  retryWrong() {
+    const id = this.state.activeLessonId;
+    const quiz = (this.state.quizData || {})[id];
+    if (!quiz) return;
+    const keep = {};
+    quiz.questions.forEach((q, i) => { if (this.state.quizAnswers[i] === q.correctAnswer) keep[i] = q.correctAnswer; });
+    const drafts = this.readDrafts();
+    drafts[id] = keep;
+    this.writeDrafts(drafts);
+    const saved = this.readProgress();
+    if (saved && saved.quizResults && Object.hasOwn(saved.quizResults, id)) {
+      delete saved.quizResults[id];
+      this.saveProgress(saved, 'quiz');
+    }
+    this.setState({ quizAnswers: keep, quizHints: {}, quizSubmitted: false }, () => {
       document.querySelector('.portal-quiz input[type="radio"]')?.focus();
     });
   }
@@ -1380,6 +1545,14 @@ class Component extends DCLogic {
       if (h.id === id) return { title: h.title, groupTitle: 'TaskSheets & Musterlösungen', groupCode: 'HubSpot', moduleLabel: 'HubSpot', code: h.code };
     }
     return {};
+  }
+  lessonLabel(id) {
+    const meta = this.findLesson(id) || {};
+    if (meta.title) return meta.title;
+    const raw = this.CONTENT[id];
+    if (raw?.hero?.title) return raw.hero.title;
+    const special = { dashboard: 'Unternehmensdashboard', landingpage: 'Landingpage', projekt: 'Meine Geschäftsidee – Entwicklung', kompakt: 'Kompakt-Übersicht' };
+    return special[id] || '';
   }
 
   grid(cols) {
@@ -1564,7 +1737,7 @@ class Component extends DCLogic {
     const dark = tone === 'dark';
     const toneBg = { teal:'var(--dba-teal-wash)', teal2:'var(--dba-teal-tint)', teal3:'var(--dba-teal-wash)', accent:'var(--dba-coral-wash)', red:'var(--dba-red-wash)', green:'var(--dba-green-wash)', amber:'var(--dba-amber-wash)', plum:'var(--dba-plum-wash)', sky:'var(--dba-sky-wash)', rose:'var(--dba-rose-wash)' };
     const toneBorder = { teal:'1px solid var(--dba-teal-line)', teal2:'1px solid var(--dba-teal-line)', teal3:'1px solid var(--dba-teal-line)', accent:'1px solid var(--dba-coral-line)', red:'1px solid var(--dba-red-line)', green:'1px solid var(--dba-green-line)', amber:'1px solid var(--dba-amber-line)', plum:'1px solid var(--dba-plum-line)', sky:'1px solid var(--dba-sky-line)', rose:'1px solid var(--dba-rose-line)' };
-    const toneSolid = { teal:'var(--dba-teal)', accent:accent, red:'var(--dba-red)', green:'var(--dba-green-ink)', amber:'var(--dba-amber-ink)', plum:'var(--dba-plum)', sky:'var(--dba-sky)', rose:'var(--dba-rose)' };
+    const toneSolid = { teal:'var(--dba-teal)', accent:(accent === '#E4694B' ? 'var(--dba-coral-ink)' : accent), red:'var(--dba-red)', green:'var(--dba-green-ink)', amber:'var(--dba-amber-ink)', plum:'var(--dba-plum)', sky:'var(--dba-sky)', rose:'var(--dba-rose)' };
     const chipTint = { teal:'var(--dba-teal-tint)', accent:'var(--dba-coral-tint)', red:'var(--dba-red-tint)', green:'var(--dba-green-tint)', amber:'var(--dba-amber-tint)', plum:'var(--dba-plum-tint)', sky:'var(--dba-sky-tint)', rose:'var(--dba-rose-tint)' };
     const chipBorder = { teal:'var(--dba-teal-line)', accent:'var(--dba-coral-line)', red:'var(--dba-red-line)', green:'var(--dba-green-line)', amber:'var(--dba-amber-line)', plum:'var(--dba-plum-line)', sky:'var(--dba-sky-line)', rose:'var(--dba-rose-line)' };
     const accentTone = toneSolid[tone] || null;
@@ -1610,7 +1783,7 @@ class Component extends DCLogic {
     o.badgeStyle = { position:'absolute', top:'16px', right:'16px', font:"700 11px 'Archivo',sans-serif", letterSpacing:'.08em', textTransform:'uppercase', color:'var(--dba-teal)', background:'var(--dba-teal-tint)', padding:'5px 9px', borderRadius:'99px' };
 
     o.hasBig = !!it.big; o.big = it.big || '';
-    const bigColor = it.bigColor || (it.bigTone === 'accent' ? accent : (accentTone || (dark ? 'var(--dba-teal-light)' : 'var(--dba-teal-deep)')));
+    const bigColor = it.bigColor || (it.bigTone === 'accent' ? (accent === '#E4694B' ? 'var(--dba-coral-ink)' : accent) : (accentTone || (dark ? 'var(--dba-teal-light)' : 'var(--dba-teal-deep)')));
     o.bigStyle = { font:'900 ' + (it.unit ? '26px' : '34px') + " 'Archivo',sans-serif", color:bigColor, letterSpacing:'-.02em', marginBottom:'10px', display:'flex', alignItems:'baseline', gap:'6px' };
     o.hasUnit = !!it.unit; o.unit = it.unit || '';
     o.unitStyle = { font:"600 13px 'Public Sans',sans-serif", color:'var(--dba-ink-muted)' };
@@ -1939,7 +2112,7 @@ class Component extends DCLogic {
       const done = lessons.filter(lesson => startDone[lesson.id]).length;
       const kids = mod.groups.map(group => startTopic(mod.id + '-' + group.code, group.code, group.title,
         group.lessons.map(lesson => lessonLeaf(lesson.id, lesson.id, lesson.title))));
-      return { ...startSection(id, mod.label, mod.title, kids, lessons.length + ' Lektionen'), num, description, total: lessons.length, done };
+      return { ...startSection(id, mod.label, mod.title, kids, lessons.length + ' Lektionen'), num, description, total: lessons.length, done, step:'false' };
     };
     const pendingMod = (num, title) => ({ pending:true, num, title });
     const startMods = [
@@ -2025,15 +2198,15 @@ class Component extends DCLogic {
         const lessons = grp.lessons.filter(l => q.length < 2 || searchIds.has(l.id)).map(l => {
           const isActive = l.id === active;
           const done = !!completed[l.id];
-          const rowStyle = { display:'flex', alignItems:'center', gap:'9px', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'8px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'13px', fontWeight:500, lineHeight:1.35, background: isActive ? 'rgba(255,255,255,0.08)' : 'transparent', color: isActive ? 'var(--dba-white)' : 'var(--dba-side-text)', boxShadow: isActive ? ('inset 2px 0 0 ' + accent) : 'none' };
+          const rowStyle = { display:'flex', alignItems:'center', gap:'9px', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'8px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'14px', fontWeight:500, lineHeight:1.35, background: isActive ? 'rgba(255,255,255,0.08)' : 'transparent', color: isActive ? 'var(--dba-white)' : 'var(--dba-side-text)', boxShadow: isActive ? ('inset 2px 0 0 ' + accent) : 'none' };
           const markStyle = done
             ? { width:'16px', height:'16px', borderRadius:'4px', background:accent, color:'var(--dba-white)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', flex:'0 0 auto' }
             : { width:'16px', height:'16px', borderRadius:'4px', border:'1.5px solid ' + (isActive ? accent : 'rgba(255,255,255,0.16)'), flex:'0 0 auto' };
           const numStyle = showNums ? { fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'12px', color:'var(--dba-side-muted)', minWidth:'34px', flex:'0 0 auto' } : { display:'none' };
-          return { id:l.id, code:l.id, title:l.title, active:isActive, done, mark: done ? '✓' : '', rowStyle, markStyle, numStyle, onClick: () => this.select(l.id) };
+          return { id:l.id, code:l.id, title:l.title, active:isActive, done, ariaCurrent: isActive ? 'page' : 'false', mark: done ? '✓' : '', rowStyle, markStyle, numStyle, onClick: () => this.select(l.id) };
         });
-        const open = q ? true : (openGroups[grp.id] !== false);
-        return { id:grp.id, code:grp.code, title:grp.title, lessons, open, caret: open ? '▾' : '▸', visible: lessons.length > 0, onToggle: () => this.toggleGroup(grp.id) };
+        const open = q ? true : !!openGroups[grp.id];
+        return { id:grp.id, bodyId:'grp-' + grp.id, code:grp.code, title:grp.title, lessons, open, caret: open ? '▾' : '▸', visible: lessons.length > 0, onToggle: () => this.toggleGroup(grp.id) };
       }).filter(g => g.visible);
       return { id:mod.id, label:mod.label, title:mod.title, weeksLabel: mod.weeks ? '· ' + mod.weeks : '', groups, visible: groups.length > 0 };
     }).filter(m => m.visible);
@@ -2047,7 +2220,7 @@ class Component extends DCLogic {
         const gid = 'nav-' + g.id;
         const gopen = !!openGroups[gid];
         return {
-          id:g.id, code:g.code, title:g.title, open:gopen, caret: gopen ? '▾' : '▸',
+          id:g.id, bodyId:'cg-' + g.id, code:g.code, title:g.title, open:gopen, caret: gopen ? '▾' : '▸',
           onToggle: () => this.toggleNav(gid),
           subs: g.subs.map((title, si) => ({ title, onClick: () => this.selectCompactSection(g.id, si) })),
         };
@@ -2074,17 +2247,25 @@ class Component extends DCLogic {
     const hubLessons = this.HUB.filter(h => q.length < 2 || searchIds.has(h.id)).map(h => {
       const isActive = h.id === active;
       const done = !!completed[h.id];
-      const rowStyle = { display:'flex', alignItems:'center', gap:'9px', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'8px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'13px', fontWeight:500, lineHeight:1.35, background: isActive ? 'rgba(255,255,255,0.08)' : 'transparent', color: isActive ? 'var(--dba-white)' : 'var(--dba-side-text)', boxShadow: isActive ? ('inset 2px 0 0 ' + accent) : 'none' };
+      const rowStyle = { display:'flex', alignItems:'center', gap:'9px', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'8px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'14px', fontWeight:500, lineHeight:1.35, background: isActive ? 'rgba(255,255,255,0.08)' : 'transparent', color: isActive ? 'var(--dba-white)' : 'var(--dba-side-text)', boxShadow: isActive ? ('inset 2px 0 0 ' + accent) : 'none' };
       const markStyle = done
         ? { width:'16px', height:'16px', borderRadius:'4px', background:accent, color:'var(--dba-white)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', flex:'0 0 auto' }
         : { width:'16px', height:'16px', borderRadius:'4px', border:'1.5px solid ' + (isActive ? accent : 'rgba(255,255,255,0.16)'), flex:'0 0 auto' };
       const numStyle = { fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'12px', color:'var(--dba-side-muted)', minWidth:'34px', flex:'0 0 auto' };
-      return { id:h.id, code:h.code, title:h.title, rowStyle, markStyle, numStyle, mark: done ? '✓' : '', onClick: () => this.select(h.id) };
+      return { id:h.id, code:h.code, title:h.title, ariaCurrent: isActive ? 'page' : 'false', rowStyle, markStyle, numStyle, mark: done ? '✓' : '', onClick: () => this.select(h.id) };
     });
 
     let total = 0, done = 0, flat = [];
     this.CURR.forEach(m => m.groups.forEach(g => g.lessons.forEach(l => { total++; if (completed[l.id]) done++; flat.push({ id:l.id, title:l.title }); })));
     const pct = total ? Math.round(done / total * 100) : 0;
+    const resumeId = this.state.lastLesson || '';
+    const resumeTitle = resumeId && resumeId !== 'start' ? this.lessonLabel(resumeId) : '';
+    const hasResume = !!resumeTitle;
+    const moreOpen = !!openGroups['nav-more'];
+    const moreNav = { open: moreOpen, caret: moreOpen ? '▾' : '▸', onToggle: () => this.toggleNav('nav-more') };
+    const quizCount = Object.keys(this.state.quizData || {}).length;
+    const quizDoneCount = Object.keys(this.state.quizResults || {}).filter(id => (this.state.quizData || {})[id]).length;
+    const quizProofLabel = quizCount ? ('Quiz-Nachweis: ' + quizDoneCount + ' von ' + quizCount + ' Quizzen ausgewertet') : 'Quiz-Nachweis: noch keine Quizdaten geladen';
 
     const isProject = active === 'projekt';
     const isDashboard = active === 'dashboard';
@@ -2101,24 +2282,37 @@ class Component extends DCLogic {
     const projectRowStyle = { display:'flex', alignItems:'center', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'7px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'13px', fontWeight:500, lineHeight:1.35, color: isProject ? 'var(--dba-white)' : 'var(--dba-side-text)', background: isProject ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: isProject ? ('inset 2px 0 0 ' + accent) : 'none' };
     const dashboardRowStyle = { display:'flex', alignItems:'center', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'7px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'13px', fontWeight:500, lineHeight:1.35, color: isDashboard ? 'var(--dba-white)' : 'var(--dba-side-text)', background: isDashboard ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: isDashboard ? ('inset 2px 0 0 ' + accent) : 'none' };
     const landingpageRowStyle = { display:'flex', alignItems:'center', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'7px 10px', borderRadius:'8px', margin:'1px 0', fontFamily:"'Public Sans',sans-serif", fontSize:'13px', fontWeight:500, lineHeight:1.35, color: isLandingpage ? 'var(--dba-white)' : 'var(--dba-side-text)', background: isLandingpage ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: isLandingpage ? ('inset 2px 0 0 ' + accent) : 'none' };
-    const leadpilotNavOpen = openGroups['nav-leadpilot-root'] !== false;
+    const leadpilotNavOpen = !!openGroups['nav-leadpilot-root'];
     const leadpilotNav = { open: leadpilotNavOpen, caret: leadpilotNavOpen ? '▾' : '▸', onToggle: () => this.toggleNav('nav-leadpilot-root') };
     const compactRowStyle = { display:'flex', alignItems:'center', gap:'10px', width:'100%', textAlign:'left', border:0, cursor:'pointer', padding:'10px 10px', borderRadius:'12px', color: isCompact ? 'var(--dba-white)' : 'var(--dba-side-label)', background: isCompact ? 'rgba(255,255,255,0.08)' : 'transparent', boxShadow: isCompact ? ('inset 2px 0 0 ' + accent) : 'none' };
     const prev = idx > 0 ? flat[idx - 1] : null;
     const next = (idx >= 0 && idx < flat.length - 1) ? flat[idx + 1] : null;
     const activeDone = !!completed[active];
+    const activeQuiz = (this.state.quizData || {})[active];
+    const activeQuizResult = (this.state.quizResults || {})[active];
+    const hasQuizScore = !!activeQuiz && Array.isArray(activeQuizResult);
+    const quizScore = hasQuizScore ? activeQuiz.questions.filter((qq, i) => activeQuizResult[i] === qq.correctAnswer).length : 0;
 
     return {
       modules, hubLessons, showProgress,
+      showSidebarProgress: showProgress && !isStart,
       isStart, isNotStart: !isStart, startMods, startSummary, startProgressSegments, onStartJump, startPraxis, startOverview, startApps, trainerLinks,
+      hasResume, resumeTitle, onResume: () => this.select(resumeId),
+      moreNav,
+      quizProofLabel,
       searchPlaceholder: isStart ? 'Lerninhalte suchen' : 'Alle Inhalte durchsuchen …',
-      startCurrent: isStart ? 'page' : undefined,
+      startCurrent: isStart ? 'page' : 'false',
       onStart: event => this.followPortalLink(event, 'start'),
       menuOpen: this.state.menuOpen,
       onExportProgress: () => this.exportProgress(),
       onImportProgress: e => this.importProgress(e),
+      hasPendingImport: !!this.state.pendingImport,
+      onConfirmImport: () => this.confirmImport(),
+      onCancelImport: () => this.cancelImport(),
       hasStorageNotice: !!this.state.storageError,
       storageNotice: this.state.storageError || '',
+      onDismissStorage: () => this.setState({ storageError: null }),
+      quizLoadError: !!this.state.quizLoadError,
       onSkip: event => {
         event.preventDefault();
         document.getElementById('portal-main')?.focus();
@@ -2176,10 +2370,15 @@ class Component extends DCLogic {
       hero: styled.hero, sections: styled.sections, pills: styled.pills, hasPills: styled.hasPills,
       activeCode: isHub ? (meta.code || active) : active, activeTitle: meta.title || '', activeGroupTitle: meta.groupTitle || '',
       pct,
-      progressFillStyle: { height:'100%', width: pct + '%', background: accent, borderRadius:'99px', transition:'width .35s ease' },
+      progressFillStyle: { height:'100%', width:'100%', transform:'scaleX(' + (pct / 100) + ')', transformOrigin:'left center', background: accent, borderRadius:'99px', transition:'transform 350ms var(--ease-out)' },
       progressText: done + ' von ' + total + ' Lektionen abgeschlossen',
-      goSample: () => this.select('1.1.2'),
-      completeBtnLabel: activeDone ? '✓ Als erledigt markiert' : 'Als erledigt markieren',
+      goSample: () => this.select(flat[0] ? flat[0].id : 'start'),
+      sampleLabel: flat[0] ? ('Zur ersten Lektion ' + flat[0].id + ' →') : 'Zur Startseite →',
+      hasQuizScore, quizScore, quizTotal: activeQuiz ? activeQuiz.questions.length : 0,
+      projectCurrent: isProject ? 'page' : 'false',
+      dashboardCurrent: isDashboard ? 'page' : 'false',
+      landingpageCurrent: isLandingpage ? 'page' : 'false',
+      completeBtnLabel: activeDone ? '✓ Erledigt – klicken zum Zurücksetzen' : 'Als erledigt markieren',
       completeBtnStyle: activeDone
         ? { display:'inline-flex', alignItems:'center', gap:'8px', padding:'11px 18px', borderRadius:'12px', border:'1px solid ' + accent, background: accent, color:'var(--dba-white)', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'14px', cursor:'pointer' }
         : { display:'inline-flex', alignItems:'center', gap:'8px', padding:'11px 18px', borderRadius:'12px', border:'1px solid var(--dba-teal-deep)', background:'var(--dba-teal-deep)', color:'var(--dba-white)', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'14px', cursor:'pointer' },
@@ -2212,7 +2411,7 @@ class Component extends DCLogic {
       const hintOpen = !!hints[qi];
       return {
         qi, num: qi + 1, groupName: 'quiz-' + qi, question: q.question,
-        hintOpen, hintText: q.hint,
+        hintOpen, hintText: q.hint, hintId: 'quiz-hint-' + qi,
         hintBtnLabel: hintOpen ? 'Tipp ausblenden' : 'Tipp',
         onToggleHint: () => this.toggleQuizHint(qi),
         resultIcon: isCorrectQ ? '✓' : '✕',
@@ -2233,7 +2432,7 @@ class Component extends DCLogic {
           return {
             letter: badgeText, text: a.text, disabled: submitted, checked: isSelected,
             onChange: () => this.selectQuizAnswer(qi, a.id),
-            buttonStyle: { display:'flex', alignItems:'center', gap:'13px', width:'100%', textAlign:'left', borderRadius:'12px', border:'1.5px solid ' + borderColor, background:bg, padding:'13px 16px', cursor: submitted ? 'default' : 'pointer', fontFamily:"'Public Sans',sans-serif", fontWeight:500, fontSize:'14px', lineHeight:1.5, color:'var(--dba-ink)' },
+            buttonStyle: { display:'flex', alignItems:'center', gap:'13px', width:'100%', textAlign:'left', borderRadius:'12px', border:'1.5px solid ' + borderColor, background:bg, padding:'13px 16px', cursor: submitted ? 'default' : 'pointer', fontFamily:"'Public Sans',sans-serif", fontWeight:500, fontSize:'14px', lineHeight:1.5, color:'var(--dba-ink)', transition:'border-color 140ms var(--ease-out), background-color 140ms var(--ease-out)' },
             badgeStyle: { flex:'0 0 auto', width:'25px', height:'25px', borderRadius:'8px', display:'flex', alignItems:'center', justifyContent:'center', fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'12px', background:badgeBg, color:badgeColor },
           };
         }),
@@ -2245,12 +2444,22 @@ class Component extends DCLogic {
       intro: lessonQuiz.intro || '',
       hasIntro: !!lessonQuiz.intro,
       questions,
+      answeredCount,
+      total: QUIZ.length,
       progressLabel: submitted ? 'Quiz ausgewertet' : (answeredCount + ' von ' + QUIZ.length + ' Fragen beantwortet'),
       progressOuterStyle: { height:'6px', background:'var(--dba-paper-3)', borderRadius:'99px', overflow:'hidden', marginTop:'12px' },
-      progressFillStyle: { height:'100%', width: (submitted ? 100 : Math.round(answeredCount / QUIZ.length * 100)) + '%', background: submitted ? GREEN_SOLID : accent, borderRadius:'99px', transition:'width .3s ease' },
+      progressFillStyle: { height:'100%', width:'100%', transform:'scaleX(' + (submitted ? 1 : answeredCount / QUIZ.length) + ')', transformOrigin:'left center', background: submitted ? GREEN_SOLID : accent, borderRadius:'99px', transition:'transform 300ms var(--ease-out)' },
       submitDisabled: !allAnswered || submitted,
       showSubmit: !submitted,
       onRetry: () => this.retryQuiz(),
+      canRetryWrong: submitted && score < QUIZ.length,
+      onRetryWrong: () => this.retryWrong(),
+      resultFeedback: submitted && score < QUIZ.length
+        ? (score >= QUIZ.length / 2
+          ? 'Gut unterwegs – die Hälfte sitzt schon. Wiederhole die markierten Fragen, bevor du weitergehst.'
+          : 'Noch nicht sitzen. Lies die markierten Fragen noch einmal und wiederhole sie direkt.')
+        : '',
+      resultFeedbackColor: score >= QUIZ.length / 2 ? 'var(--dba-teal-deep)' : 'var(--dba-red-ink)',
       submitStyle: (allAnswered && !submitted)
         ? { display:'inline-flex', alignItems:'center', padding:'12px 24px', borderRadius:'12px', border:'0', background:accent, color:'var(--dba-white)', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'14px', cursor:'pointer' }
         : { display:'inline-flex', alignItems:'center', padding:'12px 24px', borderRadius:'12px', border:'1px solid var(--dba-line)', background:'var(--dba-paper-3)', color:'var(--dba-side-text)', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'14px', cursor:'not-allowed' },
