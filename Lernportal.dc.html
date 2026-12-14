@@ -1187,12 +1187,12 @@ class Component extends DCLogic {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  validProgress(saved) {
+  validProgress(saved, quizData = this.state.quizData) {
     return saved?.version === 1 && this.isMap(saved.completed) && this.isMap(saved.quizResults) &&
       Object.entries(saved.completed).every(([id, done]) => Object.hasOwn(this.CONTENT, id) && done === true) &&
       Object.entries(saved.quizResults).every(([id, answers]) => {
         if (!Array.isArray(answers) || !answers.every(a => typeof a === 'string')) return false;
-        const quiz = this.state.quizData[id];
+        const quiz = quizData[id];
         return !quiz || (answers.length === quiz.questions.length &&
           quiz.questions.every((q, i) => q.options.some(option => option.id === answers[i])));
       });
@@ -1206,9 +1206,17 @@ class Component extends DCLogic {
     try {
       if (file.size > 1024 * 1024) throw new Error('Datei zu groß');
       saved = JSON.parse(await file.text());
-      if (!this.validProgress(saved)) throw new Error('Ungültiges Format');
-    } catch {
-      this.setState({ storageError: 'Die Datei ist kein gültiger Lernportal-Lernstand oder größer als 1 MB.' });
+      const hasQuizResults = saved && this.isMap(saved.quizResults) && Object.keys(saved.quizResults).length > 0;
+      let quizData = this.state.quizData;
+      if (hasQuizResults && !(quizData && Object.keys(quizData).length)) {
+        quizData = await this.ensureQuizData();
+        if (!quizData) throw new Error('Quizdaten nicht verfügbar');
+      }
+      if (!this.validProgress(saved, quizData || {})) throw new Error('Ungültiges Format');
+    } catch (error) {
+      this.setState({ storageError: error && error.message === 'Quizdaten nicht verfügbar'
+        ? 'Die Quizdaten konnten nicht geladen werden, deshalb lässt sich der Lernstand gerade nicht prüfen. Lade die Seite neu und versuche den Import erneut.'
+        : 'Die Datei ist kein gültiger Lernportal-Lernstand oder größer als 1 MB.' });
       return;
     }
     this.setState({ pendingImport: saved });
@@ -1371,19 +1379,27 @@ class Component extends DCLogic {
   ensureQuizData() {
     if (window.QUIZ_DATA) {
       if (this.state.quizData !== window.QUIZ_DATA) this.setState({ quizData: window.QUIZ_DATA, quizLoadError: false, ...this.quizState(this.state.activeLessonId, window.QUIZ_DATA) });
-      return;
+      return Promise.resolve(window.QUIZ_DATA);
     }
-    if (this.quizScript) return;
+    if (this.quizLoadPromise) return this.quizLoadPromise;
     const bundledQuiz = typeof window !== 'undefined' && window.__resources && window.__resources.quizDataJs;
     const script = document.createElement('script');
     script.src = bundledQuiz || './quizData.js';
-    script.onload = () => {
-      if (window.QUIZ_DATA) this.setState({ quizData: window.QUIZ_DATA, quizLoadError: false, ...this.quizState(this.state.activeLessonId, window.QUIZ_DATA) });
-      else this.setState({ quizLoadError: true });
-    };
-    script.onerror = () => this.setState({ quizLoadError: true });
+    this.quizLoadPromise = new Promise(resolve => {
+      script.onload = () => {
+        if (window.QUIZ_DATA) {
+          this.setState({ quizData: window.QUIZ_DATA, quizLoadError: false, ...this.quizState(this.state.activeLessonId, window.QUIZ_DATA) });
+          resolve(window.QUIZ_DATA);
+        } else {
+          this.setState({ quizLoadError: true });
+          resolve(null);
+        }
+      };
+      script.onerror = () => { this.setState({ quizLoadError: true }); resolve(null); };
+    });
     document.head.appendChild(script);
     this.quizScript = script;
+    return this.quizLoadPromise;
   }
   componentDidMount() {
     document.addEventListener('keydown', this.onEscape);
