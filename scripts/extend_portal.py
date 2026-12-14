@@ -47,7 +47,7 @@ def offline_bundle(source, generated):
         path = match[1]
         return f'<script src="{resource(path, generated.get(path))}"></script>'
 
-    template = re.sub(r'<script src="\./([^"]+)"></script>', script, source)
+    template = re.sub(r'<script\b[^>]*\bsrc="\./([^"]+)"[^>]*></script>', script, source)
     if 'quizData.js' in generated:
         external.append({'id': 'quizDataJs', 'uuid': resource('quizData.js', generated['quizData.js'])})
     font_dir = 'assets/vendor/portal-fonts'

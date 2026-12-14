@@ -10,13 +10,16 @@
 <meta property="og:description" content="Lektionen, Glossar und Zertifizierungstraining für DBA Batch 8.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="assets/share-dba.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2322707B%27/%3E%3Ctext x=%2716%27 y=%2720%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27700%27 font-size=%2711%27 fill=%27white%27%3EDBA%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./assets/vendor/react-18.3.1.min.js"></script>
-<script src="./assets/vendor/react-dom-18.3.1.min.js"></script>
-<script src="./content/portal-content.js"></script>
-<script src="./support.js"></script>
+<script defer src="./assets/vendor/react-18.3.1.min.js"></script>
+<script defer src="./assets/vendor/react-dom-18.3.1.min.js"></script>
+<script defer src="./content/portal-content.js"></script>
+<script defer src="./support.js"></script>
 <meta name="ext-resource-dependency" content="assets/leadpilot-logo-wide.webp" data-resource-id="imgLogoWide" />
 <meta name="ext-resource-dependency" content="assets/apps/ihk-trainer-logo.png" data-resource-id="imgIhkTrainerLogo" />
 <meta name="ext-resource-dependency" content="assets/apps/salesforce-trainer-logo.jpg" data-resource-id="imgSfTrainerLogo" />
@@ -31,6 +34,7 @@
 <meta name="ext-resource-dependency" content="smarketing-infografik-bundled.html" data-resource-id="smarketingHtml" />
 </head>
 <body>
+<div id="boot-status" role="status" aria-live="polite" style="position:fixed;inset:0;display:grid;place-items:center;z-index:-1;background:#14161C;color:#AEB3BE;font:600 14px/1.5 'Public Sans',sans-serif">Lernportal lädt …</div>
 <template id="__bundler_thumbnail" data-bg-color="#14161C">
   <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
     <rect width="1200" height="800" fill="#14161C"/>
@@ -66,7 +70,11 @@
     color-scheme:light;
   }
   *{box-sizing:border-box}
+  html{-webkit-tap-highlight-color:rgba(34,112,123,.18)}
   .portal-search input::placeholder{color:var(--dba-ink-muted);opacity:1}
+  .portal-search-clear{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:var(--dba-ink-muted);cursor:pointer;font:600 18px/1 'Public Sans',sans-serif;transition:background-color var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+  .portal-search-clear:active{transform:translateY(-50%) scale(.92)}
+  .portal-search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);z-index:1;color:var(--dba-ink-muted);font-size:16px;pointer-events:none}
   .portal-search input:focus-visible{outline:2px solid var(--dba-teal);outline-offset:2px;border-color:var(--dba-teal)}
   .portal-backup summary{cursor:pointer;min-height:32px;display:flex;align-items:center;font:600 13px/1.3 'Public Sans',sans-serif;color:var(--dba-side-strong)}
   .portal-backup button{min-height:36px;padding:8px 14px;margin-top:6px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:transparent;color:var(--dba-side-strong);font:600 13px/1 'Public Sans',sans-serif;cursor:pointer}
@@ -99,7 +107,7 @@
   }
   .portal-sidebar{flex:0 0 320px;width:320px;display:flex;flex-direction:column;background:var(--dba-night);border-right:1px solid rgba(255,255,255,.05)}
   .portal-menu,.portal-drawer-close,.portal-drawer-scrim{display:none}
-  .portal-skip{position:fixed;top:8px;left:8px;z-index:150;transform:translateY(-200%);padding:12px;color:var(--dba-white);background:var(--dba-teal-deep);border-radius:8px}
+  .portal-skip{position:fixed;top:8px;left:8px;z-index:150;display:inline-flex;align-items:center;min-height:44px;transform:translateY(-200%);padding:12px;color:var(--dba-white);background:var(--dba-teal-deep);border-radius:8px}
   .portal-skip:focus{transform:none}
   .portal-shell :focus-visible{outline:2px solid var(--dba-teal);outline-offset:3px}
   .portal-sidebar :focus-visible,.portal-overlay :focus-visible{outline-color:var(--dba-teal-light)}
@@ -247,6 +255,8 @@
     .portal-menu{color:var(--dba-teal-deep);background:var(--dba-white);border-color:var(--dba-line)}
     .portal-drawer-close{margin:8px 12px;color:var(--dba-side-strong);background:transparent;border-color:rgba(255,255,255,.22)}
     .portal-sidebar nav button,.portal-sidebar nav a{min-height:44px}
+    .portal-sidebar .portal-backup summary,.portal-sidebar .portal-backup button,.portal-sidebar .portal-backup input[type=file],.portal-sidebar .portal-help-block summary,.portal-more-toggle,.portal-resume-row,.portal-start-leaf,.portal-start-nav,.portal-start-topic,.portal-search input,.portal-skip,.kc-resume button,.kc-progress-actions button,.kc-shortcuts a{min-height:44px}
+    .portal-search-clear{width:44px;height:44px}
     .portal-header{padding:0 16px!important;gap:10px!important;height:60px!important}
     .portal-crumb{display:none!important}
     .portal-search{width:auto!important;max-width:none!important;min-width:0;flex:1!important}
@@ -283,37 +293,44 @@
   .kc-resume-label{display:block;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-teal)}
   .kc-resume-title{display:block;margin-top:5px;font:700 15px/1.3 'Archivo',sans-serif;color:var(--dba-ink)}
   .kc-resume button{min-height:40px;padding:8px 16px;border:0;border-radius:12px;background:var(--dba-teal);color:var(--dba-white);font:700 13px 'Archivo',sans-serif;cursor:pointer;transition:background-color var(--dur-base) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
-  .kc-resume button:hover{background:var(--dba-teal-deep)}
   .kc-resume button:active{transform:scale(.97)}
   .kc-progress-note{margin:8px 0 0;color:var(--dba-ink-muted);font-size:12px;line-height:1.45}
+  .kc kbd{font:600 11px 'Public Sans',sans-serif;color:var(--dba-ink-soft);background:var(--dba-paper-3);border:1px solid var(--dba-line);border-radius:4px;padding:1px 5px}
   .kc-progress-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .kc-progress-actions button{min-height:40px;padding:8px 16px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);color:var(--dba-teal-deep);font:700 13px 'Archivo',sans-serif;cursor:pointer;transition:background-color var(--dur-base) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
-  .kc-progress-actions button:hover{background:var(--dba-teal-wash)}
   .kc-progress-actions button:active{transform:scale(.97)}
   .portal-help-block p{margin:8px 0 0;font:400 12px/1.55 'Public Sans',sans-serif;color:var(--dba-side-subtle)}
   .portal-help-block kbd{font:600 11px 'Public Sans',sans-serif;color:var(--dba-side-strong);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:1px 5px}
   .portal-import-confirm{margin-top:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(255,255,255,.06)}
   .portal-import-confirm p{margin:0 0 8px;font:600 12px/1.5 'Public Sans',sans-serif;color:var(--dba-side-strong)}
   .portal-import-confirm button{min-height:36px;padding:6px 12px;margin:0 6px 0 0;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--dba-side-strong);font:600 12px 'Public Sans',sans-serif;cursor:pointer}
-  .portal-import-confirm button[data-primary="true"]{background:var(--dba-coral);border-color:var(--dba-coral);color:var(--dba-white)}
+  .portal-import-confirm button[data-primary="true"]{background:var(--dba-coral-ink);border-color:var(--dba-coral-ink);color:var(--dba-white)}
   .portal-storage-alert{display:flex;align-items:flex-start;gap:12px}
   .portal-storage-alert button{margin-left:auto;flex:none;width:32px;height:32px;border:1px solid var(--dba-red-line);border-radius:6px;background:transparent;color:var(--dba-red-ink);font:700 14px/1 'Public Sans',sans-serif;cursor:pointer}
   .portal-more-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--dba-side-label);font:700 14px 'Archivo',sans-serif;cursor:pointer}
-  .portal-more-toggle:hover{background:rgba(255,255,255,.05)}
+  .portal-more-toggle:active{background:rgba(255,255,255,.09)}
   .portal-resume-row{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:8px 10px;margin-top:2px;border:1px solid rgba(127,199,185,.35);border-radius:8px;background:rgba(127,199,185,.08);color:var(--dba-side-strong);font:600 13px/1.35 'Public Sans',sans-serif;text-align:left;cursor:pointer}
-  .portal-resume-row:hover{background:rgba(127,199,185,.16)}
   .portal-resume-row span:last-child{color:var(--dba-teal-light);flex:none}
   .portal-quiz-note{margin:12px 0 0;padding:10px 12px;border:1px solid var(--dba-red-line);border-radius:8px;background:var(--dba-red-wash);color:var(--dba-red-ink);font:600 13px/1.5 'Public Sans',sans-serif}
   .portal-quiz-feedback{margin:0 0 14px;font:600 14px/1.5 'Public Sans',sans-serif}
   .portal-quiz-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:26px}
   .portal-quiz-retry-wrong{min-height:44px;padding:10px 18px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);color:var(--dba-ink-soft);font:700 13px 'Archivo',sans-serif;cursor:pointer}
-  .portal-quiz-retry-wrong:hover{background:var(--dba-paper-3)}
   @media (hover:hover) and (pointer:fine){
+    .kc-resume button:hover{background:var(--dba-teal-deep)}
+    .kc-progress-actions button:hover{background:var(--dba-teal-wash)}
+    .portal-more-toggle:hover{background:rgba(255,255,255,.05)}
+    .portal-resume-row:hover{background:rgba(127,199,185,.16)}
+    .portal-quiz-retry-wrong:hover{background:var(--dba-paper-3)}
+    .portal-search-clear:hover{background:var(--dba-paper-3);color:var(--dba-ink-2)}
     button.kc-module-row:hover,button.kc-resource-row:hover,.kc-toggle:hover,.kc-mode:hover{background:var(--tone-bg)}
     .kc a.kc-mode:hover>strong{text-decoration:underline}
     .portal-backup button:hover{background:rgba(255,255,255,.08)}
     .portal-start-nav:hover{background:rgba(255,255,255,.08)}
     .portal-start-topic:hover,a.portal-start-leaf:hover{background:var(--tone-bg)}
+  }
+  @media (max-width:900px){
+    .kc-resume button,.kc-progress-actions button,.portal-resume-row,.portal-start-leaf,.portal-start-nav,.portal-start-topic,.portal-sidebar .portal-backup summary,.portal-sidebar .portal-backup button,.portal-sidebar .portal-backup input[type=file],.portal-sidebar .portal-help-block summary,.portal-more-toggle,.portal-search input,.portal-skip,.kc-shortcuts a{min-height:44px!important}
+    .portal-search-clear{width:44px!important;height:44px!important}
   }
 </style>
 </helmet>
@@ -327,7 +344,7 @@
     <div style="padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.06)">
       <a class="portal-brand" href="#lektion=start" onClick="{{ onStart }}" aria-label="Digital Sales Academy Batch 8 · Lernportal – zur Startseite">
         <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,var(--dba-teal),var(--dba-teal-deep));display:flex;align-items:center;justify-content:center;font:900 15px 'Archivo',sans-serif;color:var(--dba-white);letter-spacing:.02em;flex:0 0 auto">DBA</div>
-        <div style="min-width:0">
+        <div style="min-width:0" translate="no">
           <div style="font:800 15px/1.15 'Archivo',sans-serif;color:var(--dba-white);letter-spacing:-.01em">Digital Sales Academy</div>
           <div style="font:600 12px/1.2 'Public Sans',sans-serif;color:var(--dba-side-subtle);letter-spacing:.03em;margin-top:2px">Batch 8 · Lernportal</div>
         </div>
@@ -335,9 +352,15 @@
     </div>
 
     <nav aria-label="Kursnavigation" style="flex:1;overflow-y:auto;padding:12px 12px 8px">
+      <sc-if value="{{ searchHasQuery }}">
+        <div class="portal-search-note" role="status" style="display:flex;align-items:center;gap:8px;margin:0 10px 8px;padding:8px 10px;border-radius:8px;background:rgba(127,199,185,.1);font:500 12px/1.4 'Public Sans',sans-serif;color:var(--dba-side-subtle)">
+          <span style="flex:1;min-width:0">Suche aktiv – Navigation gefiltert</span>
+          <button type="button" onClick="{{ onSearchClear }}" style="border:0;background:transparent;color:var(--dba-teal-light);font:700 12px 'Public Sans',sans-serif;cursor:pointer;padding:4px 6px;border-radius:6px">Alle anzeigen</button>
+        </div>
+      </sc-if>
       <a class="portal-start-nav" href="#lektion=start" aria-current="{{ startCurrent }}" onClick="{{ onStart }}">Startseite</a>
       <sc-if value="{{ hasResume }}">
-        <button type="button" class="portal-resume-row" onClick="{{ onResume }}"><span style="flex:1;min-width:0">Weiter: {{ resumeTitle }}</span><span aria-hidden="true">→</span></button>
+        <button type="button" class="portal-resume-row" onClick="{{ onResume }}"><span style="flex:1;min-width:0">Weiterlernen: {{ resumeTitle }}</span><span aria-hidden="true">→</span></button>
       </sc-if>
       <sc-for list="{{ modules }}" as="mod" hint-placeholder-count="2">
         <div style="padding:16px 10px 2px;display:flex;align-items:baseline;gap:8px">
@@ -355,7 +378,7 @@
             <div id="{{ grp.bodyId }}" style="padding:2px 0 4px 0;margin:2px 0 4px 22px;border-left:1px solid rgba(255,255,255,.08)">
               <sc-for list="{{ grp.lessons }}" as="les" hint-placeholder-count="3">
                 <button onClick="{{ les.onClick }}" aria-current="{{ les.ariaCurrent }}" style="{{ les.rowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
-                  <span style="{{ les.markStyle }}">{{ les.mark }}</span>
+                  <span aria-hidden="true" style="{{ les.markStyle }}">{{ les.mark }}</span><span class="portal-sr-only">{{ les.markLabel }}</span>
                   <span style="{{ les.numStyle }}">{{ les.code }}</span>
                   <span style="flex:1;min-width:0">{{ les.title }}</span>
                 </button>
@@ -367,7 +390,7 @@
 
       <div style="margin:16px 10px 0">
         <button type="button" class="portal-more-toggle" aria-expanded="{{ moreNav.open }}" aria-controls="portal-more" onClick="{{ moreNav.onToggle }}">
-          <span>Kurse &amp; Nachschlagen</span><span aria-hidden="true" style="color:var(--dba-side-muted);font-size:12px">{{ moreNav.caret }}</span>
+          <span>Mehr &amp; Nachschlagen</span><span aria-hidden="true" style="color:var(--dba-side-muted);font-size:12px">{{ moreNav.caret }}</span>
         </button>
       </div>
       <div id="portal-more">
@@ -383,7 +406,7 @@
       </div>
       <sc-for list="{{ hubLessons }}" as="les" hint-placeholder-count="7">
         <button onClick="{{ les.onClick }}" aria-current="{{ les.ariaCurrent }}" style="{{ les.rowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
-          <span style="{{ les.markStyle }}">{{ les.mark }}</span>
+          <span aria-hidden="true" style="{{ les.markStyle }}">{{ les.mark }}</span><span class="portal-sr-only">{{ les.markLabel }}</span>
           <span style="{{ les.numStyle }}">{{ les.code }}</span>
           <span style="flex:1;min-width:0">{{ les.title }}</span>
         </button>
@@ -395,7 +418,7 @@
         <span style="font:600 11px/1 'Public Sans',sans-serif;color:var(--dba-side-muted)">· Praxisprojekt</span>
       </div>
       <button aria-expanded="{{ leadpilotNav.open }}" onClick="{{ leadpilotNav.onToggle }}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px 10px;border-radius:12px" style-hover="background:rgba(255,255,255,0.06)">
-        <span style="flex:0 0 auto;width:30px;height:26px;display:flex;align-items:center;justify-content:center"><img src="assets/leadpilot-logo-final.png" alt="LeadPilot" width="30" height="26" style="width:100%;height:100%;object-fit:contain;display:block"></span>
+        <span style="flex:0 0 auto;width:30px;height:26px;display:flex;align-items:center;justify-content:center"><img src="assets/leadpilot-logo-96.webp" alt="LeadPilot" width="96" height="43" style="width:100%;height:100%;object-fit:contain;display:block"></span>
         <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
           <span style="font:700 14px/1.25 'Public Sans',sans-serif;color:var(--dba-side-label)">LeadPilot - Ein fiktives Unternehmen</span>
           <span style="font:500 11px/1.2 'Public Sans',sans-serif;color:var(--dba-side-muted)">Unternehmensprojekt</span>
@@ -480,9 +503,12 @@
       <!-- END TRAINER-NAV -->
       </sc-if>
       </div>
+    </nav>
+    <div class="portal-sidebar-tools" style="flex:0 0 auto;max-height:50vh;overflow-y:auto">
       <details class="portal-backup" style="margin:12px;color:var(--dba-side-strong)">
         <summary>Lernstand sichern</summary>
         <button type="button" onClick="{{ onExportProgress }}">Exportieren</button>
+        <sc-if value="{{ backupNotice }}"><p class="portal-backup-note" role="status" style="margin:6px 0 0;font:500 12px/1.45 'Public Sans',sans-serif;color:var(--dba-teal-light)">{{ backupNotice }}</p></sc-if>
         <label style="display:block;margin-top:8px">Sicherung importieren
           <input style="display:block;width:100%" type="file" accept=".json,application/json" onChange="{{ onImportProgress }}">
         </label>
@@ -501,7 +527,7 @@
         <p>Tastatur: <kbd>/</kbd> oder <kbd>⌘</kbd>+<kbd>K</kbd> springt in die Suche, <kbd>Esc</kbd> schließt Suche und Menü.</p>
       </details>
       <div style="height:12px"></div>
-    </nav>
+    </div>
 
     <sc-if value="{{ showSidebarProgress }}" hint-placeholder-val="{{ true }}">
       <div style="flex:0 0 auto;padding:15px 18px 18px;border-top:1px solid rgba(255,255,255,.06)">
@@ -538,13 +564,14 @@
         </sc-if>
       </nav>
       <div class="portal-search" onKeyDown="{{ onSearchKey }}" style="position:relative;width:300px;max-width:40vw;flex:0 0 auto">
-        <input role="combobox" type="search" aria-haspopup="listbox" aria-expanded="{{ searchExpanded }}" aria-activedescendant="{{ searchActiveDesc }}" aria-controls="portal-search-results" aria-autocomplete="list" aria-label="Alle Inhalte durchsuchen" name="portal-search" autocomplete="off" spellcheck="false" value="{{ query }}" onChange="{{ onSearch }}" placeholder="{{ searchPlaceholder }}" style="width:100%;height:40px;padding:0 36px 0 38px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);font:400 14px 'Public Sans',sans-serif;color:var(--dba-ink-2)" style-focus="border-color:var(--dba-teal)"/>
-        <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dba-ink-muted);font-size:16px;pointer-events:none">⌕</span>
+        <label class="portal-sr-only" for="portal-search-input">Alle Inhalte durchsuchen</label>
+        <input id="portal-search-input" role="combobox" type="search" aria-haspopup="listbox" aria-expanded="{{ searchExpanded }}" aria-activedescendant="{{ searchActiveDesc }}" aria-controls="portal-search-results" aria-autocomplete="list" aria-label="Alle Inhalte durchsuchen" name="portal-search" autocomplete="off" spellcheck="false" value="{{ query }}" onChange="{{ onSearch }}" placeholder="{{ searchPlaceholder }}" style="width:100%;height:40px;padding:0 36px 0 38px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);font:400 14px 'Public Sans',sans-serif;color:var(--dba-ink-2)" style-focus="border-color:var(--dba-teal)"/>
+        <span class="portal-search-icon" aria-hidden="true">⌕</span>
         <span class="portal-sr-only" role="status">{{ searchAnnouncement }}</span>
         <!-- BEGIN SUCHE -->
         <sc-if value="{{ searchHasQuery }}" hint-placeholder-val="{{ false }}">
           <div>
-            <button onClick="{{ onSearchClear }}" type="button" aria-label="Suche leeren" title="Suche leeren" style="position:absolute;right:5px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:var(--dba-ink-muted);cursor:pointer;font:600 18px/1 'Public Sans',sans-serif" style-hover="background:var(--dba-paper-3);color:var(--dba-ink-2)">×</button>
+            <button onClick="{{ onSearchClear }}" type="button" class="portal-search-clear" aria-label="Suche leeren" title="Suche leeren">×</button>
             <div id="portal-search-results" role="{{ searchListRole }}" aria-label="Suchergebnisse" style="position:absolute;top:48px;right:0;width:460px;max-width:calc(100vw - 32px);max-height:70vh;overflow-y:auto;background:var(--dba-white);border:1px solid var(--dba-line);border-radius:16px;box-shadow:0 18px 40px rgba(20,23,30,.14);padding:8px;z-index:40">
               <sc-if value="{{ searchHasNoHits }}"><div style="padding:8px 10px 6px;font:800 11px/1.3 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-ink-muted)">{{ searchSummary }}</div></sc-if>
               <sc-for list="{{ searchResults }}" as="r" hint-placeholder-count="3">
@@ -573,7 +600,7 @@
                 <span class="kc-resume-label">{{ continueLabel }}</span>
                 <span class="kc-resume-title">{{ continueTitle }}</span>
               </div>
-              <button type="button" onClick="{{ onContinue }}">Fortsetzen <span aria-hidden="true">→</span></button>
+              <button type="button" onClick="{{ onContinue }}">Weiterlernen <span aria-hidden="true">→</span></button>
             </div>
           </div>
 
@@ -587,6 +614,7 @@
                   <sc-for list="{{ startProgressSegments }}" as="segment"><span style="{{ segment }}"></span></sc-for>
                 </div>
                 <p class="kc-progress-note">Dein Lernstand liegt nur in diesem Browser.</p>
+                <p class="kc-progress-note">Hilfe: <kbd>/</kbd> oder <kbd>⌘</kbd>+<kbd>K</kbd> sucht, <kbd>Esc</kbd> schließt. Sicherung und Import liegen in der Seitenleiste.</p>
                 <div class="kc-progress-actions">
                   <button type="button" onClick="{{ onExportProgress }}">Lernstand sichern</button>
                 </div>
@@ -750,7 +778,6 @@
               <span style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid var(--dba-teal-line);border-radius:99px;background:var(--dba-teal-tint);font:600 13px/1 'Public Sans',sans-serif;color:var(--dba-teal-deep)">Quiz {{ quizScore }} von {{ quizTotal }} richtig</span>
             </sc-if>
           </div>
-          <button onClick="{{ onToggleComplete }}" style="{{ completeBtnStyle }}">{{ completeBtnLabel }}</button>
 
           <sc-if value="{{ hasPills }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 4px">
@@ -1064,6 +1091,11 @@
           </div>
           </sc-if>
 
+          <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+            <button onClick="{{ onToggleComplete }}" style="{{ completeBtnStyle }}">{{ completeBtnLabel }}</button>
+            <span style="font:500 12px/1.45 'Public Sans',sans-serif;color:var(--dba-ink-muted)">Markiert die Lektion in deinem Lernstand – unabhängig vom Quiz.</span>
+          </div>
+
           <div class="portal-previous-next" style="display:flex;gap:16px;margin-top:56px;border-top:1px solid var(--dba-line);padding-top:26px">
             <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ true }}">
               <button onClick="{{ onPrev }}" style="flex:1;text-align:left;background:var(--dba-white);border:1px solid var(--dba-line);border-radius:16px;padding:18px 22px;cursor:pointer" style-hover="border-color:var(--dba-teal-deep)">
@@ -1126,7 +1158,7 @@ class Component extends DCLogic {
     super(props);
     const stored = this.readProgress();
     const { completed, quizResults } = stored || { completed: {}, quizResults: {} };
-    this.state = { menuOpen: false, quizResults, activeLessonId: 'start', query: '', searchActive: -1, openGroups: {}, completed, overlaySrc: null, overlayTitle: '', compactOpen: {}, quizAnswers: {}, quizHints: {}, quizSubmitted: false, quizRetryConfirm: false, quizData: {}, storageError: stored ? null : this.progressReadError(), pendingImport: null, quizLoadError: false, lastLesson: this.readLastLesson() };
+    this.state = { menuOpen: false, quizResults, activeLessonId: 'start', query: '', searchActive: -1, openGroups: {}, completed, overlaySrc: null, overlayTitle: '', compactOpen: {}, quizAnswers: {}, quizHints: {}, quizSubmitted: false, quizRetryConfirm: false, quizData: {}, storageError: stored ? null : this.progressReadError(), pendingImport: null, quizLoadError: false, backupNotice: '', lastLesson: this.readLastLesson() };
     this.onLocation = () => this.select(this.lessonFromLocation(), false);
     this.scrollRef = React.createRef();
     this.onEscape = this.onEscape.bind(this);
@@ -1203,6 +1235,12 @@ class Component extends DCLogic {
     link.download = 'lernportal-lernstand.json';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    this.showBackupNotice('Lernstand exportiert: lernportal-lernstand.json');
+  }
+  showBackupNotice(text) {
+    clearTimeout(this.backupNoticeTimer);
+    this.setState({ backupNotice: text });
+    this.backupNoticeTimer = setTimeout(() => this.setState({ backupNotice: '' }), 6000);
   }
   validProgress(saved, quizData = this.state.quizData) {
     return saved?.version === 1 && this.isMap(saved.completed) && this.isMap(saved.quizResults) &&
@@ -1243,7 +1281,10 @@ class Component extends DCLogic {
     if (!saved) return;
     this.setState({ pendingImport: null });
     this.withProgressLock(() => {
-      this.saveProgress(saved, 'progress', {}, () => this.setState(this.quizState(this.state.activeLessonId)));
+      this.saveProgress(saved, 'progress', {}, () => {
+        this.setState(this.quizState(this.state.activeLessonId));
+        this.showBackupNotice('Lernstand importiert.');
+      });
     }, 'progress');
   }
   cancelImport() {
@@ -2257,6 +2298,14 @@ class Component extends DCLogic {
       document.querySelector('#portal-main')?.focus({ preventScroll: true });
     };
     const searchIds = new Set(searchHits.map(h => h.entry.lessonId).filter(Boolean));
+    const searchExamples = [];
+    if (q.length >= 2 && !searchHits.length) {
+      const seen = new Set();
+      this.searchIndex().forEach(e => {
+        const t = (e.title || '').trim();
+        if (searchExamples.length < 3 && t && t.length <= 42 && !seen.has(t)) { seen.add(t); searchExamples.push(t); }
+      });
+    }
     const completed = this.state.completed || {};
     const openGroups = this.state.openGroups || {};
 
@@ -2270,7 +2319,7 @@ class Component extends DCLogic {
             ? { width:'16px', height:'16px', borderRadius:'4px', background:accent, color:'var(--dba-white)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', flex:'0 0 auto' }
             : { width:'16px', height:'16px', borderRadius:'4px', border:'1.5px solid ' + (isActive ? accent : 'rgba(255,255,255,0.16)'), flex:'0 0 auto' };
           const numStyle = showNums ? { fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'12px', color:'var(--dba-side-muted)', minWidth:'34px', flex:'0 0 auto' } : { display:'none' };
-          return { id:l.id, code:l.id, title:l.title, active:isActive, done, ariaCurrent: isActive ? 'page' : undefined, mark: done ? '✓' : '', rowStyle, markStyle, numStyle, onClick: () => this.select(l.id) };
+          return { id:l.id, code:l.id, title:l.title, active:isActive, done, ariaCurrent: isActive ? 'page' : undefined, mark: done ? '✓' : '', markLabel: done ? 'erledigt' : '', rowStyle, markStyle, numStyle, onClick: () => this.select(l.id) };
         });
         const open = q ? true : !!openGroups[grp.id];
         return { id:grp.id, bodyId:'grp-' + grp.id, code:grp.code, title:grp.title, lessons, open, caret: open ? '▾' : '▸', visible: lessons.length > 0, onToggle: () => this.toggleGroup(grp.id) };
@@ -2319,7 +2368,7 @@ class Component extends DCLogic {
         ? { width:'16px', height:'16px', borderRadius:'4px', background:accent, color:'var(--dba-white)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', flex:'0 0 auto' }
         : { width:'16px', height:'16px', borderRadius:'4px', border:'1.5px solid ' + (isActive ? accent : 'rgba(255,255,255,0.16)'), flex:'0 0 auto' };
       const numStyle = { fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'12px', color:'var(--dba-side-muted)', minWidth:'34px', flex:'0 0 auto' };
-      return { id:h.id, code:h.code, title:h.title, ariaCurrent: isActive ? 'page' : undefined, rowStyle, markStyle, numStyle, mark: done ? '✓' : '', onClick: () => this.select(h.id) };
+      return { id:h.id, code:h.code, title:h.title, ariaCurrent: isActive ? 'page' : undefined, rowStyle, markStyle, numStyle, mark: done ? '✓' : '', markLabel: done ? 'erledigt' : '', onClick: () => this.select(h.id) };
     });
 
     let total = 0, done = 0, flat = [];
@@ -2337,7 +2386,7 @@ class Component extends DCLogic {
     const moreNav = { open: moreOpen, caret: moreOpen ? '▾' : '▸', onToggle: () => this.toggleNav('nav-more') };
     const quizCount = Object.keys(this.state.quizData || {}).length;
     const quizDoneCount = Object.keys(this.state.quizResults || {}).filter(id => (this.state.quizData || {})[id]).length;
-    const quizProofLabel = quizCount ? ('Quiz-Nachweis: ' + quizDoneCount + ' von ' + quizCount + ' Quizzen ausgewertet') : 'Quiz-Nachweis: noch keine Quizdaten geladen';
+    const quizProofLabel = quizCount ? ('Quiz-Nachweis: ' + quizDoneCount + ' von ' + quizCount + ' Quizzen ausgewertet') : 'Quiz-Nachweis beginnt mit der ersten Lektion';
 
     const isProject = active === 'projekt';
     const isDashboard = active === 'dashboard';
@@ -2379,6 +2428,7 @@ class Component extends DCLogic {
       onExportProgress: () => this.exportProgress(),
       onImportProgress: e => this.importProgress(e),
       hasPendingImport: !!this.state.pendingImport,
+      backupNotice: this.state.backupNotice,
       onConfirmImport: () => this.confirmImport(),
       onCancelImport: () => this.cancelImport(),
       hasStorageNotice: !!this.state.storageError,
@@ -2400,7 +2450,7 @@ class Component extends DCLogic {
       searchListRole: searchHits.length ? 'listbox' : undefined,
       searchActiveDesc: (this.state.searchActive >= 0 && this.state.searchActive < searchHits.length) ? 'portal-search-option-' + this.state.searchActive : undefined,
       searchAnnouncement: q.length >= 2 ? searchHits.length + ' Treffer' : '',
-      searchSummary: q.length < 2 ? 'Mindestens zwei Zeichen eingeben' : (searchHits.length ? (searchHits.length === 1 ? '1 Treffer' : searchHits.length + ' Treffer') + (searchHits.length > 40 ? ' · die ersten 40' : '') : 'Keine Treffer für „' + this.state.query.trim() + '“'),
+      searchSummary: q.length < 2 ? 'Mindestens zwei Zeichen eingeben' : (searchHits.length ? (searchHits.length === 1 ? '1 Treffer' : searchHits.length + ' Treffer') + (searchHits.length > 40 ? ' · die ersten 40' : '') : 'Keine Treffer für „' + this.state.query.trim() + '“' + (searchExamples.length ? ' – versuche z. B. ' + searchExamples.join(', ') : '')),
       searchResults: searchHits.slice(0, 40).map((h, i) => {
         const active = i === this.state.searchActive;
         return { key: i, optionId: 'portal-search-option-' + i, label: h.entry.label, title: h.entry.title, pre: h.pre, hit: h.hit, post: h.post, selected: active, background: active ? 'var(--dba-paper)' : 'transparent', shadow: active ? 'inset 3px 0 0 var(--dba-teal)' : 'none', onClick: () => chooseSearchHit(h) };
@@ -2504,7 +2554,7 @@ class Component extends DCLogic {
         hintOpen, hintText: q.hint, hintId: 'quiz-hint-' + qi,
         hintDisabled: !selected || submitted,
         hintOpacity: (!selected || submitted) ? 0.5 : 1,
-        hintBtnLabel: hintOpen ? 'Tipp ausblenden' : 'Tipp',
+        hintBtnLabel: hintOpen ? 'Tipp ausblenden' : (!selected ? 'Tipp (nach Auswahl)' : 'Tipp'),
         onToggleHint: () => this.toggleQuizHint(qi),
         resultIcon: isCorrectQ ? '✓' : '✕',
         resultText: isCorrectQ ? ('Frage ' + (qi + 1) + ': Richtig') : ('Frage ' + (qi + 1) + ': Falsch – ' + q.correctAnswer + ' ist richtig.'),
