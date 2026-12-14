@@ -163,7 +163,7 @@ async function checkPortal(browser, base) {
   await start.waitFor();
   await appToggle('Salesforce-Zertifizierungstrainer').click();
   const salesforceLink = overview.getByRole('link', { name: 'Salesforce-Trainer öffnen' });
-  const moreAreas = b.getByRole('button', { name: 'Kurse & Nachschlagen' });
+  const moreAreas = b.getByRole('button', { name: 'Mehr & Nachschlagen' });
   if (await moreAreas.getAttribute('aria-expanded') !== 'true') await moreAreas.click();
   const salesforceSidebar = b.getByRole('link', { name: /Salesforce-Zertifizierungstrainer Foundations und Administrator/ });
   assert.equal(await salesforceSidebar.getAttribute('href'), await salesforceLink.getAttribute('href'));
@@ -347,7 +347,7 @@ async function checkOffline(browser) {
   await page.locator('.portal-start-nav[aria-current=page]').waitFor();
   await page.locator('.portal-start').getByRole('heading', { level: 1, name: 'Digital Sales Management', exact: true }).waitFor();
   const salesforceLocalUrl = 'http://127.0.0.1:8000/salesforce-zertifizierungstrainer/index.html';
-  const moreAreas = page.getByRole('button', { name: 'Kurse & Nachschlagen' });
+  const moreAreas = page.getByRole('button', { name: 'Mehr & Nachschlagen' });
   if (await moreAreas.getAttribute('aria-expanded') !== 'true') await moreAreas.click();
   const salesforceSidebar = page.getByRole('link', { name: /Salesforce-Zertifizierungstrainer.*lokalen Server/ });
   assert.equal(await salesforceSidebar.getAttribute('href'), salesforceLocalUrl);
