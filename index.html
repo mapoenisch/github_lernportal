@@ -1281,9 +1281,11 @@ class Component extends DCLogic {
     if (!saved) return;
     this.setState({ pendingImport: null });
     this.withProgressLock(() => {
-      this.saveProgress(saved, 'progress', {}, () => this.setState(this.quizState(this.state.activeLessonId)));
+      this.saveProgress(saved, 'progress', {}, () => {
+        this.setState(this.quizState(this.state.activeLessonId));
+        this.showBackupNotice('Lernstand importiert.');
+      });
     }, 'progress');
-    this.showBackupNotice('Lernstand importiert.');
   }
   cancelImport() {
     this.setState({ pendingImport: null });
