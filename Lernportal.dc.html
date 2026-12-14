@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <title>DBA Lernportal</title>
 <meta name="description" content="Lernportal für Digital Sales Management – Lektionen, Glossar und Zertifizierungstraining für DBA Batch 8.">
+<meta name="theme-color" content="#14161C">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="DBA Lernportal">
+<meta property="og:description" content="Lektionen, Glossar und Zertifizierungstraining für DBA Batch 8.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2322707B%27/%3E%3Ctext x=%2716%27 y=%2720%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27700%27 font-size=%2711%27 fill=%27white%27%3EDBA%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./assets/vendor/react-18.3.1.min.js"></script>
@@ -55,12 +62,14 @@
     --dba-slate:#33415C;--dba-slate-deep:#2A374E;--dba-slate-light:#A9B6D4;--dba-slate-pale:#C3CBDD;--dba-slate-wash:#EEF1F6;--dba-slate-line:#D7DEE9;
     --dba-crm:#FF5C35;--dba-trainer-yellow:#FFD400;--dba-trainer-ink:#111111;
     --ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+    --dur-fast:120ms;--dur-base:160ms;--dur-slow:240ms;--dur-progress:280ms;
+    color-scheme:light;
   }
   *{box-sizing:border-box}
   .portal-search input::placeholder{color:var(--dba-ink-muted);opacity:1}
   .portal-search input:focus-visible{outline:2px solid var(--dba-teal);outline-offset:2px;border-color:var(--dba-teal)}
   .portal-backup summary{cursor:pointer;min-height:32px;display:flex;align-items:center;font:600 13px/1.3 'Public Sans',sans-serif;color:var(--dba-side-strong)}
-  .portal-backup button{min-height:32px;padding:6px 14px;margin-top:6px;border:1px solid rgba(255,255,255,.22);border-radius:8px;background:transparent;color:var(--dba-side-strong);font:600 13px/1 'Public Sans',sans-serif;cursor:pointer}
+  .portal-backup button{min-height:36px;padding:8px 14px;margin-top:6px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:transparent;color:var(--dba-side-strong);font:600 13px/1 'Public Sans',sans-serif;cursor:pointer}
   .portal-backup label{font:500 13px/1.4 'Public Sans',sans-serif;color:var(--dba-side-text)}
   .portal-backup input[type=file]{margin-top:6px;min-height:32px;font:500 13px/1.4 'Public Sans',sans-serif;color:var(--dba-side-text)}
   .portal-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -131,12 +140,12 @@
     display:grid;align-items:center;width:100%;border:0;background:transparent;
     color:var(--kc-ink);font:inherit;text-align:left;overflow-wrap:anywhere;
   }
-  button.kc-module-row,button.kc-resource-row,.kc-toggle{cursor:pointer;transition:background-color 140ms ease-out,transform 120ms var(--ease-out)}
+  button.kc-module-row,button.kc-resource-row,.kc-toggle{cursor:pointer;transition:background-color var(--dur-base) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
   .kc-toggle:active,button.kc-module-row:active,button.kc-resource-row:active,.portal-start-topic:active,.portal-start-leaf:active,.portal-start-nav:active,.portal-previous-next button:active,.portal-quiz button:active{transform:scale(.98)}
   .kc-module-row{position:relative;grid-template-columns:32px minmax(0,1fr) max-content 12px;gap:12px;min-height:60px;padding:12px 8px 12px 0;border-radius:8px}
   .kc .portal-start-chevron{
     width:8px;height:8px;margin:0 2px 4px 0;border:solid var(--tone);border-width:0 1.5px 1.5px 0;
-    transform:rotate(45deg);justify-self:end;flex:none;transition:transform 140ms ease-out;
+    transform:rotate(45deg);justify-self:end;flex:none;transition:transform var(--dur-base) var(--ease-out);
   }
   .kc [aria-expanded="true"]>.portal-start-chevron{transform:rotate(225deg);margin-bottom:-4px}
   .kc-num{
@@ -171,18 +180,18 @@
   .kc-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
   .kc-app{min-width:0;padding:16px;border:1px solid var(--kc-line);border-radius:12px;background:var(--kc-sheet)}
   .kc-app-head{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center}
-  .kc-app-logo{display:block;width:48px;height:48px;border-radius:8px;object-fit:contain}
+  .kc-app-logo{display:block;width:48px;height:48px;border-radius:8px;background-size:contain;background-position:center;background-repeat:no-repeat}
   .kc-app[data-app="sf"] .kc-app-logo{border-radius:50%}
   .kc-hero{margin:4px 0 0;color:var(--kc-body);font-size:13px}
   .kc-facts{display:flex;flex-wrap:wrap;gap:4px 12px;margin:12px 0;color:var(--kc-muted);font-size:13px}
   .kc-toggle{
     display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;
-    padding:4px 12px;border:1px solid var(--kc-line);border-radius:8px;background:transparent;
+    padding:8px 16px;border:1px solid var(--kc-line);border-radius:12px;background:transparent;
     color:var(--tone);font:600 13px 'Public Sans',sans-serif;
   }
   .kc .kc-app-body:not(:empty){margin-top:12px;padding:4px 0 0}
   .kc-modes>li+li{border-top:1px solid var(--kc-line)}
-  .kc-mode{display:block;min-height:44px;padding:8px 4px;color:var(--tone);overflow-wrap:anywhere;text-underline-offset:.2em;transition:background-color 140ms ease-out}
+  .kc-mode{display:block;min-height:44px;padding:8px 4px;color:var(--tone);overflow-wrap:anywhere;text-underline-offset:.2em;transition:background-color var(--dur-base) var(--ease-out)}
   .kc-mode>strong{font-weight:600}
   .kc-mode-text{display:block;margin-top:4px;color:var(--kc-body);font-size:13px}
   .kc a.kc-mode{text-decoration:none}
@@ -221,9 +230,10 @@
   .portal-overlay-content{display:flex;flex-direction:column;width:100%;height:100%;max-width:1320px}
   .portal-overlay-bar{display:flex;align-items:center;gap:16px;margin-bottom:16px}
   @media (max-width:900px){
-    .portal-sidebar{display:none;position:fixed;inset:0 auto 0 0;z-index:30;width:min(320px,calc(100vw - 48px))}
-    .portal-sidebar[data-open="true"]{display:flex;animation:portal-drawer-in 240ms var(--ease-drawer)}
-    .portal-drawer-scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(15,17,22,.66);animation:portal-fade-in 180ms var(--ease-out)}
+    .portal-sidebar{display:flex;position:fixed;inset:0 auto 0 0;z-index:30;width:min(320px,calc(100vw - 48px));transform:translateX(-100%);opacity:0;visibility:hidden;transition:transform var(--dur-slow) var(--ease-drawer),opacity var(--dur-base) var(--ease-out),visibility 0s linear var(--dur-slow)}
+    .portal-sidebar[data-open="true"]{transform:none;opacity:1;visibility:visible;transition:transform var(--dur-slow) var(--ease-drawer),opacity var(--dur-base) var(--ease-out),visibility 0s}
+    .portal-drawer-scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(15,17,22,.66);opacity:0;visibility:hidden;transition:opacity var(--dur-base) var(--ease-out),visibility 0s linear var(--dur-base)}
+    .portal-drawer-scrim[data-open="true"]{opacity:1;visibility:visible;transition:opacity var(--dur-base) var(--ease-out),visibility 0s}
     .portal-menu,.portal-drawer-close{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid;border-radius:12px;font:700 13px 'Archivo',sans-serif;cursor:pointer;white-space:nowrap}
     .portal-menu{color:var(--dba-teal-deep);background:var(--dba-white);border-color:var(--dba-line)}
     .portal-drawer-close{margin:8px 12px;color:var(--dba-side-strong);background:transparent;border-color:rgba(255,255,255,.22)}
@@ -256,31 +266,30 @@
   @media (prefers-reduced-motion:reduce){
     .portal-shell *{scroll-behavior:auto!important;transition-property:color,background-color,border-color,opacity!important;animation:none!important}
   }
-  @keyframes portal-drawer-in{from{transform:translateX(-100%)}to{transform:translateX(0)}}
-  @keyframes portal-fade-in{from{opacity:0}to{opacity:1}}
+
   /* Weiterlernen, Hilfe, Sicherung */
   .portal-lesson p{text-wrap:pretty}
   .kc-resume{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border:1px solid var(--dba-teal-line);border-radius:12px;background:var(--dba-teal-wash)}
   .kc-resume-text{flex:1;min-width:180px}
   .kc-resume-label{display:block;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-teal)}
   .kc-resume-title{display:block;margin-top:5px;font:700 15px/1.3 'Archivo',sans-serif;color:var(--dba-ink)}
-  .kc-resume button{min-height:40px;padding:8px 16px;border:0;border-radius:8px;background:var(--dba-teal);color:var(--dba-white);font:700 13px 'Archivo',sans-serif;cursor:pointer;transition:background-color 140ms ease-out,transform 120ms var(--ease-out)}
+  .kc-resume button{min-height:40px;padding:8px 16px;border:0;border-radius:12px;background:var(--dba-teal);color:var(--dba-white);font:700 13px 'Archivo',sans-serif;cursor:pointer;transition:background-color var(--dur-base) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
   .kc-resume button:hover{background:var(--dba-teal-deep)}
   .kc-resume button:active{transform:scale(.97)}
   .kc-progress-note{margin:8px 0 0;color:var(--dba-ink-muted);font-size:12px;line-height:1.45}
   .kc-progress-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .kc-progress-actions button{min-height:36px;padding:6px 12px;border:1px solid var(--dba-line);border-radius:8px;background:var(--dba-white);color:var(--dba-teal-deep);font:700 12px 'Archivo',sans-serif;cursor:pointer;transition:background-color 140ms ease-out,transform 120ms var(--ease-out)}
+  .kc-progress-actions button{min-height:40px;padding:8px 16px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);color:var(--dba-teal-deep);font:700 13px 'Archivo',sans-serif;cursor:pointer;transition:background-color var(--dur-base) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
   .kc-progress-actions button:hover{background:var(--dba-teal-wash)}
-  .kc-progress-actions button:active{transform:scale(.98)}
+  .kc-progress-actions button:active{transform:scale(.97)}
   .portal-help-block p{margin:8px 0 0;font:400 12px/1.55 'Public Sans',sans-serif;color:var(--dba-side-subtle)}
   .portal-help-block kbd{font:600 11px 'Public Sans',sans-serif;color:var(--dba-side-strong);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:1px 5px}
   .portal-import-confirm{margin-top:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(255,255,255,.06)}
   .portal-import-confirm p{margin:0 0 8px;font:600 12px/1.5 'Public Sans',sans-serif;color:var(--dba-side-strong)}
-  .portal-import-confirm button{min-height:32px;padding:5px 12px;margin:0 6px 0 0;border-radius:6px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--dba-side-strong);font:600 12px 'Public Sans',sans-serif;cursor:pointer}
+  .portal-import-confirm button{min-height:36px;padding:6px 12px;margin:0 6px 0 0;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--dba-side-strong);font:600 12px 'Public Sans',sans-serif;cursor:pointer}
   .portal-import-confirm button[data-primary="true"]{background:var(--dba-coral);border-color:var(--dba-coral);color:var(--dba-white)}
   .portal-storage-alert{display:flex;align-items:flex-start;gap:12px}
   .portal-storage-alert button{margin-left:auto;flex:none;width:28px;height:28px;border:1px solid var(--dba-red-line);border-radius:6px;background:transparent;color:var(--dba-red-ink);font:700 14px/1 'Public Sans',sans-serif;cursor:pointer}
-  .portal-more-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--dba-side-label);font:700 13px 'Archivo',sans-serif;cursor:pointer}
+  .portal-more-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--dba-side-label);font:700 14px 'Archivo',sans-serif;cursor:pointer}
   .portal-more-toggle:hover{background:rgba(255,255,255,.05)}
   .portal-resume-row{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:8px 10px;margin-top:2px;border:1px solid rgba(127,199,185,.35);border-radius:8px;background:rgba(127,199,185,.08);color:var(--dba-side-strong);font:600 13px/1.35 'Public Sans',sans-serif;text-align:left;cursor:pointer}
   .portal-resume-row:hover{background:rgba(127,199,185,.16)}
@@ -288,7 +297,7 @@
   .portal-quiz-note{margin:12px 0 0;padding:10px 12px;border:1px solid var(--dba-red-line);border-radius:8px;background:var(--dba-red-wash);color:var(--dba-red-ink);font:600 13px/1.5 'Public Sans',sans-serif}
   .portal-quiz-feedback{margin:0 0 14px;font:600 14px/1.5 'Public Sans',sans-serif}
   .portal-quiz-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:26px}
-  .portal-quiz-retry-wrong{min-height:44px;padding:10px 18px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-paper-2);color:var(--dba-ink-soft);font:700 14px 'Archivo',sans-serif;cursor:pointer}
+  .portal-quiz-retry-wrong{min-height:44px;padding:10px 18px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);color:var(--dba-ink-soft);font:700 13px 'Archivo',sans-serif;cursor:pointer}
   .portal-quiz-retry-wrong:hover{background:var(--dba-paper-3)}
   @media (hover:hover) and (pointer:fine){
     button.kc-module-row:hover,button.kc-resource-row:hover,.kc-toggle:hover,.kc-mode:hover{background:var(--tone-bg)}
@@ -298,7 +307,6 @@
     .portal-start-topic:hover,a.portal-start-leaf:hover{background:var(--tone-bg)}
   }
 </style>
-<script src="./quizData.js"></script>
 </helmet>
 
 <div class="portal-shell" style="overflow:hidden;background:var(--dba-night);font-family:'Public Sans',sans-serif;color:var(--dba-ink-2)">
@@ -327,7 +335,7 @@
           <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-coral)">{{ mod.label }}</span>
           <span style="font:600 11px/1 'Public Sans',sans-serif;color:var(--dba-side-muted)">{{ mod.weeksLabel }}</span>
         </div>
-        <div style="font:700 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label);padding:0 10px 6px">{{ mod.title }}</div>
+        <div style="font:700 14px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label);padding:0 10px 6px">{{ mod.title }}</div>
         <sc-for list="{{ mod.groups }}" as="grp" hint-placeholder-count="2">
           <button aria-expanded="{{ grp.open }}" aria-controls="{{ grp.bodyId }}" onClick="{{ grp.onToggle }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:8px 10px;border-radius:8px;margin-top:5px" style-hover="background:rgba(255,255,255,0.04)">
             <span style="font:800 11px/1 'Archivo',sans-serif;color:var(--dba-teal-light);min-width:24px;flex:0 0 auto">{{ grp.code }}</span>
@@ -362,7 +370,7 @@
       </div>
       <div style="padding:0 10px 6px;display:flex;align-items:center;gap:7px">
         <span style="flex:0 0 auto;width:16px;height:16px;border-radius:4px;background:var(--dba-crm);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px"><img src="assets/crm-icon.png" alt="" width="16" height="16" style="width:100%;height:100%;object-fit:contain;display:block"></span>
-        <span style="font:700 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label)">Arbeiten im CRM</span>
+        <span style="font:700 14px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label)">Arbeiten im CRM</span>
       </div>
       <sc-for list="{{ hubLessons }}" as="les" hint-placeholder-count="7">
         <button onClick="{{ les.onClick }}" aria-current="{{ les.ariaCurrent }}" style="{{ les.rowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
@@ -380,7 +388,7 @@
       <button aria-expanded="{{ leadpilotNav.open }}" onClick="{{ leadpilotNav.onToggle }}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px 10px;border-radius:12px" style-hover="background:rgba(255,255,255,0.06)">
         <span style="flex:0 0 auto;width:30px;height:26px;display:flex;align-items:center;justify-content:center"><img src="assets/leadpilot-logo-final.png" alt="LeadPilot" width="30" height="26" style="width:100%;height:100%;object-fit:contain;display:block"></span>
         <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
-          <span style="font:700 13px/1.25 'Public Sans',sans-serif;color:var(--dba-side-label)">LeadPilot - Ein fiktives Unternehmen</span>
+          <span style="font:700 14px/1.25 'Public Sans',sans-serif;color:var(--dba-side-label)">LeadPilot - Ein fiktives Unternehmen</span>
           <span style="font:500 11px/1.2 'Public Sans',sans-serif;color:var(--dba-side-muted)">Unternehmensprojekt</span>
         </span>
         <span style="color:var(--dba-side-muted);font-size:12px;flex:0 0 auto">{{ leadpilotNav.caret }}</span>
@@ -406,7 +414,7 @@
       </div>
       <button aria-expanded="{{ compactNav.open }}" onClick="{{ compactNav.onToggle }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:8px 10px;border-radius:8px" style-hover="background:rgba(255,255,255,0.04)">
         <span style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(228,105,75,.16);display:flex;align-items:center;justify-content:center;font:800 13px 'Archivo',sans-serif;color:var(--dba-coral)">▤</span>
-        <span style="flex:1;font:700 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label)">Alle Inhalte kompakt</span>
+        <span style="flex:1;font:700 14px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label)">Alle Inhalte kompakt</span>
         <span style="color:var(--dba-side-muted);font-size:12px;flex:0 0 auto">{{ compactNav.caret }}</span>
       </button>
       <sc-if value="{{ compactNav.open }}" hint-placeholder-val="{{ false }}">
@@ -414,7 +422,7 @@
           <sc-for list="{{ compactNav.groups }}" as="cg" hint-placeholder-count="4">
             <button aria-expanded="{{ cg.open }}" aria-controls="{{ cg.bodyId }}" onClick="{{ cg.onToggle }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:8px 10px;border-radius:8px;margin-top:3px" style-hover="background:rgba(255,255,255,0.04)">
               <span style="font:800 11px/1 'Archivo',sans-serif;color:var(--dba-teal-light);min-width:20px;flex:0 0 auto">{{ cg.code }}</span>
-              <span style="flex:1;font:600 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-subtle);min-width:0">{{ cg.title }}</span>
+              <span style="flex:1;font:600 14px/1.35 'Public Sans',sans-serif;color:var(--dba-side-subtle);min-width:0">{{ cg.title }}</span>
               <span style="color:var(--dba-side-muted);font-size:12px;flex:0 0 auto">{{ cg.caret }}</span>
             </button>
             <sc-if value="{{ cg.open }}" hint-placeholder-val="{{ false }}">
@@ -438,7 +446,7 @@
       </div>
       <button onClick="{{ glossaryNav.onClick }}" style="{{ glossaryNav.rowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
         <span style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(127,199,185,.16);display:flex;align-items:center;justify-content:center;font:800 11px 'Archivo',sans-serif;color:var(--dba-teal-light);letter-spacing:-.02em">A–Z</span>
-        <span style="flex:1;font:700 13px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label)">Alle Begriffe von A bis Z</span>
+        <span style="flex:1;font:700 14px/1.35 'Public Sans',sans-serif;color:var(--dba-side-label)">Alle Begriffe von A bis Z</span>
         <span style="color:var(--dba-side-muted);font-size:12px;flex:0 0 auto">{{ glossaryNav.caret }}</span>
       </button>
       <sc-if value="{{ glossaryNav.open }}" hint-placeholder-val="{{ false }}">
@@ -500,12 +508,12 @@
     </sc-if>
   </aside>
 
-  <sc-if value="{{ menuOpen }}"><div class="portal-drawer-scrim" aria-hidden="true" onClick="{{ onCloseMenu }}"></div></sc-if>
+  <div class="portal-drawer-scrim" data-open="{{ menuOpen }}" aria-hidden="true" onClick="{{ onCloseMenu }}"></div>
   <main id="portal-main" tabindex="-1" style="flex:1;display:flex;flex-direction:column;min-width:0;background:var(--dba-paper)">
           <sc-if value="{{ hasStorageNotice }}" hint-placeholder-val="{{ false }}">
             <div class="portal-storage-alert" role="alert" style="margin:14px 0 0;padding:12px 14px;border:1px solid var(--dba-red-line);border-radius:12px;background:var(--dba-red-wash);color:var(--dba-red-ink);font:600 13px/1.5 'Public Sans',sans-serif">
               <span>{{ storageNotice }}</span>
-              <button type="button" aria-label="Hinweis schließen" onClick="{{ onDismissStorage }}">✕</button>
+              <button type="button" aria-label="Hinweis schließen" onClick="{{ onDismissStorage }}" style="font-family:'Public Sans',sans-serif">✕</button>
             </div>
           </sc-if>
     <header class="portal-header" data-start="{{ isStart }}" style="flex:0 0 auto;display:flex;align-items:center;gap:18px;padding:0 34px;height:68px;background:rgba(245,244,240,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--dba-line);z-index:5">
@@ -514,14 +522,14 @@
         <sc-if value="{{ isStart }}"><span class="kc-brand" aria-current="page"><span class="portal-sr-only">Startseite</span><span class="kc-brand-mark" aria-hidden="true">DBA</span><span class="kc-brand-label" aria-hidden="true">Startseite</span></span></sc-if>
         <sc-if value="{{ isNotStart }}" hint-placeholder-val="{{ true }}">
         <span style="flex:0 0 auto">{{ crumbModule }}</span>
-        <span style="color:var(--dba-line-strong);flex:0 0 auto">/</span>
+        <span aria-hidden="true" style="color:var(--dba-line-strong);flex:0 0 auto">/</span>
         <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">{{ crumbGroup }}</span>
-        <span style="color:var(--dba-line-strong);flex:0 0 auto">/</span>
+        <span aria-hidden="true" style="color:var(--dba-line-strong);flex:0 0 auto">/</span>
         <span style="color:var(--dba-ink-2);flex:0 0 auto">{{ crumbCode }}</span>
         </sc-if>
       </nav>
       <div class="portal-search" onKeyDown="{{ onSearchKey }}" style="position:relative;width:300px;max-width:40vw;flex:0 0 auto">
-        <input role="combobox" aria-expanded="{{ searchHasQuery }}" aria-controls="portal-search-results" aria-autocomplete="list" aria-label="Alle Inhalte durchsuchen" value="{{ query }}" onChange="{{ onSearch }}" placeholder="{{ searchPlaceholder }}" style="width:100%;height:40px;padding:0 36px 0 38px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);font:400 14px 'Public Sans',sans-serif;color:var(--dba-ink-2)" style-focus="border-color:var(--dba-teal)"/>
+        <input role="combobox" type="search" aria-haspopup="listbox" aria-expanded="{{ searchHasQuery }}" aria-controls="portal-search-results" aria-autocomplete="list" aria-label="Alle Inhalte durchsuchen" autocomplete="off" spellcheck="false" value="{{ query }}" onChange="{{ onSearch }}" placeholder="{{ searchPlaceholder }}" style="width:100%;height:40px;padding:0 36px 0 38px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);font:400 14px 'Public Sans',sans-serif;color:var(--dba-ink-2)" style-focus="border-color:var(--dba-teal)"/>
         <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dba-ink-muted);font-size:16px;pointer-events:none">⌕</span>
         <span class="portal-sr-only" role="status">{{ searchAnnouncement }}</span>
         <!-- BEGIN SUCHE -->
@@ -531,7 +539,7 @@
             <div id="portal-search-results" role="listbox" aria-label="Suchergebnisse" style="position:absolute;top:48px;right:0;width:460px;max-width:calc(100vw - 32px);max-height:70vh;overflow-y:auto;background:var(--dba-white);border:1px solid var(--dba-line);border-radius:16px;box-shadow:0 18px 40px rgba(20,23,30,.14);padding:8px;z-index:40">
               <div style="padding:8px 10px 6px;font:800 11px/1.3 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-ink-muted)">{{ searchSummary }}</div>
               <sc-for list="{{ searchResults }}" as="r" hint-placeholder-count="3">
-                <button class="portal-search-result" role="option" onClick="{{ r.onClick }}" style="display:block;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px;border-radius:12px" style-hover="background:var(--dba-paper)">
+                <button class="portal-search-result" id="{{ r.optionId }}" role="option" aria-selected="false" onClick="{{ r.onClick }}" style="display:block;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px;border-radius:12px" style-hover="background:var(--dba-paper)">
                   <span style="display:block;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-coral-ink);margin-bottom:6px">{{ r.label }}</span>
                   <span style="display:block;font:700 14px/1.35 'Archivo',sans-serif;color:var(--dba-ink)">{{ r.title }}</span>
                   <span style="display:block;margin-top:4px;font:400 13px/1.5 'Public Sans',sans-serif;color:var(--dba-ink-soft)">{{ r.pre }}<span style="background:var(--dba-coral-tint);color:var(--dba-ink);border-radius:4px;padding:0 2px">{{ r.hit }}</span>{{ r.post }}</span>
@@ -551,15 +559,13 @@
           <div class="kc-intro">
             <h1>Digital Sales Management</h1>
             <p class="kc-lead">Lernen, anwenden und für die Zertifizierung trainieren</p>
-            <sc-if value="{{ hasResume }}">
-              <div class="kc-resume">
-                <div class="kc-resume-text">
-                  <span class="kc-resume-label">Weiterlernen</span>
-                  <span class="kc-resume-title">{{ resumeTitle }}</span>
-                </div>
-                <button type="button" onClick="{{ onResume }}">Fortsetzen <span aria-hidden="true">→</span></button>
+            <div class="kc-resume">
+              <div class="kc-resume-text">
+                <span class="kc-resume-label">{{ continueLabel }}</span>
+                <span class="kc-resume-title">{{ continueTitle }}</span>
               </div>
-            </sc-if>
+              <button type="button" onClick="{{ onContinue }}">Fortsetzen <span aria-hidden="true">→</span></button>
+            </div>
           </div>
 
           <section aria-labelledby="kc-mod-h">
@@ -703,7 +709,7 @@
               <sc-for list="{{ startApps }}" as="app">
                 <li class="kc-app" data-app="{{ app.key }}">
                   <div class="kc-app-head">
-                    <img class="kc-app-logo" src="{{ app.logo }}" alt="" width="48" height="48" decoding="async">
+                    <span class="kc-app-logo" ref="{{ app.logoRef }}" aria-hidden="true"></span>
                     <div>
                       <h3>{{ app.label }}</h3>
                       <p class="kc-hero">{{ app.description }}</p>
@@ -779,14 +785,14 @@
                   </figure>
                 </sc-if>
                 <sc-if value="{{ b.isGoLink }}">
-                  <a href="#" onClick="{{ b.onGo }}" style="display:flex;align-items:center;gap:16px;width:100%;margin-top:24px;text-decoration:none;background:var(--dba-teal-deep);border-radius:20px;padding:22px 24px;cursor:pointer;transition:transform 160ms var(--ease-out)" style-hover="background:var(--dba-teal-night);box-shadow:0 14px 32px rgba(18,62,69,.3);transform:translateY(-2px)">
+                  <button type="button" onClick="{{ b.onGo }}" style="display:flex;align-items:center;gap:16px;width:100%;margin-top:24px;text-align:left;border:0;font:inherit;color:inherit;background:var(--dba-teal-deep);border-radius:20px;padding:22px 24px;cursor:pointer;transition:transform var(--dur-base) var(--ease-out)" style-hover="background:var(--dba-teal-night);box-shadow:0 14px 32px rgba(18,62,69,.3);transform:translateY(-2px)">
                     <div style="flex:none;width:48px;height:48px;border-radius:16px;background:var(--dba-teal-light);display:flex;align-items:center;justify-content:center;font:800 22px 'Archivo',sans-serif;color:var(--dba-teal-night)">→</div>
                     <div style="flex:1;min-width:0">
                       <div style="font:700 11px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dba-teal-light);margin-bottom:7px">{{ b.eyebrow }}</div>
                       <div style="font:800 18px/1.25 'Archivo',sans-serif;color:var(--dba-white);letter-spacing:-.01em">{{ b.label }}</div>
                       <sc-if value="{{ b.hasSub }}"><div style="font:400 13px/1.5 'Public Sans',sans-serif;color:var(--dba-teal-pale);margin-top:5px">{{ b.sub }}</div></sc-if>
                     </div>
-                  </a>
+                  </button>
                 </sc-if>
                 <sc-if value="{{ b.isQuote }}">
                   <div style="background:var(--dba-teal-deep);color:var(--dba-white);border-radius:20px;padding:38px 40px;margin-top:18px">
@@ -1014,7 +1020,7 @@
                 <sc-if value="{{ quiz.canRetryWrong }}">
                   <button type="button" class="portal-quiz-retry-wrong" onClick="{{ quiz.onRetryWrong }}">Nur falsche wiederholen</button>
                 </sc-if>
-                <button type="button" class="portal-quiz-retry" onClick="{{ quiz.onRetry }}" style="min-height:44px;padding:10px 18px;border:1px solid var(--dba-teal-deep);border-radius:12px;background:var(--dba-white);color:var(--dba-teal-deep);font:700 14px 'Archivo',sans-serif;cursor:pointer">Quiz wiederholen</button>
+                <button type="button" class="portal-quiz-retry" onClick="{{ quiz.onRetry }}" style="min-height:44px;padding:10px 18px;border:1px solid var(--dba-teal-deep);border-radius:12px;background:var(--dba-white);color:var(--dba-teal-deep);font:700 13px 'Archivo',sans-serif;cursor:pointer">Quiz wiederholen</button>
               </sc-if>
             </div>
 
@@ -1181,13 +1187,13 @@ class Component extends DCLogic {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  validProgress(saved) {
+  validProgress(saved, quizData = this.state.quizData) {
     return saved?.version === 1 && this.isMap(saved.completed) && this.isMap(saved.quizResults) &&
       Object.entries(saved.completed).every(([id, done]) => Object.hasOwn(this.CONTENT, id) && done === true) &&
       Object.entries(saved.quizResults).every(([id, answers]) => {
         if (!Array.isArray(answers) || !answers.every(a => typeof a === 'string')) return false;
-        const quiz = this.state.quizData[id];
-        return !quiz || (answers.length === quiz.questions.length &&
+        const quiz = quizData[id];
+        return !!quiz && (answers.length === quiz.questions.length &&
           quiz.questions.every((q, i) => q.options.some(option => option.id === answers[i])));
       });
   }
@@ -1200,9 +1206,17 @@ class Component extends DCLogic {
     try {
       if (file.size > 1024 * 1024) throw new Error('Datei zu groß');
       saved = JSON.parse(await file.text());
-      if (!this.validProgress(saved)) throw new Error('Ungültiges Format');
-    } catch {
-      this.setState({ storageError: 'Die Datei ist kein gültiger Lernportal-Lernstand oder größer als 1 MB.' });
+      const hasQuizResults = saved && this.isMap(saved.quizResults) && Object.keys(saved.quizResults).length > 0;
+      let quizData = this.state.quizData;
+      if (hasQuizResults && !(quizData && Object.keys(quizData).length)) {
+        quizData = await this.ensureQuizData();
+        if (!quizData) throw new Error('Quizdaten nicht verfügbar');
+      }
+      if (!this.validProgress(saved, quizData || {})) throw new Error('Ungültiges Format');
+    } catch (error) {
+      this.setState({ storageError: error && error.message === 'Quizdaten nicht verfügbar'
+        ? 'Die Quizdaten konnten nicht geladen werden, deshalb lässt sich der Lernstand gerade nicht prüfen. Lade die Seite neu und versuche den Import erneut.'
+        : 'Die Datei ist kein gültiger Lernportal-Lernstand oder größer als 1 MB.' });
       return;
     }
     this.setState({ pendingImport: saved });
@@ -1349,6 +1363,43 @@ class Component extends DCLogic {
       if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0;
       if (closeDrawer || focusContent) this.endMenuFocus('#portal-main');
     });
+    if (id !== 'start') this.ensureQuizData();
+    this.revealActiveGroup(id);
+  }
+  revealActiveGroup(id) {
+    const open = this.state.openGroups || {};
+    const next = { ...open };
+    const owner = this.CURR.flatMap(mod => mod.groups).find(grp => grp.lessons.some(l => l.id === id));
+    if (owner) next[owner.id] = true;
+    if (this.HUB.some(h => h.id === id)) next['nav-more'] = true;
+    if (id === 'projekt' || id === 'dashboard' || id === 'landingpage') next['nav-leadpilot-root'] = true;
+    if (Object.keys(next).every(k => open[k])) return;
+    this.setState({ openGroups: next });
+  }
+  ensureQuizData() {
+    if (window.QUIZ_DATA) {
+      if (this.state.quizData !== window.QUIZ_DATA) this.setState({ quizData: window.QUIZ_DATA, quizLoadError: false, ...this.quizState(this.state.activeLessonId, window.QUIZ_DATA) });
+      return Promise.resolve(window.QUIZ_DATA);
+    }
+    if (this.quizLoadPromise) return this.quizLoadPromise;
+    const bundledQuiz = typeof window !== 'undefined' && window.__resources && window.__resources.quizDataJs;
+    const script = document.createElement('script');
+    script.src = bundledQuiz || './quizData.js';
+    this.quizLoadPromise = new Promise(resolve => {
+      script.onload = () => {
+        if (window.QUIZ_DATA) {
+          this.setState({ quizData: window.QUIZ_DATA, quizLoadError: false, ...this.quizState(this.state.activeLessonId, window.QUIZ_DATA) });
+          resolve(window.QUIZ_DATA);
+        } else {
+          this.setState({ quizLoadError: true });
+          resolve(null);
+        }
+      };
+      script.onerror = () => { this.setState({ quizLoadError: true }); resolve(null); };
+    });
+    document.head.appendChild(script);
+    this.quizScript = script;
+    return this.quizLoadPromise;
   }
   componentDidMount() {
     document.addEventListener('keydown', this.onEscape);
@@ -1360,15 +1411,7 @@ class Component extends DCLogic {
     this.drawerViewport = window.matchMedia('(max-width:900px)');
     this.onDrawerViewport = event => { if (!event.matches && this.state.menuOpen) this.closeMenu(false); };
     this.drawerViewport.addEventListener('change', this.onDrawerViewport);
-    const pickUpQuizData = (tries) => {
-      if (window.QUIZ_DATA) {
-        this.setState({ quizData: window.QUIZ_DATA, quizLoadError: false, ...this.quizState(this.state.activeLessonId, window.QUIZ_DATA) });
-        return;
-      }
-      if (tries <= 0) { console.error('quizData.js konnte nicht geladen werden – window.QUIZ_DATA fehlt.'); this.setState({ quizLoadError: true }); return; }
-      this.quizDataTimer = setTimeout(() => pickUpQuizData(tries - 1), 120);
-    };
-    pickUpQuizData(50);
+    if (window.QUIZ_DATA || this.state.activeLessonId !== 'start') this.ensureQuizData();
   }
   componentWillUnmount() {
     document.removeEventListener('keydown', this.onEscape);
@@ -1449,7 +1492,7 @@ class Component extends DCLogic {
   selectCompactSection(sectionId, subIndex, updateLocation = true, focusContent = false) {
     if (updateLocation) this.setLessonLocation('kompakt');
     const closeDrawer = this.state.menuOpen;
-    this.setState(s => ({ activeLessonId:'kompakt', menuOpen:false, ...this.quizState('kompakt'), compactOpen: { ...s.compactOpen, [sectionId]: true } }), () => {
+    this.setState(s => ({ activeLessonId:'kompakt', menuOpen:false, ...this.quizState('kompakt'), compactOpen: { ...s.compactOpen, [sectionId]: true }, openGroups: { ...s.openGroups, ['nav-' + sectionId]: true } }), () => {
       if (closeDrawer || focusContent) this.endMenuFocus('#portal-main');
       requestAnimationFrame(() => {
         const el = document.getElementById(sectionId + '-h' + subIndex);
@@ -1784,7 +1827,7 @@ class Component extends DCLogic {
 
     o.hasBig = !!it.big; o.big = it.big || '';
     const bigColor = it.bigColor || (it.bigTone === 'accent' ? (accent === '#E4694B' ? 'var(--dba-coral-ink)' : accent) : (accentTone || (dark ? 'var(--dba-teal-light)' : 'var(--dba-teal-deep)')));
-    o.bigStyle = { font:'900 ' + (it.unit ? '26px' : '34px') + " 'Archivo',sans-serif", color:bigColor, letterSpacing:'-.02em', marginBottom:'10px', display:'flex', alignItems:'baseline', gap:'6px' };
+    o.bigStyle = { font:'900 ' + (it.unit ? '24px' : '30px') + " 'Archivo',sans-serif", color:bigColor, letterSpacing:'-.02em', marginBottom:'10px', display:'flex', alignItems:'baseline', gap:'6px' };
     o.hasUnit = !!it.unit; o.unit = it.unit || '';
     o.unitStyle = { font:"600 13px 'Public Sans',sans-serif", color:'var(--dba-ink-muted)' };
 
@@ -2112,7 +2155,7 @@ class Component extends DCLogic {
       const done = lessons.filter(lesson => startDone[lesson.id]).length;
       const kids = mod.groups.map(group => startTopic(mod.id + '-' + group.code, group.code, group.title,
         group.lessons.map(lesson => lessonLeaf(lesson.id, lesson.id, lesson.title))));
-      return { ...startSection(id, mod.label, mod.title, kids, lessons.length + ' Lektionen'), num, description, total: lessons.length, done, step:'false' };
+      return { ...startSection(id, mod.label, mod.title, kids, lessons.length + ' Lektionen'), num, description, total: lessons.length, done, step:undefined };
     };
     const pendingMod = (num, title) => ({ pending:true, num, title });
     const startMods = [
@@ -2181,7 +2224,7 @@ class Component extends DCLogic {
               : 'Wähle Foundations, Administrator oder den Kombi-Pfad.',
             href: salesforceTrainerHref },
         ] },
-    ];
+    ].map(app => ({ ...app, logoRef: el => { if (el && app.logo) el.style.backgroundImage = 'url("' + app.logo + '")'; } }));
     const q = (this.state.query || '').trim().toLowerCase();
     const searchHits = q.length >= 2 ? this.searchHits(q) : [];
     const chooseSearchHit = h => {
@@ -2203,7 +2246,7 @@ class Component extends DCLogic {
             ? { width:'16px', height:'16px', borderRadius:'4px', background:accent, color:'var(--dba-white)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', flex:'0 0 auto' }
             : { width:'16px', height:'16px', borderRadius:'4px', border:'1.5px solid ' + (isActive ? accent : 'rgba(255,255,255,0.16)'), flex:'0 0 auto' };
           const numStyle = showNums ? { fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'12px', color:'var(--dba-side-muted)', minWidth:'34px', flex:'0 0 auto' } : { display:'none' };
-          return { id:l.id, code:l.id, title:l.title, active:isActive, done, ariaCurrent: isActive ? 'page' : 'false', mark: done ? '✓' : '', rowStyle, markStyle, numStyle, onClick: () => this.select(l.id) };
+          return { id:l.id, code:l.id, title:l.title, active:isActive, done, ariaCurrent: isActive ? 'page' : undefined, mark: done ? '✓' : '', rowStyle, markStyle, numStyle, onClick: () => this.select(l.id) };
         });
         const open = q ? true : !!openGroups[grp.id];
         return { id:grp.id, bodyId:'grp-' + grp.id, code:grp.code, title:grp.title, lessons, open, caret: open ? '▾' : '▸', visible: lessons.length > 0, onToggle: () => this.toggleGroup(grp.id) };
@@ -2252,7 +2295,7 @@ class Component extends DCLogic {
         ? { width:'16px', height:'16px', borderRadius:'4px', background:accent, color:'var(--dba-white)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', flex:'0 0 auto' }
         : { width:'16px', height:'16px', borderRadius:'4px', border:'1.5px solid ' + (isActive ? accent : 'rgba(255,255,255,0.16)'), flex:'0 0 auto' };
       const numStyle = { fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'12px', color:'var(--dba-side-muted)', minWidth:'34px', flex:'0 0 auto' };
-      return { id:h.id, code:h.code, title:h.title, ariaCurrent: isActive ? 'page' : 'false', rowStyle, markStyle, numStyle, mark: done ? '✓' : '', onClick: () => this.select(h.id) };
+      return { id:h.id, code:h.code, title:h.title, ariaCurrent: isActive ? 'page' : undefined, rowStyle, markStyle, numStyle, mark: done ? '✓' : '', onClick: () => this.select(h.id) };
     });
 
     let total = 0, done = 0, flat = [];
@@ -2260,6 +2303,11 @@ class Component extends DCLogic {
     const pct = total ? Math.round(done / total * 100) : 0;
     const resumeId = this.state.lastLesson || '';
     const resumeTitle = resumeId && resumeId !== 'start' ? this.lessonLabel(resumeId) : '';
+    const allLessons = this.CURR.flatMap(m => m.groups).flatMap(g => g.lessons);
+    const nextOpenLesson = allLessons.find(l => !(this.state.completed || {})[l.id]) || allLessons[0];
+    const continueId = resumeTitle ? resumeId : (nextOpenLesson && nextOpenLesson.id);
+    const continueTitle = resumeTitle || (nextOpenLesson && this.lessonLabel(nextOpenLesson.id)) || '';
+    const continueLabel = resumeTitle ? 'Weiterlernen' : 'Nächste offene Lektion';
     const hasResume = !!resumeTitle;
     const moreOpen = !!openGroups['nav-more'];
     const moreNav = { open: moreOpen, caret: moreOpen ? '▾' : '▸', onToggle: () => this.toggleNav('nav-more') };
@@ -2297,11 +2345,11 @@ class Component extends DCLogic {
       modules, hubLessons, showProgress,
       showSidebarProgress: showProgress && !isStart,
       isStart, isNotStart: !isStart, startMods, startSummary, startProgressSegments, onStartJump, startPraxis, startOverview, startApps, trainerLinks,
-      hasResume, resumeTitle, onResume: () => this.select(resumeId),
+      hasResume, resumeTitle, onResume: () => this.select(resumeId), continueTitle, continueLabel, onContinue: () => this.select(continueId),
       moreNav,
       quizProofLabel,
       searchPlaceholder: isStart ? 'Lerninhalte suchen' : 'Alle Inhalte durchsuchen …',
-      startCurrent: isStart ? 'page' : 'false',
+      startCurrent: isStart ? 'page' : undefined,
       onStart: event => this.followPortalLink(event, 'start'),
       menuOpen: this.state.menuOpen,
       onExportProgress: () => this.exportProgress(),
@@ -2324,7 +2372,7 @@ class Component extends DCLogic {
       searchHasQuery: q.length > 0,
       searchAnnouncement: q.length >= 2 ? searchHits.length + ' Treffer' : '',
       searchSummary: q.length < 2 ? 'Mindestens zwei Zeichen eingeben' : (searchHits.length ? (searchHits.length === 1 ? '1 Treffer' : searchHits.length + ' Treffer') + (searchHits.length > 40 ? ' · die ersten 40' : '') : 'Keine Treffer für „' + this.state.query.trim() + '“'),
-      searchResults: searchHits.slice(0, 40).map((h, i) => ({ key: i, label: h.entry.label, title: h.entry.title, pre: h.pre, hit: h.hit, post: h.post, onClick: () => chooseSearchHit(h) })),
+      searchResults: searchHits.slice(0, 40).map((h, i) => ({ key: i, optionId: 'portal-search-option-' + i, label: h.entry.label, title: h.entry.title, pre: h.pre, hit: h.hit, post: h.post, onClick: () => chooseSearchHit(h) })),
       onSearchClear: () => {
         this.setState({ query: '' });
         document.querySelector('.portal-search input')?.focus();
@@ -2370,14 +2418,14 @@ class Component extends DCLogic {
       hero: styled.hero, sections: styled.sections, pills: styled.pills, hasPills: styled.hasPills,
       activeCode: isHub ? (meta.code || active) : active, activeTitle: meta.title || '', activeGroupTitle: meta.groupTitle || '',
       pct,
-      progressFillStyle: { height:'100%', width:'100%', transform:'scaleX(' + (pct / 100) + ')', transformOrigin:'left center', background: accent, borderRadius:'99px', transition:'transform 350ms var(--ease-out)' },
+      progressFillStyle: { height:'100%', width:'100%', transform:'scaleX(' + (pct / 100) + ')', transformOrigin:'left center', background: accent, borderRadius:'99px', transition:'transform var(--dur-progress) var(--ease-out)' },
       progressText: done + ' von ' + total + ' Lektionen abgeschlossen',
       goSample: () => this.select(flat[0] ? flat[0].id : 'start'),
       sampleLabel: flat[0] ? ('Zur ersten Lektion ' + flat[0].id + ' →') : 'Zur Startseite →',
       hasQuizScore, quizScore, quizTotal: activeQuiz ? activeQuiz.questions.length : 0,
-      projectCurrent: isProject ? 'page' : 'false',
-      dashboardCurrent: isDashboard ? 'page' : 'false',
-      landingpageCurrent: isLandingpage ? 'page' : 'false',
+      projectCurrent: isProject ? 'page' : undefined,
+      dashboardCurrent: isDashboard ? 'page' : undefined,
+      landingpageCurrent: isLandingpage ? 'page' : undefined,
       completeBtnLabel: activeDone ? '✓ Erledigt – klicken zum Zurücksetzen' : 'Als erledigt markieren',
       completeBtnStyle: activeDone
         ? { display:'inline-flex', alignItems:'center', gap:'8px', padding:'11px 18px', borderRadius:'12px', border:'1px solid ' + accent, background: accent, color:'var(--dba-white)', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'14px', cursor:'pointer' }
@@ -2432,7 +2480,7 @@ class Component extends DCLogic {
           return {
             letter: badgeText, text: a.text, disabled: submitted, checked: isSelected,
             onChange: () => this.selectQuizAnswer(qi, a.id),
-            buttonStyle: { display:'flex', alignItems:'center', gap:'13px', width:'100%', textAlign:'left', borderRadius:'12px', border:'1.5px solid ' + borderColor, background:bg, padding:'13px 16px', cursor: submitted ? 'default' : 'pointer', fontFamily:"'Public Sans',sans-serif", fontWeight:500, fontSize:'14px', lineHeight:1.5, color:'var(--dba-ink)', transition:'border-color 140ms var(--ease-out), background-color 140ms var(--ease-out)' },
+            buttonStyle: { display:'flex', alignItems:'center', gap:'13px', width:'100%', textAlign:'left', borderRadius:'12px', border:'1.5px solid ' + borderColor, background:bg, padding:'13px 16px', cursor: submitted ? 'default' : 'pointer', fontFamily:"'Public Sans',sans-serif", fontWeight:500, fontSize:'14px', lineHeight:1.5, color:'var(--dba-ink)', transition:'border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out)' },
             badgeStyle: { flex:'0 0 auto', width:'25px', height:'25px', borderRadius:'8px', display:'flex', alignItems:'center', justifyContent:'center', fontFamily:"'Archivo',sans-serif", fontWeight:800, fontSize:'12px', background:badgeBg, color:badgeColor },
           };
         }),
@@ -2461,8 +2509,8 @@ class Component extends DCLogic {
         : '',
       resultFeedbackColor: score >= QUIZ.length / 2 ? 'var(--dba-teal-deep)' : 'var(--dba-red-ink)',
       submitStyle: (allAnswered && !submitted)
-        ? { display:'inline-flex', alignItems:'center', padding:'12px 24px', borderRadius:'12px', border:'0', background:accent, color:'var(--dba-white)', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'14px', cursor:'pointer' }
-        : { display:'inline-flex', alignItems:'center', padding:'12px 24px', borderRadius:'12px', border:'1px solid var(--dba-line)', background:'var(--dba-paper-3)', color:'var(--dba-side-text)', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'14px', cursor:'not-allowed' },
+        ? { display:'inline-flex', alignItems:'center', padding:'12px 24px', borderRadius:'12px', border:'0', background:accent, color:'var(--dba-white)', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'13px', cursor:'pointer' }
+        : { display:'inline-flex', alignItems:'center', padding:'12px 24px', borderRadius:'12px', border:'1px solid var(--dba-line)', background:'var(--dba-paper-3)', color:'var(--dba-side-text)', fontFamily:"'Archivo',sans-serif", fontWeight:700, fontSize:'13px', cursor:'not-allowed' },
       onSubmit: () => this.submitQuiz(),
       resultVisible: submitted,
       resultScoreText: score + ' von ' + QUIZ.length + ' Antworten richtig',
