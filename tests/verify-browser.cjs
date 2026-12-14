@@ -109,7 +109,7 @@ async function checkPortal(browser, base) {
   const brand = b.getByRole('link', { name: /Digital Sales Academy Batch 8/ });
   await start.waitFor();
   const overview = b.locator('.portal-start');
-  assert.equal(await b.getByRole('combobox', { name: 'Alle Inhalte durchsuchen' }).getAttribute('placeholder'), 'Lerninhalte suchen');
+  assert.equal(await b.getByRole('combobox', { name: 'Alle Inhalte durchsuchen' }).getAttribute('placeholder'), 'Lerninhalte suchen …');
   assert.deepEqual(await overview.locator('section').first().locator('strong').allTextContents(), ['Einführung Digital Sales', 'Spezialisierung digitale Sales Tools', 'IHK-Zertifizierung', 'Arbeitsmarktvorbereitung', 'Salesforce-Zertifizierung']);
   assert.deepEqual(await overview.locator('h2').allTextContents(), ['Lernmodule', 'Praxis', 'Nachschlagen', 'Zertifizierungstraining']);
   assert.equal(await overview.getByText('Inhalte folgen', { exact: true }).count(), 1);
@@ -163,7 +163,7 @@ async function checkPortal(browser, base) {
   await start.waitFor();
   await appToggle('Salesforce-Zertifizierungstrainer').click();
   const salesforceLink = overview.getByRole('link', { name: 'Salesforce-Trainer öffnen' });
-  const moreAreas = b.getByRole('button', { name: 'Weitere Bereiche' });
+  const moreAreas = b.getByRole('button', { name: 'Kurse & Nachschlagen' });
   if (await moreAreas.getAttribute('aria-expanded') !== 'true') await moreAreas.click();
   const salesforceSidebar = b.getByRole('link', { name: /Salesforce-Zertifizierungstrainer Foundations und Administrator/ });
   assert.equal(await salesforceSidebar.getAttribute('href'), await salesforceLink.getAttribute('href'));
@@ -190,8 +190,9 @@ async function checkPortal(browser, base) {
   await b.locator('.portal-search-result').first().waitFor();
   assert.match(await b.locator('.portal-search [role=status]').textContent(), /Treffer/);
   await search.press('ArrowDown');
-  assert.equal(await b.locator('.portal-search-result').first().evaluate(el => el === document.activeElement), true);
-  await b.locator('.portal-search-result').first().press('Enter');
+  assert.equal(await b.locator('.portal-search-result').first().getAttribute('aria-selected'), 'true');
+  assert.equal(await search.evaluate(el => el === document.activeElement), true);
+  await search.press('Enter');
   assert.match(b.url(), /#lektion=4\.1\.1$/);
   await Promise.all([mark(a).click(), mark(b).click()]);
   await Promise.all([answerQuiz(a, true), answerQuiz(b)]);
@@ -346,7 +347,7 @@ async function checkOffline(browser) {
   await page.locator('.portal-start-nav[aria-current=page]').waitFor();
   await page.locator('.portal-start').getByRole('heading', { level: 1, name: 'Digital Sales Management', exact: true }).waitFor();
   const salesforceLocalUrl = 'http://127.0.0.1:8000/salesforce-zertifizierungstrainer/index.html';
-  const moreAreas = page.getByRole('button', { name: 'Weitere Bereiche' });
+  const moreAreas = page.getByRole('button', { name: 'Kurse & Nachschlagen' });
   if (await moreAreas.getAttribute('aria-expanded') !== 'true') await moreAreas.click();
   const salesforceSidebar = page.getByRole('link', { name: /Salesforce-Zertifizierungstrainer.*lokalen Server/ });
   assert.equal(await salesforceSidebar.getAttribute('href'), salesforceLocalUrl);
