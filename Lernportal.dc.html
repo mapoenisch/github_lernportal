@@ -548,7 +548,7 @@
             <div id="portal-search-results" role="{{ searchListRole }}" aria-label="Suchergebnisse" style="position:absolute;top:48px;right:0;width:460px;max-width:calc(100vw - 32px);max-height:70vh;overflow-y:auto;background:var(--dba-white);border:1px solid var(--dba-line);border-radius:16px;box-shadow:0 18px 40px rgba(20,23,30,.14);padding:8px;z-index:40">
               <sc-if value="{{ searchHasNoHits }}"><div style="padding:8px 10px 6px;font:800 11px/1.3 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-ink-muted)">{{ searchSummary }}</div></sc-if>
               <sc-for list="{{ searchResults }}" as="r" hint-placeholder-count="3">
-                <button class="portal-search-result" id="{{ r.optionId }}" role="option" aria-selected="{{ r.selected }}" onClick="{{ r.onClick }}" style="display:block;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px;border-radius:12px" style-hover="background:var(--dba-paper)">
+                <button class="portal-search-result" id="{{ r.optionId }}" role="option" aria-selected="{{ r.selected }}" onClick="{{ r.onClick }}" style="display:block;width:100%;text-align:left;border:0;background:{{ r.background }};box-shadow:{{ r.shadow }};cursor:pointer;padding:10px;border-radius:12px" style-hover="background:var(--dba-paper)">
                   <span style="display:block;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-coral-ink);margin-bottom:6px">{{ r.label }}</span>
                   <span style="display:block;font:700 14px/1.35 'Archivo',sans-serif;color:var(--dba-ink)">{{ r.title }}</span>
                   <span style="display:block;margin-top:4px;font:400 13px/1.5 'Public Sans',sans-serif;color:var(--dba-ink-soft)">{{ r.pre }}<span style="background:var(--dba-coral-tint);color:var(--dba-ink);border-radius:4px;padding:0 2px">{{ r.hit }}</span>{{ r.post }}</span>
@@ -2401,7 +2401,10 @@ class Component extends DCLogic {
       searchActiveDesc: (this.state.searchActive >= 0 && this.state.searchActive < searchHits.length) ? 'portal-search-option-' + this.state.searchActive : undefined,
       searchAnnouncement: q.length >= 2 ? searchHits.length + ' Treffer' : '',
       searchSummary: q.length < 2 ? 'Mindestens zwei Zeichen eingeben' : (searchHits.length ? (searchHits.length === 1 ? '1 Treffer' : searchHits.length + ' Treffer') + (searchHits.length > 40 ? ' · die ersten 40' : '') : 'Keine Treffer für „' + this.state.query.trim() + '“'),
-      searchResults: searchHits.slice(0, 40).map((h, i) => ({ key: i, optionId: 'portal-search-option-' + i, label: h.entry.label, title: h.entry.title, pre: h.pre, hit: h.hit, post: h.post, selected: i === this.state.searchActive, onClick: () => chooseSearchHit(h) })),
+      searchResults: searchHits.slice(0, 40).map((h, i) => {
+        const active = i === this.state.searchActive;
+        return { key: i, optionId: 'portal-search-option-' + i, label: h.entry.label, title: h.entry.title, pre: h.pre, hit: h.hit, post: h.post, selected: active, background: active ? 'var(--dba-paper)' : 'transparent', shadow: active ? 'inset 3px 0 0 var(--dba-teal)' : 'none', onClick: () => chooseSearchHit(h) };
+      }),
       onSearchClear: () => {
         this.setState({ query: '' });
         document.querySelector('.portal-search input')?.focus();
@@ -2414,6 +2417,7 @@ class Component extends DCLogic {
           document.querySelector('.portal-search input')?.focus();
           return;
         }
+        if (e.target?.tagName !== 'INPUT') return;
         const hits = searchHits.slice(0, 40);
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           if (!hits.length) return;
@@ -2422,6 +2426,8 @@ class Component extends DCLogic {
             const cur = s.searchActive ?? -1;
             const next = e.key === 'ArrowDown' ? Math.min(hits.length - 1, cur + 1) : (cur <= 0 ? hits.length - 1 : cur - 1);
             return { searchActive: next };
+          }, () => {
+            document.getElementById('portal-search-option-' + this.state.searchActive)?.scrollIntoView({ block: 'nearest' });
           });
           return;
         }
