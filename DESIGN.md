@@ -188,6 +188,7 @@ Radien nur aus der Skala: 4 px (Icons, Treffer-Markierung), 6 px (Häkchen, klei
 ## Components
 
 - **Fokus:** `.portal-shell :focus-visible` – 2 px `teal`, Offset 3 px; in Seitenleiste und Overlay `teal-light`. Keine Inline-Stile mit `outline:none`.
+- **Bewegung:** Dauer nur über `--dur-fast` (120 ms), `--dur-base` (160 ms), `--dur-slow` (240 ms), `--dur-progress` (280 ms); Kurven über `--ease-out` / `--ease-drawer`. Hover-Stile nur unter `(hover:hover) and (pointer:fine)`.
 - **Suchfeld:** 40 px hoch, Rahmen `line`, Fokus zusätzlich Rahmen in `teal`.
 - **Navigationszeilen:** Buttons mit `aria-expanded`, Häkchen-Kästchen 16 px in Akzentfarbe.
 - **Lernstand sichern** (`.portal-backup`): Bedienelemente mindestens 32 px hoch.
