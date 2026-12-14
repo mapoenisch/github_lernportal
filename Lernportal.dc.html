@@ -88,6 +88,15 @@
   input::placeholder{color:var(--dba-ink-muted)}
   .portal-shell,.portal-workspace{height:100vh;height:100dvh}
   .portal-workspace{display:flex;min-width:0}
+  .portal-shell{overscroll-behavior:none}
+  .portal-sidebar,.portal-overlay{overscroll-behavior:contain}
+  .portal-shell button,.portal-shell a,.portal-shell summary,.portal-shell label,.portal-shell [role="button"]{touch-action:manipulation}
+  @supports (padding:env(safe-area-inset-top)){
+    @media (max-width:900px){
+      .portal-sidebar{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+      .portal-overlay{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+    }
+  }
   .portal-sidebar{flex:0 0 320px;width:320px;display:flex;flex-direction:column;background:var(--dba-night);border-right:1px solid rgba(255,255,255,.05)}
   .portal-menu,.portal-drawer-close,.portal-drawer-scrim{display:none}
   .portal-skip{position:fixed;top:8px;left:8px;z-index:150;transform:translateY(-200%);padding:12px;color:var(--dba-white);background:var(--dba-teal-deep);border-radius:8px}
@@ -140,7 +149,7 @@
     display:grid;align-items:center;width:100%;border:0;background:transparent;
     color:var(--kc-ink);font:inherit;text-align:left;overflow-wrap:anywhere;
   }
-  button.kc-module-row,button.kc-resource-row,.kc-toggle{cursor:pointer;transition:background-color var(--dur-base) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+  button.kc-module-row,button.kc-resource-row,.kc-toggle,.portal-start-topic,a.portal-start-leaf,.portal-start-nav{cursor:pointer;transition:background-color var(--dur-base) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
   .kc-toggle:active,button.kc-module-row:active,button.kc-resource-row:active,.portal-start-topic:active,.portal-start-leaf:active,.portal-start-nav:active,.portal-previous-next button:active,.portal-quiz button:active{transform:scale(.98)}
   .kc-module-row{position:relative;grid-template-columns:32px minmax(0,1fr) max-content 12px;gap:12px;min-height:60px;padding:12px 8px 12px 0;border-radius:8px}
   .kc .portal-start-chevron{
@@ -164,7 +173,7 @@
   .kc-progress p{margin:4px 0 8px;color:var(--kc-muted);font-size:13px}
   .kc-progress-track{display:flex;gap:4px}
   .kc-progress-track span{height:4px;min-width:4px;flex-basis:0;background:var(--dba-line);border-radius:4px;overflow:hidden}
-  .kc-progress-track span::after{content:'';display:block;height:100%;width:var(--p);background:var(--tone)}
+  .kc-progress-track span::after{content:'';display:block;height:100%;width:100%;background:var(--tone);transform:scaleX(var(--p));transform-origin:left center;transition:transform var(--dur-progress) var(--ease-out)}
   .kc-shortcuts{display:grid;margin-top:16px;border-top:1px solid var(--dba-line)}
   .kc-shortcuts a{display:flex;align-items:center;min-height:40px;padding:4px 0;color:var(--tone);font-size:13px;text-underline-offset:.2em;overflow-wrap:anywhere}
   .kc-shortcuts a+a{border-top:1px solid var(--dba-line)}
@@ -226,11 +235,11 @@
   }
   .portal-start-done{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m9.55 18-5.7-5.7 1.43-1.42 4.27 4.27 9.17-9.17 1.43 1.42z'/%3E%3C/svg%3E")}
   .portal-section-toggle{width:100%;text-align:left}
-  .portal-overlay{position:fixed;inset:0;z-index:100;background:rgba(15,17,22,.72);display:flex;align-items:center;justify-content:center;padding:28px}
+  .portal-overlay{position:fixed;inset:0;z-index:100;background:rgba(15,17,22,.72);color:var(--dba-side-strong);display:flex;align-items:center;justify-content:center;padding:28px}
   .portal-overlay-content{display:flex;flex-direction:column;width:100%;height:100%;max-width:1320px}
   .portal-overlay-bar{display:flex;align-items:center;gap:16px;margin-bottom:16px}
   @media (max-width:900px){
-    .portal-sidebar{display:flex;position:fixed;inset:0 auto 0 0;z-index:30;width:min(320px,calc(100vw - 48px));transform:translateX(-100%);opacity:0;visibility:hidden;transition:transform var(--dur-slow) var(--ease-drawer),opacity var(--dur-base) var(--ease-out),visibility 0s linear var(--dur-slow)}
+    .portal-sidebar{display:flex;position:fixed;inset:0 auto 0 0;z-index:30;width:min(320px,calc(100vw - 48px));transform:translateX(-100%);opacity:0;visibility:hidden;transition:transform var(--dur-base) var(--ease-drawer),opacity var(--dur-fast) var(--ease-out),visibility 0s linear var(--dur-base)}
     .portal-sidebar[data-open="true"]{transform:none;opacity:1;visibility:visible;transition:transform var(--dur-slow) var(--ease-drawer),opacity var(--dur-base) var(--ease-out),visibility 0s}
     .portal-drawer-scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(15,17,22,.66);opacity:0;visibility:hidden;transition:opacity var(--dur-base) var(--ease-out),visibility 0s linear var(--dur-base)}
     .portal-drawer-scrim[data-open="true"]{opacity:1;visibility:visible;transition:opacity var(--dur-base) var(--ease-out),visibility 0s}
@@ -268,7 +277,7 @@
   }
 
   /* Weiterlernen, Hilfe, Sicherung */
-  .portal-lesson p{text-wrap:pretty}
+  .portal-lesson p{text-wrap:pretty;max-width:72ch}
   .kc-resume{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border:1px solid var(--dba-teal-line);border-radius:12px;background:var(--dba-teal-wash)}
   .kc-resume-text{flex:1;min-width:180px}
   .kc-resume-label{display:block;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-teal)}
@@ -288,7 +297,7 @@
   .portal-import-confirm button{min-height:36px;padding:6px 12px;margin:0 6px 0 0;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--dba-side-strong);font:600 12px 'Public Sans',sans-serif;cursor:pointer}
   .portal-import-confirm button[data-primary="true"]{background:var(--dba-coral);border-color:var(--dba-coral);color:var(--dba-white)}
   .portal-storage-alert{display:flex;align-items:flex-start;gap:12px}
-  .portal-storage-alert button{margin-left:auto;flex:none;width:28px;height:28px;border:1px solid var(--dba-red-line);border-radius:6px;background:transparent;color:var(--dba-red-ink);font:700 14px/1 'Public Sans',sans-serif;cursor:pointer}
+  .portal-storage-alert button{margin-left:auto;flex:none;width:32px;height:32px;border:1px solid var(--dba-red-line);border-radius:6px;background:transparent;color:var(--dba-red-ink);font:700 14px/1 'Public Sans',sans-serif;cursor:pointer}
   .portal-more-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--dba-side-label);font:700 14px 'Archivo',sans-serif;cursor:pointer}
   .portal-more-toggle:hover{background:rgba(255,255,255,.05)}
   .portal-resume-row{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:8px 10px;margin-top:2px;border:1px solid rgba(127,199,185,.35);border-radius:8px;background:rgba(127,199,185,.08);color:var(--dba-side-strong);font:600 13px/1.35 'Public Sans',sans-serif;text-align:left;cursor:pointer}
@@ -358,7 +367,7 @@
 
       <div style="margin:16px 10px 0">
         <button type="button" class="portal-more-toggle" aria-expanded="{{ moreNav.open }}" aria-controls="portal-more" onClick="{{ moreNav.onToggle }}">
-          <span>Weitere Bereiche</span><span aria-hidden="true" style="color:var(--dba-side-muted);font-size:12px">{{ moreNav.caret }}</span>
+          <span>Kurse &amp; Nachschlagen</span><span aria-hidden="true" style="color:var(--dba-side-muted);font-size:12px">{{ moreNav.caret }}</span>
         </button>
       </div>
       <div id="portal-more">
@@ -408,9 +417,11 @@
       </sc-if>
 
       <div style="margin:20px 10px 12px;height:1px;background:rgba(255,255,255,.09)"></div>
-      <div style="padding:2px 10px 8px;display:flex;align-items:baseline;gap:8px">
-        <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-coral)">Kompakt</span>
-        <span style="font:600 11px/1 'Public Sans',sans-serif;color:var(--dba-side-muted)">· Inhalte in der Übersicht</span>
+      <div style="padding:0 10px 8px">
+        <span style="font:600 12px/1.3 'Public Sans',sans-serif;color:var(--dba-side-subtle);letter-spacing:.02em">Nachschlagen</span>
+      </div>
+      <div style="padding:2px 10px 8px">
+        <span style="font:600 12px/1.3 'Public Sans',sans-serif;color:var(--dba-side-subtle)">Kompakt · Inhalte in der Übersicht</span>
       </div>
       <button aria-expanded="{{ compactNav.open }}" onClick="{{ compactNav.onToggle }}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:8px 10px;border-radius:8px" style-hover="background:rgba(255,255,255,0.04)">
         <span style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(228,105,75,.16);display:flex;align-items:center;justify-content:center;font:800 13px 'Archivo',sans-serif;color:var(--dba-coral)">▤</span>
@@ -439,10 +450,8 @@
       </sc-if>
 
       <!-- BEGIN GLOSSAR-NAV -->
-      <div style="margin:20px 10px 12px;height:1px;background:rgba(255,255,255,.09)"></div>
-      <div style="padding:2px 10px 8px;display:flex;align-items:baseline;gap:8px">
-        <span style="font:800 11px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-coral)">Glossar</span>
-        <span style="font:600 11px/1 'Public Sans',sans-serif;color:var(--dba-side-muted)">· Begriffe nachschlagen</span>
+      <div style="padding:2px 10px 8px">
+        <span style="font:600 12px/1.3 'Public Sans',sans-serif;color:var(--dba-side-subtle)">Glossar · Begriffe nachschlagen</span>
       </div>
       <button onClick="{{ glossaryNav.onClick }}" style="{{ glossaryNav.rowStyle }}" style-hover="background:rgba(255,255,255,0.05)">
         <span style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(127,199,185,.16);display:flex;align-items:center;justify-content:center;font:800 11px 'Archivo',sans-serif;color:var(--dba-teal-light);letter-spacing:-.02em">A–Z</span>
@@ -529,17 +538,17 @@
         </sc-if>
       </nav>
       <div class="portal-search" onKeyDown="{{ onSearchKey }}" style="position:relative;width:300px;max-width:40vw;flex:0 0 auto">
-        <input role="combobox" type="search" aria-haspopup="listbox" aria-expanded="{{ searchHasQuery }}" aria-controls="portal-search-results" aria-autocomplete="list" aria-label="Alle Inhalte durchsuchen" autocomplete="off" spellcheck="false" value="{{ query }}" onChange="{{ onSearch }}" placeholder="{{ searchPlaceholder }}" style="width:100%;height:40px;padding:0 36px 0 38px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);font:400 14px 'Public Sans',sans-serif;color:var(--dba-ink-2)" style-focus="border-color:var(--dba-teal)"/>
+        <input role="combobox" type="search" aria-haspopup="listbox" aria-expanded="{{ searchExpanded }}" aria-activedescendant="{{ searchActiveDesc }}" aria-controls="portal-search-results" aria-autocomplete="list" aria-label="Alle Inhalte durchsuchen" name="portal-search" autocomplete="off" spellcheck="false" value="{{ query }}" onChange="{{ onSearch }}" placeholder="{{ searchPlaceholder }}" style="width:100%;height:40px;padding:0 36px 0 38px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);font:400 14px 'Public Sans',sans-serif;color:var(--dba-ink-2)" style-focus="border-color:var(--dba-teal)"/>
         <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dba-ink-muted);font-size:16px;pointer-events:none">⌕</span>
         <span class="portal-sr-only" role="status">{{ searchAnnouncement }}</span>
         <!-- BEGIN SUCHE -->
         <sc-if value="{{ searchHasQuery }}" hint-placeholder-val="{{ false }}">
           <div>
-            <button onClick="{{ onSearchClear }}" type="button" aria-label="Suche leeren" title="Suche leeren" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:var(--dba-ink-muted);cursor:pointer;font:600 18px/1 'Public Sans',sans-serif" style-hover="background:var(--dba-paper-3);color:var(--dba-ink-2)">×</button>
-            <div id="portal-search-results" role="listbox" aria-label="Suchergebnisse" style="position:absolute;top:48px;right:0;width:460px;max-width:calc(100vw - 32px);max-height:70vh;overflow-y:auto;background:var(--dba-white);border:1px solid var(--dba-line);border-radius:16px;box-shadow:0 18px 40px rgba(20,23,30,.14);padding:8px;z-index:40">
-              <div style="padding:8px 10px 6px;font:800 11px/1.3 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-ink-muted)">{{ searchSummary }}</div>
+            <button onClick="{{ onSearchClear }}" type="button" aria-label="Suche leeren" title="Suche leeren" style="position:absolute;right:5px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:var(--dba-ink-muted);cursor:pointer;font:600 18px/1 'Public Sans',sans-serif" style-hover="background:var(--dba-paper-3);color:var(--dba-ink-2)">×</button>
+            <div id="portal-search-results" role="{{ searchListRole }}" aria-label="Suchergebnisse" style="position:absolute;top:48px;right:0;width:460px;max-width:calc(100vw - 32px);max-height:70vh;overflow-y:auto;background:var(--dba-white);border:1px solid var(--dba-line);border-radius:16px;box-shadow:0 18px 40px rgba(20,23,30,.14);padding:8px;z-index:40">
+              <sc-if value="{{ searchHasNoHits }}"><div style="padding:8px 10px 6px;font:800 11px/1.3 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dba-ink-muted)">{{ searchSummary }}</div></sc-if>
               <sc-for list="{{ searchResults }}" as="r" hint-placeholder-count="3">
-                <button class="portal-search-result" id="{{ r.optionId }}" role="option" aria-selected="false" onClick="{{ r.onClick }}" style="display:block;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px;border-radius:12px" style-hover="background:var(--dba-paper)">
+                <button class="portal-search-result" id="{{ r.optionId }}" role="option" aria-selected="{{ r.selected }}" onClick="{{ r.onClick }}" style="display:block;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:10px;border-radius:12px" style-hover="background:var(--dba-paper)">
                   <span style="display:block;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-coral-ink);margin-bottom:6px">{{ r.label }}</span>
                   <span style="display:block;font:700 14px/1.35 'Archivo',sans-serif;color:var(--dba-ink)">{{ r.title }}</span>
                   <span style="display:block;margin-top:4px;font:400 13px/1.5 'Public Sans',sans-serif;color:var(--dba-ink-soft)">{{ r.pre }}<span style="background:var(--dba-coral-tint);color:var(--dba-ink);border-radius:4px;padding:0 2px">{{ r.hit }}</span>{{ r.post }}</span>
@@ -552,7 +561,7 @@
       </div>
     </header>
 
-    <div class="portal-scroll" ref="{{ scrollRef }}" style="flex:1;overflow-y:auto;scroll-behavior:smooth">
+    <div class="portal-scroll" ref="{{ scrollRef }}" style="flex:1;overflow-y:auto">
 
       <sc-if value="{{ isStart }}" hint-placeholder-val="{{ false }}">
         <div class="portal-start kc"><div class="kc-inner">
@@ -769,7 +778,7 @@
                 <sc-if value="{{ b.isLead }}"><p style="font:400 16px/1.6 'Public Sans',sans-serif;color:var(--dba-ink-soft);max-width:64ch;margin:16px 0 0">{{ b.text }}</p></sc-if>
                 <sc-if value="{{ b.isNote }}"><p style="{{ b.noteStyle }}">{{ b.text }}</p></sc-if>
                 <sc-if value="{{ b.isButton }}">
-                  <a class="portal-resource" href="{{ b.href }}" target="_blank" rel="noopener" onClick="{{ b.onOpen }}" style="display:flex;align-items:center;gap:15px;width:50%;margin-top:24px;margin-left:auto;text-decoration:none;background:var(--dba-slate);border-radius:20px;padding:20px 22px;cursor:pointer;transition:transform 160ms var(--ease-out)" style-hover="background:var(--dba-slate-deep);box-shadow:0 14px 32px rgba(51,65,92,.28);transform:translateY(-2px)">
+                  <a class="portal-resource" href="{{ b.href }}" target="_blank" rel="noopener" onClick="{{ b.onOpen }}" style="display:flex;align-items:center;gap:15px;width:50%;margin-top:24px;margin-left:auto;text-decoration:none;background:var(--dba-slate);border-radius:20px;padding:20px 22px;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 160ms var(--ease-out),box-shadow 160ms var(--ease-out)" style-hover="background:var(--dba-slate-deep);box-shadow:0 14px 32px rgba(51,65,92,.28);transform:translateY(-2px)">
                     <div style="flex:none;width:46px;height:46px;border-radius:12px;background:var(--dba-slate-light);display:flex;align-items:center;justify-content:center;font:800 22px 'Archivo',sans-serif;color:var(--dba-slate)">↗</div>
                     <div style="flex:1;min-width:0">
                       <div style="font:700 11px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dba-slate-light);margin-bottom:7px">{{ b.resourceLabel }}</div>
@@ -851,11 +860,11 @@
                               <div style="{{ s.titleStyle }}">{{ s.title }}</div>
                               <p style="{{ s.textStyle }}">{{ s.text }}</p>
                             </div>
-                            <sc-if value="{{ s.notLast }}"><div class="portal-flow-arrow" style="{{ s.arrowStyle }}">→</div></sc-if>
+                            <sc-if value="{{ s.notLast }}"><div class="portal-flow-arrow" aria-hidden="true" style="{{ s.arrowStyle }}">→</div></sc-if>
                           </sc-for>
                         </div>
                       </div>
-                      <sc-if value="{{ g.notLastLane }}"><div style="{{ g.downStyle }}">↓</div></sc-if>
+                      <sc-if value="{{ g.notLastLane }}"><div aria-hidden="true" style="{{ g.downStyle }}">↓</div></sc-if>
                     </sc-for>
                   </div>
                 </sc-if>
@@ -868,9 +877,9 @@
                           <div style="{{ s.titleStyle }}">{{ s.title }}</div>
                           <sc-if value="{{ s.hasText }}"><p style="{{ s.textStyle }}">{{ s.text }}</p></sc-if>
                         </div>
-                        <sc-if value="{{ s.showRight }}"><div class="portal-flow-arrow" style="{{ s.rightStyle }}">→</div></sc-if>
-                        <sc-if value="{{ s.showLeft }}"><div class="portal-flow-arrow" style="{{ s.leftStyle }}">←</div></sc-if>
-                        <sc-if value="{{ s.showDown }}"><div class="portal-flow-arrow" style="{{ s.downStyle }}">↓</div></sc-if>
+                        <sc-if value="{{ s.showRight }}"><div class="portal-flow-arrow" aria-hidden="true" style="{{ s.rightStyle }}">→</div></sc-if>
+                        <sc-if value="{{ s.showLeft }}"><div class="portal-flow-arrow" aria-hidden="true" style="{{ s.leftStyle }}">←</div></sc-if>
+                        <sc-if value="{{ s.showDown }}"><div class="portal-flow-arrow" aria-hidden="true" style="{{ s.downStyle }}">↓</div></sc-if>
                       </div>
                     </sc-for>
                     <sc-if value="{{ b.hasElbow }}">
@@ -889,11 +898,11 @@
                   <div class="portal-cycle" style="{{ b.wrapStyle }}">
                     <div class="portal-cycle-decoration" style="{{ b.ringStyle }}"></div>
                     <div class="portal-cycle-decoration" style="{{ b.centerStyle }}">
-                      <div style="{{ b.centerIconStyle }}">↻</div>
+                      <div aria-hidden="true" style="{{ b.centerIconStyle }}">↻</div>
                       <sc-if value="{{ b.hasCenter }}"><div style="{{ b.centerLabelStyle }}">{{ b.center }}</div></sc-if>
                     </div>
                     <sc-for list="{{ b.chevrons }}" as="ch" hint-placeholder-count="4">
-                      <div class="portal-cycle-decoration" style="{{ ch.chevStyle }}">▶</div>
+                      <div class="portal-cycle-decoration" aria-hidden="true" style="{{ ch.chevStyle }}">▶</div>
                     </sc-for>
                     <sc-for list="{{ b.nodes }}" as="nd" hint-placeholder-count="4">
                       <div class="portal-cycle-node" style="{{ nd.nodeStyle }}">
@@ -914,7 +923,7 @@
                           <sc-if value="{{ st.hasText }}"><p style="{{ st.textStyle }}">{{ st.text }}</p></sc-if>
                         </div>
                       </div>
-                      <sc-if value="{{ st.notLast }}"><div style="{{ st.arrowStyle }}">↓</div></sc-if>
+                      <sc-if value="{{ st.notLast }}"><div aria-hidden="true" style="{{ st.arrowStyle }}">↓</div></sc-if>
                     </sc-for>
                   </div>
                 </sc-if>
@@ -989,9 +998,9 @@
 
             <div style="display:flex;flex-direction:column;gap:22px;margin-top:26px">
               <sc-for list="{{ quiz.questions }}" as="q" hint-placeholder-count="3">
-                <fieldset style="margin:0;background:var(--dba-paper-2);border:0;border-radius:16px;padding:22px 24px">
-                  <legend style="padding:0;width:100%;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-coral-ink);margin-bottom:10px">Frage {{ q.num }}</legend>
-                  <div style="font:700 16px/1.4 'Archivo',sans-serif;color:var(--dba-ink);margin-bottom:16px">{{ q.question }}</div>
+                <fieldset aria-labelledby="{{ q.labelIds }}" style="margin:0;background:var(--dba-paper-2);border:0;border-radius:16px;padding:22px 24px">
+                  <legend id="quiz-legend-{{ q.num }}" style="padding:0;width:100%;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dba-coral-ink);margin-bottom:10px">Frage {{ q.num }}</legend>
+                  <div id="quiz-question-{{ q.num }}" style="font:700 16px/1.4 'Archivo',sans-serif;color:var(--dba-ink);margin-bottom:16px">{{ q.question }}</div>
                   <div style="display:flex;flex-direction:column;gap:10px">
                     <sc-for list="{{ q.answers }}" as="a" hint-placeholder-count="4">
                       <label style="{{ a.buttonStyle }}">
@@ -1001,7 +1010,7 @@
                       </label>
                     </sc-for>
                   </div>
-                  <button type="button" aria-expanded="{{ q.hintOpen }}" aria-controls="{{ q.hintId }}" onClick="{{ q.onToggleHint }}" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:12px;border:1px solid var(--dba-line);background:var(--dba-white);color:var(--dba-ink-soft);font:700 13px 'Archivo',sans-serif;cursor:pointer">
+                  <button type="button" aria-expanded="{{ q.hintOpen }}" aria-controls="{{ q.hintId }}" disabled="{{ q.hintDisabled }}" onClick="{{ q.onToggleHint }}" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:12px;border:1px solid var(--dba-line);background:var(--dba-white);color:var(--dba-ink-soft);font:700 13px 'Archivo',sans-serif;cursor:pointer;opacity:{{ q.hintOpacity }}">
                     <span style="flex:0 0 auto;width:18px;height:18px;border-radius:6px;background:var(--dba-teal-tint);color:var(--dba-teal);display:flex;align-items:center;justify-content:center;font:800 11px 'Archivo',sans-serif">?</span>
                     {{ q.hintBtnLabel }}
                   </button>
@@ -1014,13 +1023,21 @@
 
             <div class="portal-quiz-actions">
               <sc-if value="{{ quiz.showSubmit }}">
-                <button type="button" disabled="{{ quiz.submitDisabled }}" onClick="{{ quiz.onSubmit }}" style="{{ quiz.submitStyle }}">Antworten senden</button>
+                <button type="button" disabled="{{ quiz.submitDisabled }}" aria-describedby="quiz-submit-hint" onClick="{{ quiz.onSubmit }}" style="{{ quiz.submitStyle }}">Antworten senden</button>
+                <span id="quiz-submit-hint" style="align-self:center;font:500 12px/1.4 'Public Sans',sans-serif;color:var(--dba-ink-muted)">{{ quiz.submitHint }}</span>
               </sc-if>
               <sc-if value="{{ quiz.resultVisible }}">
                 <sc-if value="{{ quiz.canRetryWrong }}">
                   <button type="button" class="portal-quiz-retry-wrong" onClick="{{ quiz.onRetryWrong }}">Nur falsche wiederholen</button>
                 </sc-if>
-                <button type="button" class="portal-quiz-retry" onClick="{{ quiz.onRetry }}" style="min-height:44px;padding:10px 18px;border:1px solid var(--dba-teal-deep);border-radius:12px;background:var(--dba-white);color:var(--dba-teal-deep);font:700 13px 'Archivo',sans-serif;cursor:pointer">Quiz wiederholen</button>
+                <button type="button" class="portal-quiz-retry" onClick="{{ quiz.onRetryAsk }}" style="min-height:44px;padding:10px 18px;border:1px solid var(--dba-teal-deep);border-radius:12px;background:var(--dba-white);color:var(--dba-teal-deep);font:700 13px 'Archivo',sans-serif;cursor:pointer">Quiz wiederholen</button>
+                <sc-if value="{{ quiz.retryConfirm }}">
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%;padding:12px 14px;border:1px solid var(--dba-red-line);border-radius:12px;background:var(--dba-red-wash)">
+                    <span style="flex:1;min-width:180px;font:600 13px/1.4 'Public Sans',sans-serif;color:var(--dba-red-ink)">Ergebnis und Antworten werden gelöscht.</span>
+                    <button type="button" onClick="{{ quiz.onRetry }}" style="min-height:40px;padding:8px 14px;border:0;border-radius:12px;background:var(--dba-red);color:var(--dba-white);font:700 13px 'Archivo',sans-serif;cursor:pointer">Neu starten</button>
+                    <button type="button" onClick="{{ quiz.onRetryCancel }}" style="min-height:40px;padding:8px 14px;border:1px solid var(--dba-line);border-radius:12px;background:var(--dba-white);color:var(--dba-ink-soft);font:700 13px 'Archivo',sans-serif;cursor:pointer">Abbrechen</button>
+                  </div>
+                </sc-if>
               </sc-if>
             </div>
 
@@ -1109,7 +1126,7 @@ class Component extends DCLogic {
     super(props);
     const stored = this.readProgress();
     const { completed, quizResults } = stored || { completed: {}, quizResults: {} };
-    this.state = { menuOpen: false, quizResults, activeLessonId: 'start', query: '', openGroups: {}, completed, overlaySrc: null, overlayTitle: '', compactOpen: {}, quizAnswers: {}, quizHints: {}, quizSubmitted: false, quizData: {}, storageError: stored ? null : this.progressReadError(), pendingImport: null, quizLoadError: false, lastLesson: this.readLastLesson() };
+    this.state = { menuOpen: false, quizResults, activeLessonId: 'start', query: '', searchActive: -1, openGroups: {}, completed, overlaySrc: null, overlayTitle: '', compactOpen: {}, quizAnswers: {}, quizHints: {}, quizSubmitted: false, quizRetryConfirm: false, quizData: {}, storageError: stored ? null : this.progressReadError(), pendingImport: null, quizLoadError: false, lastLesson: this.readLastLesson() };
     this.onLocation = () => this.select(this.lessonFromLocation(), false);
     this.scrollRef = React.createRef();
     this.onEscape = this.onEscape.bind(this);
@@ -1242,14 +1259,14 @@ class Component extends DCLogic {
   quizState(id, quizData = this.state.quizData) {
     const saved = this.state.quizResults[id];
     const quiz = quizData[id];
-    if (!quiz) return { quizAnswers: {}, quizHints: {}, quizSubmitted: false };
+    if (!quiz) return { quizAnswers: {}, quizHints: {}, quizSubmitted: false, quizRetryConfirm: false };
     if (Array.isArray(saved) && saved.length === quiz.questions.length &&
         quiz.questions.every((q, i) => q.options.some(option => option.id === saved[i]))) {
-      return { quizAnswers: { ...saved }, quizHints: {}, quizSubmitted: true };
+      return { quizAnswers: { ...saved }, quizHints: {}, quizSubmitted: true, quizRetryConfirm: false };
     }
     const draft = this.readDrafts()[id];
     const draftOk = this.isMap(draft) && quiz.questions.every((q, i) => draft[i] == null || q.options.some(option => option.id === draft[i]));
-    return { quizAnswers: draftOk ? { ...draft } : {}, quizHints: {}, quizSubmitted: false };
+    return { quizAnswers: draftOk ? { ...draft } : {}, quizHints: {}, quizSubmitted: false, quizRetryConfirm: false };
   }
   // BEGIN SUCHE
   searchFold(text) {
@@ -1526,6 +1543,7 @@ class Component extends DCLogic {
     });
   }
   toggleQuizHint(qi) {
+    if (!this.state.quizAnswers[qi]) return;
     this.setState(s => ({ quizHints: { ...s.quizHints, [qi]: !s.quizHints[qi] } }));
   }
   submitQuiz() {
@@ -1873,7 +1891,13 @@ class Component extends DCLogic {
         const cap = b.caption || '';
         const resolvedSrc = this.resolveAsset(b.src);
         const open = (e)=>{ if(e&&e.preventDefault) e.preventDefault(); this.openOverlay(resolvedSrc, b.zoomTitle || cap || 'LeadPilot', e?.currentTarget); };
-        const imgEl = React.createElement('img', { src:resolvedSrc, alt:b.alt || cap || '', onClick:open, style:{ display:'block', width:'100%', height:'auto', cursor:'zoom-in' } });
+        const altText = b.alt || cap || '';
+        const imgEl = React.createElement('button', {
+          type: 'button',
+          onClick: open,
+          'aria-label': altText ? 'Bild vergrößern: ' + altText : 'Bild vergrößern',
+          style: { display:'block', width:'100%', padding:0, border:0, background:'transparent', cursor:'zoom-in', borderRadius:'inherit' },
+        }, React.createElement('img', { src:resolvedSrc, alt:altText, loading:'lazy', decoding:'async', style:{ display:'block', width:'100%', height:'auto' } }));
         return {
           isImage:true, imgEl:imgEl,
           figStyle:Object.assign({ marginTop:'22px', border:'1px solid var(--dba-line)', borderRadius:'16px', overflow:'hidden', background:'var(--dba-white)', boxShadow:'0 10px 30px rgba(20,23,30,.05)' }, b.maxW ? { maxWidth:b.maxW, marginLeft:'auto', marginRight:'auto' } : {}),
@@ -2171,7 +2195,7 @@ class Component extends DCLogic {
     const sumTotal = liveMods.reduce((n, m) => n + m.total, 0);
     const sumDone = liveMods.reduce((n, m) => n + m.done, 0);
     const startSummary = { availableLabel: liveMods.length + ' verfügbar', doneLabel: sumDone + ' von ' + sumTotal + ' Lektionen erledigt' };
-    const startProgressSegments = liveMods.map(m => ({ flexGrow: m.total, '--p': (m.total ? m.done / m.total * 100 : 0) + '%' }));
+    const startProgressSegments = liveMods.map(m => ({ flexGrow: m.total, '--p': (m.total ? m.done / m.total : 0) }));
     const onStartJump = event => {
       if (!plainClick(event)) return;
       const heading = document.getElementById(event.currentTarget.hash.slice(1));
@@ -2348,7 +2372,7 @@ class Component extends DCLogic {
       hasResume, resumeTitle, onResume: () => this.select(resumeId), continueTitle, continueLabel, onContinue: () => this.select(continueId),
       moreNav,
       quizProofLabel,
-      searchPlaceholder: isStart ? 'Lerninhalte suchen' : 'Alle Inhalte durchsuchen …',
+      searchPlaceholder: isStart ? 'Lerninhalte suchen …' : 'Alle Inhalte durchsuchen …',
       startCurrent: isStart ? 'page' : undefined,
       onStart: event => this.followPortalLink(event, 'start'),
       menuOpen: this.state.menuOpen,
@@ -2368,32 +2392,43 @@ class Component extends DCLogic {
       onOpenMenu: () => this.openMenu(),
       onCloseMenu: () => this.closeMenu(),
       query: this.state.query,
-      onSearch: (e) => this.setState({ query: e.target.value }),
+      onSearch: (e) => this.setState({ query: e.target.value, searchActive: -1 }),
       searchHasQuery: q.length > 0,
+      searchOpen: q.length > 0,
+      searchExpanded: searchHits.length > 0,
+      searchHasNoHits: searchHits.length === 0,
+      searchListRole: searchHits.length ? 'listbox' : undefined,
+      searchActiveDesc: (this.state.searchActive >= 0 && this.state.searchActive < searchHits.length) ? 'portal-search-option-' + this.state.searchActive : undefined,
       searchAnnouncement: q.length >= 2 ? searchHits.length + ' Treffer' : '',
       searchSummary: q.length < 2 ? 'Mindestens zwei Zeichen eingeben' : (searchHits.length ? (searchHits.length === 1 ? '1 Treffer' : searchHits.length + ' Treffer') + (searchHits.length > 40 ? ' · die ersten 40' : '') : 'Keine Treffer für „' + this.state.query.trim() + '“'),
-      searchResults: searchHits.slice(0, 40).map((h, i) => ({ key: i, optionId: 'portal-search-option-' + i, label: h.entry.label, title: h.entry.title, pre: h.pre, hit: h.hit, post: h.post, onClick: () => chooseSearchHit(h) })),
+      searchResults: searchHits.slice(0, 40).map((h, i) => ({ key: i, optionId: 'portal-search-option-' + i, label: h.entry.label, title: h.entry.title, pre: h.pre, hit: h.hit, post: h.post, selected: i === this.state.searchActive, onClick: () => chooseSearchHit(h) })),
       onSearchClear: () => {
         this.setState({ query: '' });
         document.querySelector('.portal-search input')?.focus();
       },
       onSearchKey: e => {
+        if (e.isComposing || e.keyCode === 229) return;
         if (e.key === 'Escape' && q) {
           e.preventDefault();
-          this.setState({ query: '' });
+          this.setState({ query: '', searchActive: -1 });
           document.querySelector('.portal-search input')?.focus();
+          return;
         }
-        if (e.key === 'Enter' && searchHits.length && e.target.tagName === 'INPUT') {
-          e.preventDefault();
-          chooseSearchHit(searchHits[0]);
-        }
+        const hits = searchHits.slice(0, 40);
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-          const buttons = [...document.querySelectorAll('.portal-search-result')];
-          if (!buttons.length) return;
+          if (!hits.length) return;
           e.preventDefault();
-          const index = buttons.indexOf(e.target);
-          const next = e.key === 'ArrowDown' ? index + 1 : (index < 0 ? buttons.length - 1 : index - 1);
-          (buttons[next] || document.querySelector('.portal-search input'))?.focus();
+          this.setState(s => {
+            const cur = s.searchActive ?? -1;
+            const next = e.key === 'ArrowDown' ? Math.min(hits.length - 1, cur + 1) : (cur <= 0 ? hits.length - 1 : cur - 1);
+            return { searchActive: next };
+          });
+          return;
+        }
+        if (e.key === 'Enter' && hits.length) {
+          const active = this.state.searchActive;
+          e.preventDefault();
+          chooseSearchHit(hits[active >= 0 && active < hits.length ? active : 0]);
         }
       },
       scrollRef: this.scrollRef,
@@ -2459,7 +2494,10 @@ class Component extends DCLogic {
       const hintOpen = !!hints[qi];
       return {
         qi, num: qi + 1, groupName: 'quiz-' + qi, question: q.question,
+        labelIds: 'quiz-legend-' + (qi + 1) + ' quiz-question-' + (qi + 1),
         hintOpen, hintText: q.hint, hintId: 'quiz-hint-' + qi,
+        hintDisabled: !selected || submitted,
+        hintOpacity: (!selected || submitted) ? 0.5 : 1,
         hintBtnLabel: hintOpen ? 'Tipp ausblenden' : 'Tipp',
         onToggleHint: () => this.toggleQuizHint(qi),
         resultIcon: isCorrectQ ? '✓' : '✕',
@@ -2496,10 +2534,14 @@ class Component extends DCLogic {
       total: QUIZ.length,
       progressLabel: submitted ? 'Quiz ausgewertet' : (answeredCount + ' von ' + QUIZ.length + ' Fragen beantwortet'),
       progressOuterStyle: { height:'6px', background:'var(--dba-paper-3)', borderRadius:'99px', overflow:'hidden', marginTop:'12px' },
-      progressFillStyle: { height:'100%', width:'100%', transform:'scaleX(' + (submitted ? 1 : answeredCount / QUIZ.length) + ')', transformOrigin:'left center', background: submitted ? GREEN_SOLID : accent, borderRadius:'99px', transition:'transform 300ms var(--ease-out)' },
+      progressFillStyle: { height:'100%', width:'100%', transform:'scaleX(' + (submitted ? 1 : (QUIZ.length ? answeredCount / QUIZ.length : 0)) + ')', transformOrigin:'left center', background: submitted ? GREEN_SOLID : accent, borderRadius:'99px', transition:'transform 300ms var(--ease-out)' },
       submitDisabled: !allAnswered || submitted,
       showSubmit: !submitted,
-      onRetry: () => this.retryQuiz(),
+      submitHint: !submitted && !allAnswered ? ((QUIZ.length - answeredCount) + ' von ' + QUIZ.length + ' Fragen noch offen') : '',
+      retryConfirm: !!this.state.quizRetryConfirm,
+      onRetryAsk: () => this.setState({ quizRetryConfirm: true }),
+      onRetryCancel: () => this.setState({ quizRetryConfirm: false }),
+      onRetry: () => { this.setState({ quizRetryConfirm: false }); this.retryQuiz(); },
       canRetryWrong: submitted && score < QUIZ.length,
       onRetryWrong: () => this.retryWrong(),
       resultFeedback: submitted && score < QUIZ.length
