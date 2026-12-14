@@ -4,7 +4,9 @@ Das Lernportal begleitet die Weiterbildung zum Digital Sales Manager im DBA Batc
 
 [Zum Lernportal](https://mapoenisch.github.io/github_lernportal/) · [Direkt zum Zertifizierungstrainer](https://mapoenisch.github.io/github_lernportal/zertifizierungstrainer/)
 
-Auf der Startseite unter **Apps** und unten in der Seitenleiste findest du den **IHK-Zertifizierungstrainer** und den **Salesforce-Zertifizierungstrainer**. Auf schmalen Bildschirmen öffnest du die Seitenleiste über **Lektionen**. Die Online-Links führen zum jeweils veröffentlichten Stand.
+![Startseite des Lernportals mit Lernpfad, Modulen und Zertifizierungstrainern](screenshots/startseite.png)
+
+Die Startseite führt als Lernpfad durch die Module und verlinkt darunter die App-Einstiege. In der Seitenleiste sind die Lektionen nach Modulen und Themen gruppiert, der **IHK-Zertifizierungstrainer** und der **Salesforce-Zertifizierungstrainer** stehen am Ende. Auf schmalen Bildschirmen öffnest du die Seitenleiste über **Lektionen**. Die Online-Links führen zum jeweils veröffentlichten Stand.
 
 ## Lernportal
 
@@ -12,14 +14,15 @@ Auf der Startseite unter **Apps** und unten in der Seitenleiste findest du den *
 | --- | --- |
 | Modul 1 · Einführung Digital Sales | 24 Lektionen, unter anderem zu SaaS, B2B-Einkauf, Vertriebsrollen und Selbstorganisation |
 | Modul 2 · Spezialisierung digitale Sales Tools | 72 Lektionen, unter anderem zu Lead Management, Reporting, Bedarfsanalyse, Key Account Management, Customer Support und Pitch |
+| Modul 3 · IHK-Zertifizierung | 13 Lektionen zur Prüfungsvorbereitung, verknüpft mit dem IHK-Zertifizierungstrainer |
 | Modul 4 · Arbeitsmarktvorbereitung | 15 Lektionen zu Sales-Rollen, Lebenslauf, Stellenanzeigen und Bewerbungsgesprächen |
 | HubSpot | 15 Einträge mit Übungen und Klickpfaden zu CRM, Workflows, Reporting und Kundenbetreuung |
 | LeadPilot | Fiktives Unternehmensprojekt mit Dashboard, Landingpage, Kunden- und Team-Pitch sowie eigenen Projektdateien |
-| Kompakt und Glossar | 17 Themenübersichten und ein Glossar mit Definitionen, Modellen und Kennzahlen |
+| Kompakt und Glossar | 18 Themenübersichten und ein Glossar mit Definitionen, Modellen und Kennzahlen |
 
-Die Suche durchsucht Lektionen, HubSpot, LeadPilot, Kompaktübersichten und Glossar. Sie findet Begriffe auch ohne Umlaute. **Enter** öffnet den ersten Treffer. Mit den Pfeiltasten wechselst du zwischen Suchfeld und Treffern. **Escape** leert die Suche. Die Adresse der geöffneten Lektion kannst du kopieren und teilen.
+Die Suche durchsucht Lektionen, HubSpot, LeadPilot, Kompaktübersichten und Glossar. Sie findet Begriffe auch ohne Umlaute. Mit den Pfeiltasten wählst du einen Treffer aus, **Enter** öffnet den ausgewählten Treffer (ohne Auswahl den ersten). **Escape** leert die Suche. Die Adresse der geöffneten Lektion kannst du kopieren und teilen.
 
-Du kannst Lektionen als erledigt markieren und deinen Fortschritt in der Seitenleiste sehen. Für 107 Einträge sind insgesamt 376 Quizfragen hinterlegt. Die Wissenschecks zeigen nach der Abgabe die Auswertung und speichern das letzte Ergebnis pro Lektion. Über **Quiz wiederholen** startest du einen neuen Versuch. Die Smarketing-Vorschau hat im Portal eine eigene Schließen-Schaltfläche. Das Pitch-Cockpit öffnet sich als eigene Seite, damit es seine Entwürfe speichern kann.
+Du kannst Lektionen als erledigt markieren und deinen Fortschritt in der Seitenleiste sehen. Für 120 Einträge sind insgesamt 428 Quizfragen hinterlegt. Die Wissenschecks zeigen nach der Abgabe die Auswertung und speichern das letzte Ergebnis pro Lektion. Über **Quiz wiederholen** startest du einen neuen Versuch. Die Smarketing-Vorschau hat im Portal eine eigene Schließen-Schaltfläche. Das Pitch-Cockpit öffnet sich als eigene Seite, damit es seine Entwürfe speichern kann.
 
 ## Zertifizierungstrainer
 
@@ -39,7 +42,7 @@ Für einen Nachweis beantwortest du eine Definitions- oder Abgrenzungsfrage eige
 
 ### Lernstand sichern
 
-Portal und Trainer speichern den Lernstand im jeweiligen Browserprofil. Die beiden Apps verwenden getrennte Speicher. Für einen Browser- oder Gerätewechsel kannst du die JSON-Sicherung im Portal unter **Lernstand sichern** und im Trainer unter **Bilanz** exportieren und wieder importieren. Beide Importe prüfen die Datei und fragen vor dem Ersetzen nach. Der Trainer sichert den vorherigen Stand und bietet bei beschädigten Daten die Wiederherstellung aus einer gültigen Sicherung an.
+Portal und Trainer speichern den Lernstand im jeweiligen Browserprofil. Die beiden Apps verwenden getrennte Speicher. Für einen Browser- oder Gerätewechsel kannst du die JSON-Sicherung im Portal unter **Lernstand sichern** und im Trainer unter **Bilanz** exportieren und wieder importieren. Beide Importe prüfen die Datei und fragen vor dem Ersetzen nach. Das Portal meldet den Import erst als erfolgreich, wenn der Lernstand gespeichert ist, und lehnt unvollständige Dateien ab, statt fehlende Quizdaten stillschweigend zu überspringen. Der Trainer sichert den vorherigen Stand und bietet bei beschädigten Daten die Wiederherstellung aus einer gültigen Sicherung an.
 
 Beendete Durchläufe kannst du auf der Startseite wieder aufnehmen oder nach Bestätigung aus dem Browser entfernen. Sichere sie bei Bedarf vorher als JSON. Bei Änderungen in einem anderen Tab lädt der Trainer den neueren Stand. Stichworte und Lückentextentwürfe überstehen einen Reload im selben Tab. Synchronisierte Schreibzugriffe nutzen Web Locks, wenn der Browser die API für die aktuelle Adresse bereitstellt. Verwende für Mehrtab-Nutzung GitHub Pages über HTTPS oder lokal die Loopback-Adresse.
 
