@@ -1193,7 +1193,7 @@ class Component extends DCLogic {
       Object.entries(saved.quizResults).every(([id, answers]) => {
         if (!Array.isArray(answers) || !answers.every(a => typeof a === 'string')) return false;
         const quiz = quizData[id];
-        return !quiz || (answers.length === quiz.questions.length &&
+        return !!quiz && (answers.length === quiz.questions.length &&
           quiz.questions.every((q, i) => q.options.some(option => option.id === answers[i])));
       });
   }
