@@ -138,7 +138,7 @@ function renderVocabularyIntro(container, content, elapsed, onAnswered, draft) {
     () => {
       clear(container);
       draft.update({ fastTracked: true });
-      renderVocabulary(container, content, performance.now(), (result) =>
+      renderVocabulary(container, content, elapsed, (result) =>
         onAnswered({ ...result, fastTracked: true }), draft);
       focusContent(container.querySelector("h2"));
     },
