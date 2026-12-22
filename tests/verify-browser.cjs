@@ -45,6 +45,19 @@ async function openFirstLesson(page) {
   await overview.getByRole('link', { name: /^1\.1\.1 / }).click();
 }
 
+/** Klickt das Tutorial der aktuellen Trainer-Ansicht durch und liefert die Beschriftungen der Weiter-Knöpfe. */
+async function clickThroughTour(page) {
+  const labels = [];
+  const next = page.locator('.tour-next');
+  await next.waitFor();
+  while (await next.count()) {
+    labels.push((await next.innerText()).replace(/\s+/g, ' ').trim());
+    assert.ok(await page.locator('.tour-spot').isVisible(), `Sprechblase ${labels.at(-1)} zeigt auf nichts`);
+    await next.click();
+  }
+  return labels;
+}
+
 async function exportSalesforceBackup(page) {
   const [download] = await Promise.all([
     page.waitForEvent('download'),
@@ -56,6 +69,10 @@ async function exportSalesforceBackup(page) {
 async function checkSalesforceBackup(browser, page, base) {
   const settings = p => p.locator('#settings-link');
   await page.getByRole('link', { name: 'Üben & Testen' }).click();
+  // Escape beendet das Tutorial für alle weiteren Ansichten.
+  await page.locator('.tour-bubble').waitFor();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.tour-layer').count(), 0);
   await page.getByRole('button', { name: 'Mini-Prüfung starten' }).click();
   const question = page.locator('.exam-question');
   const next = page.locator('.quiz-nav').getByRole('button', { name: 'Weiter' });
@@ -78,6 +95,7 @@ async function checkSalesforceBackup(browser, page, base) {
   try {
     const restored = await clean.newPage();
     await restored.goto(base + '/salesforce-zertifizierungstrainer/');
+    await restored.getByRole('button', { name: 'Tutorial beenden' }).click();
     await restored.getByRole('button', { name: 'Mit Foundations starten' }).click();
     await restored.locator('.active-path-banner').waitFor();
     await settings(restored).click();
@@ -175,11 +193,16 @@ async function checkPortal(browser, base) {
   await salesforceLink.click();
   await b.getByRole('heading', { name: 'Wähle deinen Lernpfad' }).waitFor();
   assert.match(new URL(b.url()).pathname, /\/salesforce-zertifizierungstrainer\/index\.html$/);
+  assert.ok(await b.locator('.start-logo').evaluate(img => img.complete && img.naturalWidth > 0));
+  assert.deepEqual(await clickThroughTour(b), ['1/10 Weiter', '2/10 Pfad wählen']);
   await b.getByRole('button', { name: 'Mit Foundations starten' }).click();
   await b.locator('.active-path-banner', { hasText: 'Foundations' }).waitFor();
+  const todayLabels = await clickThroughTour(b);
+  assert.deepEqual([todayLabels[0], todayLabels.at(-1)], ['3/10 Weiter', '10/10 Fertig']);
   assert.deepEqual([...requestedData].sort(), ['exam-domains.json', 'exams.json', 'learning-index.json', 'weekly-plan.json']);
   await b.getByRole('link', { name: 'Lernen', exact: true }).click();
   await b.locator('.item-card').first().waitFor();
+  await clickThroughTour(b);
   assert.ok(requestedData.has('questions.json') && requestedData.has('reading-passages.json'));
   // Direktabfrage: Nach „Prüfen“ muss es weitergehen.
   await b.getByRole('button', { name: /direkt abfragen/ }).click();
