@@ -78,7 +78,7 @@ async function checkSalesforceBackup(browser, page, base) {
   try {
     const restored = await clean.newPage();
     await restored.goto(base + '/salesforce-zertifizierungstrainer/');
-    await restored.getByRole('button', { name: 'Foundations wählen' }).click();
+    await restored.getByRole('button', { name: 'Mit Foundations starten' }).click();
     await restored.locator('.active-path-banner').waitFor();
     await settings(restored).click();
     const before = JSON.parse(await exportSalesforceBackup(restored));
@@ -175,7 +175,7 @@ async function checkPortal(browser, base) {
   await salesforceLink.click();
   await b.getByRole('heading', { name: 'Wähle deinen Lernpfad' }).waitFor();
   assert.match(new URL(b.url()).pathname, /\/salesforce-zertifizierungstrainer\/index\.html$/);
-  await b.getByRole('button', { name: 'Foundations wählen' }).click();
+  await b.getByRole('button', { name: 'Mit Foundations starten' }).click();
   await b.locator('.active-path-banner', { hasText: 'Foundations' }).waitFor();
   assert.deepEqual([...requestedData].sort(), ['exam-domains.json', 'exams.json', 'learning-index.json', 'weekly-plan.json']);
   await b.getByRole('link', { name: 'Lernen', exact: true }).click();
