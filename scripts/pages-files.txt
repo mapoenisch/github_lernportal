@@ -74,6 +74,7 @@ content/portal-content.js
 index.html
 quizData.js
 salesforce-zertifizierungstrainer/app.js
+salesforce-zertifizierungstrainer/assets/logo-gross.webp
 salesforce-zertifizierungstrainer/assets/logo.png
 salesforce-zertifizierungstrainer/data/definitions.json
 salesforce-zertifizierungstrainer/data/exam-domains.json
@@ -100,6 +101,8 @@ salesforce-zertifizierungstrainer/js/sessionDrafts.js
 salesforce-zertifizierungstrainer/js/sm2.js
 salesforce-zertifizierungstrainer/js/state.js
 salesforce-zertifizierungstrainer/js/themeInit.js
+salesforce-zertifizierungstrainer/js/tour.js
+salesforce-zertifizierungstrainer/js/tourSteps.js
 salesforce-zertifizierungstrainer/js/utils.js
 salesforce-zertifizierungstrainer/js/views/dashboard.js
 salesforce-zertifizierungstrainer/js/views/examEnglish.js
