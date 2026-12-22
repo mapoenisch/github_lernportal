@@ -60,7 +60,7 @@ async function checkSalesforceBackup(browser, page, base) {
   const question = page.locator('.exam-question');
   const next = page.locator('.quiz-nav').getByRole('button', { name: 'Weiter' });
   await question.waitFor();
-  const total = Number((await page.locator('.exam-stat-current').textContent()).split('/').at(-1));
+  const total = Number((await page.locator('.exam-stat-answered').textContent()).match(/von (\d+)/)?.[1]);
   assert.ok(total > 0);
   for (let index = 0; index < total; index++) {
     await question.locator('.fall-option').first().click();
