@@ -258,13 +258,31 @@ async function checkPortal(browser, base) {
   await denied.close();
 }
 
+// Wartet auf den Startknopf und meldet beim Ausbleiben Ladefehler und Seiteninhalt.
+function watchTrainerStart(page, name) {
+  const problems = [];
+  page.on('requestfailed', request => problems.push(`${request.url()}: ${request.failure()?.errorText}`));
+  page.on('pageerror', error => problems.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') problems.push(message.text()); });
+  return async () => {
+    try {
+      await page.locator('[data-action="start"][data-mode="adaptiv"]').waitFor();
+    } catch (cause) {
+      const text = await page.evaluate(() => document.body.innerText.slice(0, 300));
+      throw new Error(`${name}: Startknopf fehlt. Meldungen: ${problems.join(' | ') || 'keine'}. Seite: ${text || 'leer'}`, { cause });
+    }
+  };
+}
+
 async function checkTrainer(browser, base) {
   const context = await browser.newContext();
   context.setDefaultTimeout(8000);
   const a = await context.newPage();
   const b = await context.newPage();
   const url = base + '/zertifizierungstrainer/';
+  const startReady = [watchTrainerStart(a, 'Tab A'), watchTrainerStart(b, 'Tab B')];
   await Promise.all([a.goto(url), b.goto(url)]);
+  await Promise.all(startReady.map(ready => ready()));
   await a.evaluate(() => {
     navigator.locks.request('zt.v1', () => new Promise(resolve => { window.releaseTestLock = resolve; }));
   });
