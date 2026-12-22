@@ -181,6 +181,11 @@ async function checkPortal(browser, base) {
   await b.getByRole('link', { name: 'Lernen', exact: true }).click();
   await b.locator('.item-card').first().waitFor();
   assert.ok(requestedData.has('questions.json') && requestedData.has('reading-passages.json'));
+  // Direktabfrage: Nach „Prüfen“ muss es weitergehen.
+  await b.getByRole('button', { name: /direkt abfragen/ }).click();
+  await b.locator('.item-options .option-btn').first().click();
+  await b.locator('.item-card').getByRole('button', { name: /Prüfen/ }).click();
+  await b.locator('.confidence-wrap .primary-btn').click({ timeout: 5000 });
   await checkSalesforceBackup(browser, b, base);
   await b.getByRole('link', { name: 'Zum Lernportal' }).click();
   await start.waitFor();
