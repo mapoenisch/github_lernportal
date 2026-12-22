@@ -52,7 +52,7 @@ Der Trainer bietet einen Zwölf-Wochen-Lernplan für Salesforce Certified Platfo
 
 Wenn du von der eigenständigen App zum Lernportal wechselst, exportiere den Lernstand an der bisherigen Adresse. Öffne den Salesforce-Trainer im Lernportal, wähle deinen Lernpfad und importiere dort die JSON-Datei unter **Einstellungen**. Dein Lernstand ist an die Browseradresse gebunden.
 
-Die Portalkopie stammt aus dem eigenständigen [Salesforce-Repository](https://github.com/mapoenisch/salesforce-zertifizierungs-app) vom Commit `3c0d070de448138e6b821c53d8990e4a55e23b08`. Sie ergänzt einen Rücklink zum Portal. Dashboard und Fortschritt verwenden einen kompakten Lernindex. Die vollständigen Aufgaben lädt der Trainer beim Aufruf einer Detailansicht.
+Die Portalkopie stammt aus dem eigenständigen [Salesforce-Repository](https://github.com/mapoenisch/salesforce-zertifizierungs-app) vom Commit `d704c414363b0db3694fd5d2610015ec0a9c0f1c`. Sie ergänzt einen Rücklink zum Portal. Dashboard und Fortschritt verwenden einen kompakten Lernindex. Die vollständigen Aufgaben lädt der Trainer beim Aufruf einer Detailansicht.
 
 ## Lokal starten
 

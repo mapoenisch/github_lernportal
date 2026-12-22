@@ -86,6 +86,7 @@ salesforce-zertifizierungstrainer/data/reading-passages.json
 salesforce-zertifizierungstrainer/data/vocabulary.json
 salesforce-zertifizierungstrainer/data/weekly-plan.json
 salesforce-zertifizierungstrainer/index.html
+salesforce-zertifizierungstrainer/js/confusables.js
 salesforce-zertifizierungstrainer/js/contentLoader.js
 salesforce-zertifizierungstrainer/js/db.js
 salesforce-zertifizierungstrainer/js/examSession.js
